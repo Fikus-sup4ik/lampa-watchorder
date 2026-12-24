@@ -1,0 +1,198 @@
+/* Все размеры в em: Lampa сама масштабирует базовый шрифт под экран.
+   Без gap, inset, aspect-ratio и grid — их нет в браузерах телевизоров до 2020 года. */
+
+.wo { color: #fff; }
+/* Lampa рисует фон из постера, и он бывает светлым: затемняем его, чтобы текст читался всегда */
+.wo:before { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; background: rgba(17, 19, 21, 0.82); }
+.wo__body { padding: 0 1.5em 4em; }
+.wo .selector { cursor: pointer; }
+
+.wo-icon { display: inline-block; width: 1.5em; height: 1.5em; flex-shrink: 0; }
+.wo-check { stroke: #16181a; }
+.wo-row__status.focus .wo-check { stroke: #fff; }
+.wo-icon svg { display: block; width: 100%; height: 100%; }
+
+/* Цвет важности: янтарь — обязательно, голубой — рекомендуется, серый — по желанию */
+.wo-level { font-weight: 600; }
+.wo-level-0 .wo-level { color: #f3b95f; }
+.wo-level-1 .wo-level { color: #8dbcf5; }
+.wo-level-2 .wo-level { color: #b9bec4; }
+.wo-level-0 .wo-row__node, .wo-level-0 .wo-stop__node { border-color: #f3b95f; }
+.wo-level-1 .wo-row__node, .wo-level-1 .wo-stop__node { border-color: #8dbcf5; }
+.wo-level-2 .wo-row__node, .wo-level-2 .wo-stop__node { border-color: #82888f; }
+
+/* ---------- шапка порядка ---------- */
+.wo-hero { position: relative; padding: 1em 0 1.6em; }
+.wo-hero__art { position: absolute; top: -2.5em; right: -1.5em; width: 62%; height: 27em; overflow: hidden; opacity: 0; transition: opacity 0.5s; -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 45%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 45%); mask-composite: intersect; }
+.wo-hero__art.is-ready { opacity: 0.55; }
+.wo-hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.wo-hero__title { position: relative; max-width: 14.5em; font-size: 3.4em; line-height: 1.1; font-weight: 600; }
+.wo-hero__facts { position: relative; margin-top: 0.7em; font-size: 1.2em; color: rgba(255, 255, 255, 0.65); }
+.wo-hero__lead { position: relative; max-width: 32em; margin-top: 0.9em; font-size: 1.55em; line-height: 1.4; }
+.wo-hero__about { position: relative; max-width: 44em; margin-top: 0.7em; font-size: 1.2em; line-height: 1.5; color: rgba(255, 255, 255, 0.7); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-height: 4.5em; }
+
+.wo-progress { position: relative; max-width: 44em; margin-top: 1.4em; }
+.wo-progress__bar { height: 0.35em; border-radius: 0.2em; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.wo-progress__fill { height: 100%; border-radius: 0.2em; background: #fff; transition: width 0.4s; }
+.wo-progress__text { margin-top: 0.6em; font-size: 1.15em; color: rgba(255, 255, 255, 0.65); }
+
+.wo-actions { position: relative; display: flex; flex-wrap: wrap; margin: 1.3em -0.6em -0.6em 0; }
+.wo-button { display: flex; align-items: center; max-width: 30em; height: 2.9em; padding: 0 1.1em; margin: 0 0.6em 0.6em 0; border-radius: 0.8em; font-size: 1.2em; background: rgba(255, 255, 255, 0.12); }
+.wo-button__text { margin-left: 0.6em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-button--primary { background: rgba(255, 255, 255, 0.24); }
+.wo-button.focus { background: #fff; color: #16181a; }
+
+/* ---------- выбор порядка ---------- */
+.wo-modes { position: relative; display: flex; flex-wrap: wrap; align-items: center; margin: 0.4em 0 1em; }
+.wo-segment { display: flex; margin: 0 1.2em 0.6em 0; padding: 0.3em; border-radius: 1em; background: rgba(0, 0, 0, 0.3); }
+.wo-segment__item { padding: 0.65em 1.1em; border-radius: 0.6em; font-size: 1.15em; line-height: 1.2; color: rgba(255, 255, 255, 0.75); white-space: nowrap; }
+.wo-segment__item.is-active { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.wo-toggle { display: flex; align-items: center; margin-bottom: 0.6em; padding: 0.75em 1em; border-radius: 0.7em; font-size: 1.15em; line-height: 1.2; }
+.wo-toggle__box { position: relative; width: 1.1em; height: 1.1em; margin-right: 0.6em; border: 0.14em solid currentColor; border-radius: 0.3em; flex-shrink: 0; }
+.wo-toggle.is-active .wo-toggle__box:after { content: ''; position: absolute; top: 0.14em; left: 0.14em; right: 0.14em; bottom: 0.14em; border-radius: 0.12em; background: currentColor; }
+.wo-segment__item.focus, .wo-toggle.focus { background: #fff; color: #16181a; }
+
+.wo-warning { max-width: 50em; margin-bottom: 1em; font-size: 1.15em; line-height: 1.4; color: #f3b95f; }
+
+/* ---------- список ---------- */
+.wo-row { position: relative; display: flex; align-items: stretch; }
+.wo-row__number { width: 1.7em; padding-top: 0.62em; font-size: 2.3em; line-height: 1; font-weight: 300; text-align: right; color: rgba(255, 255, 255, 0.8); flex-shrink: 0; }
+.wo-row__thread { position: relative; width: 3.4em; flex-shrink: 0; }
+.wo-row__thread:before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 0.14em; margin-left: -0.07em; background: rgba(255, 255, 255, 0.18); }
+.wo-row:first-child .wo-row__thread:before { top: 2.1em; }
+.wo-row:last-child .wo-row__thread:before { bottom: auto; height: 2.1em; }
+.wo-row__node { position: absolute; top: 1.7em; left: 50%; width: 1em; height: 1em; margin-left: -0.5em; border: 0.22em solid #82888f; border-radius: 50%; background: #1d1f20; box-sizing: border-box; }
+.is-watched > .wo-row__thread .wo-row__node { background: #fff; border-color: #fff; }
+.wo-row__main { display: flex; flex: 1 1 auto; min-width: 0; margin: 0.35em 0; padding: 0.7em; border-radius: 1em; }
+.wo-row__poster { position: relative; width: 5.6em; height: 8.4em; border-radius: 0.5em; background: rgba(255, 255, 255, 0.08); overflow: hidden; flex-shrink: 0; }
+.wo-row__text { flex: 1 1 auto; min-width: 0; margin-left: 1.2em; align-self: center; }
+.wo-row__title { font-size: 1.55em; line-height: 1.25; font-weight: 600; }
+.wo-row__seasons { margin-left: 0.5em; font-weight: 400; color: rgba(255, 255, 255, 0.75); }
+.wo-row__here { display: inline-block; margin-left: 0.7em; padding: 0.15em 0.55em; border-radius: 0.4em; font-size: 0.68em; font-weight: 400; vertical-align: middle; background: rgba(255, 255, 255, 0.2); }
+.wo-row__meta { margin-top: 0.4em; font-size: 1.15em; line-height: 1.35; color: rgba(255, 255, 255, 0.7); }
+.wo-row__meta .wo-level { margin-right: 0.8em; }
+.wo-row__why { margin-top: 0.35em; font-size: 1.15em; line-height: 1.4; }
+.wo-row__about { max-width: 60em; max-height: 2.8em; margin-top: 0.35em; font-size: 1.05em; line-height: 1.4; color: rgba(255, 255, 255, 0.7); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.wo-row__proof { margin-top: 0.4em; font-size: 1em; line-height: 1.35; color: rgba(255, 255, 255, 0.5); }
+.wo-row__status { display: flex; align-items: center; align-self: center; width: 13em; margin-left: 0.8em; padding: 0.8em 0.9em; border-radius: 0.8em; font-size: 1.1em; line-height: 1.2; color: rgba(255, 255, 255, 0.75); flex-shrink: 0; box-sizing: border-box; }
+.wo-row__label { margin-left: 0.6em; }
+.wo-row.is-watched .wo-row__poster, .wo-row.is-watched .wo-row__text, .wo-row.is-skipped .wo-row__poster, .wo-row.is-skipped .wo-row__text { opacity: 0.55; }
+.wo-row.is-watched .wo-row__main.focus > div, .wo-row.is-skipped .wo-row__main.focus > div { opacity: 1; }
+.wo-row__main.focus { background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 0.2em #fff; }
+.wo-row__status.focus { background: #fff; color: #16181a; }
+.wo-row__number .wo-icon { width: 0.8em; height: 0.8em; }
+
+/* ---------- лента времени ---------- */
+.wo-timeline { margin: 0 -1.5em; }
+.wo-stop { position: relative; }
+.wo-stop__point { font-weight: 300; line-height: 1; color: rgba(255, 255, 255, 0.85); }
+.wo-stop__axis { position: relative; }
+.wo-stop__axis:before { content: ''; position: absolute; background: rgba(255, 255, 255, 0.2); }
+.wo-stop__node { position: absolute; width: 1em; height: 1em; border: 0.22em solid #82888f; border-radius: 50%; background: #1d1f20; box-sizing: border-box; }
+.wo-stop.is-watched .wo-stop__node { background: #fff; border-color: #fff; }
+.wo-stop__poster { position: relative; border-radius: 0.7em; background: rgba(255, 255, 255, 0.08); }
+.wo-stop__poster img { border-radius: 0.7em; }
+.wo-stop__title { font-size: 1.2em; line-height: 1.3; font-weight: 600; overflow: hidden; }
+.wo-stop__meta { margin: 0.35em 0; font-size: 1.05em; color: rgba(255, 255, 255, 0.65); }
+.wo-stop.focus .wo-stop__poster { box-shadow: 0 0 0 0.22em #fff; }
+
+.wo-timeline--wide .wo-timeline__line { display: flex; padding: 0.5em 0; }
+.wo-timeline--wide .wo-stop { width: 12em; padding-right: 1.4em; box-sizing: content-box; flex-shrink: 0; }
+.wo-timeline--wide .wo-stop__point { height: 1em; font-size: 2em; }
+.wo-timeline--wide .wo-stop__axis { height: 2.6em; margin-right: -1.4em; }
+.wo-timeline--wide .wo-stop__axis:before { top: 50%; left: 0; right: 0; height: 0.14em; margin-top: -0.07em; }
+.wo-timeline--wide .wo-stop:last-child .wo-stop__axis:before { right: auto; width: 0.5em; }
+.wo-timeline--wide .wo-stop__node { top: 50%; left: 0; margin-top: -0.5em; }
+.wo-timeline--wide .wo-stop__poster { height: 18em; }
+.wo-timeline--wide .wo-stop__text { margin-top: 0.8em; }
+.wo-timeline--wide .wo-stop__title { max-height: 2.6em; }
+
+.wo-timeline--tall { margin: 0; }
+.wo-timeline--tall .wo-stop { display: flex; padding: 0.7em 0; }
+.wo-timeline--tall .wo-stop__point { width: 2.3em; font-size: 1.7em; text-align: right; padding-top: 0.2em; flex-shrink: 0; }
+.wo-timeline--tall .wo-stop__axis { width: 2.6em; margin: -0.7em 0; flex-shrink: 0; }
+.wo-timeline--tall .wo-stop__axis:before { top: 0; bottom: 0; left: 50%; width: 0.14em; margin-left: -0.07em; }
+.wo-timeline--tall .wo-stop__node { top: 1.35em; left: 50%; margin-left: -0.5em; }
+.wo-timeline--tall .wo-stop__card { display: flex; flex: 1 1 auto; min-width: 0; }
+.wo-timeline--tall .wo-stop__poster { width: 7em; height: 10.5em; flex-shrink: 0; }
+.wo-timeline--tall .wo-stop__text { min-width: 0; margin-left: 1.2em; align-self: center; }
+
+/* ---------- строки карточек ---------- */
+.wo-rail { margin: 0 -1.5em 2.2em; }
+.wo-rail__title { padding: 0 1.15em; margin-bottom: 0.7em; font-size: 1.4em; font-weight: 600; }
+.wo-rail__line { display: flex; padding: 0.4em 0; }
+.wo-rail > .wo-button { margin-left: 1.25em; display: inline-flex; }
+.wo-rail__blank { height: 17em; }
+.wo-list + .wo-rail, .wo-timeline + .wo-rail, .wo-hero + .wo-rail { margin-top: 2.4em; }
+
+.wo-poster { width: 11em; margin-right: 1.3em; flex-shrink: 0; }
+.wo-poster__image { position: relative; height: 16.5em; border-radius: 0.8em; background: rgba(255, 255, 255, 0.08); }
+.wo-poster__image img { border-radius: 0.8em; }
+.wo-poster__title { max-height: 2.6em; margin-top: 0.8em; font-size: 1.15em; line-height: 1.3; overflow: hidden; }
+.wo-poster__note { margin-top: 0.4em; font-size: 1em; line-height: 1.3; color: rgba(255, 255, 255, 0.6); }
+.wo-poster.focus .wo-poster__image { box-shadow: 0 0 0 0.22em #fff; }
+.wo-poster__mark, .wo-stop__mark { position: absolute; top: 0.5em; right: 0.5em; width: 2.2em; height: 2.2em; padding: 0.35em; border-radius: 50%; background: rgba(0, 0, 0, 0.7); box-sizing: border-box; z-index: 1; }
+.is-none .wo-poster__mark, .is-none .wo-stop__mark { display: none; }
+
+.wo-wide { width: 21em; margin-right: 1.3em; flex-shrink: 0; }
+.wo-wide__image { position: relative; height: 11.8em; border-radius: 0.8em; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.wo-wide__image .wo-progress__bar { position: absolute; left: 0.9em; right: 0.9em; bottom: 0.9em; z-index: 1; background: rgba(255, 255, 255, 0.35); }
+.wo-wide__title { margin-top: 0.7em; font-size: 1.2em; line-height: 1.3; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-wide__note { margin-top: 0.3em; font-size: 1.05em; line-height: 1.3; color: rgba(255, 255, 255, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-wide.focus .wo-wide__image { box-shadow: 0 0 0 0.22em #fff; }
+
+.wo-tile { width: 17em; padding: 1.1em; margin-right: 1.1em; border-radius: 0.8em; background: rgba(255, 255, 255, 0.08); flex-shrink: 0; box-sizing: border-box; }
+.wo-tile__title { font-size: 1.2em; line-height: 1.3; font-weight: 600; }
+.wo-tile__note { max-height: 2.8em; margin-top: 0.4em; font-size: 1em; line-height: 1.4; color: rgba(255, 255, 255, 0.6); overflow: hidden; }
+.wo-tile.focus { background: #fff; color: #16181a; }
+.wo-tile.focus .wo-tile__note { color: rgba(0, 0, 0, 0.65); }
+
+/* ---------- картинки ---------- */
+.wo-row__poster img, .wo-stop__poster img, .wo-poster__image img, .wo-wide__image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+.is-ready > img { opacity: 1 !important; }
+.wo-noimage { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 0.6em; font-size: 0.95em; line-height: 1.25; text-align: center; color: rgba(255, 255, 255, 0.6); overflow: hidden; word-wrap: break-word; }
+
+/* ---------- поиск, сетка, состояния ---------- */
+.wo-search { display: flex; align-items: center; max-width: 46em; height: 3.2em; margin: 0.5em 0 2em; padding: 0 1.2em; border-radius: 0.9em; font-size: 1.3em; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.7); box-sizing: border-box; }
+.wo-search span + span { margin-left: 0.8em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-search__query { color: #fff; }
+.wo-search.focus, .wo-search.focus .wo-search__query { background: #fff; color: #16181a; }
+.wo-heading { margin: 0.4em 0 0.9em; font-size: 2.2em; font-weight: 600; }
+.wo-grid { display: flex; flex-wrap: wrap; margin-right: -1.3em; }
+.wo-grid .wo-poster { margin-bottom: 1.8em; }
+
+.wo-message, .wo-loading { max-width: 46em; padding: 7em 0 0; }
+.wo-message__title { font-size: 2.2em; line-height: 1.2; font-weight: 600; }
+.wo-message__text { margin-top: 0.7em; font-size: 1.3em; line-height: 1.5; color: rgba(255, 255, 255, 0.75); }
+.wo-loading__bar { width: 24em; max-width: 100%; height: 0.35em; border-radius: 0.2em; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.wo-loading__fill { width: 25%; height: 100%; border-radius: 0.2em; background: #fff; -webkit-animation: wo-wait 1.4s ease-in-out infinite alternate; animation: wo-wait 1.4s ease-in-out infinite alternate; }
+.wo-loading__bar.is-exact .wo-loading__fill { -webkit-animation: none; animation: none; transition: width 0.3s; }
+.wo-loading__text { margin-top: 1em; font-size: 1.3em; color: rgba(255, 255, 255, 0.75); }
+@-webkit-keyframes wo-wait { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(300%); } }
+@keyframes wo-wait { from { transform: translateX(0); } to { transform: translateX(300%); } }
+
+.wo-sources { font-size: 1.2em; line-height: 1.5; }
+.wo-sources p { margin: 0 0 1em; }
+
+body.no--animation .wo *, body.no--animation .wo { transition: none !important; -webkit-animation: none !important; animation: none !important; }
+
+/* ---------- телефон ---------- */
+@media screen and (max-width: 767px) {
+    .wo-hero__art { width: auto; left: -1.5em; height: 24em; -webkit-mask-image: linear-gradient(to top, transparent, #000 70%); mask-image: linear-gradient(to top, transparent, #000 70%); }
+    .wo-hero__art.is-ready { opacity: 0.4; }
+    .wo-hero { padding-top: 5em; }
+    .wo-hero__title { font-size: 2.7em; }
+    .wo-button { height: 3.4em; max-width: 100%; box-sizing: border-box; }
+    .wo-segment { width: 100%; margin-right: 0; }
+    .wo-segment__item { flex: 1 1 auto; padding: 0.9em 0.4em; text-align: center; }
+    .wo-row__number { width: 1.25em; font-size: 1.7em; padding-top: 0.95em; }
+    .wo-row__thread { width: 2em; }
+    .wo-row__main { padding: 0.6em 0.3em; }
+    .wo-row__text { margin-left: 1em; align-self: flex-start; }
+    .wo-row__title { font-size: 1.45em; }
+    .wo-row__status { width: 4em; height: 4em; margin-left: 0; padding: 0; justify-content: center; align-self: flex-start; margin-top: 0.6em; }
+    .wo-row__label { display: none; }
+    .wo-poster { width: 11.5em; }
+    .wo-poster__image { height: 17.2em; }
+    .wo-search { font-size: 1.35em; }
+}
