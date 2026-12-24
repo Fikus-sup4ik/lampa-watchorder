@@ -2,8 +2,9 @@
  * Relationship Engine.
  * Решает, чем произведение приходится целевому, насколько оно нужно и откуда это известно.
  */
-import { RELATION as R, LEVEL as L, QUALITY as Q, WD } from './types.js'
+import { RELATION as R, LEVEL as L, QUALITY as Q } from './types.js'
 import { sharedCharacters, recastLeads } from './characters.js'
+import { votes } from '../data/people.js'
 import { intersects } from '../core/util.js'
 
 const LINE_MAX = 25
@@ -13,40 +14,34 @@ const has = (work, words) => work.keywords.some((word) => words.indexOf(word) >=
 export const isPrequel = (work) => has(work, ['prequel'])
 export const isRestart = (work) => has(work, ['reboot', 'remake'])
 
-/** Отсев по Wikidata: до загрузки карточек, чтобы не тратить запросы. */
-export function isJunkMember(member){
-    if(intersects(member.types, WD.junk) || intersects(member.genres, WD.junkGenres)) return true
-    return /^lego\b/i.test(member.title)
-}
-
 /** Отсев по TMDB: документальные, новости, ток-шоу, реалити и почти никому не известные записи. */
 export function isJunkWork(work){
     if(work.genres.some((id) => id === 99 || id === 10763 || id === 10767 || id === 10764)) return true
     if(/^lego\b/i.test(work.original) || /^lego\b/i.test(work.title)) return true
+    if(has(work, ['fan film', 'making of', 'behind the scenes'])) return true
+    // Пародия на чужую франшизу — лишняя, а «Шрек» и «Очень страшное кино» пародийны сами по себе
+    if(!work.collection && has(work, ['parody', 'spoof'])) return true
     return Boolean(work.date) && work.votes < 5 && work.runtime > 0 && work.runtime < 45 && work.type === 'movie'
 }
 
 /** Форма произведения: полноценная часть, короткометражка или специальный выпуск. */
-export function formOf(work, member){
-    const types = member ? member.types : []
-    if(intersects(types, WD.short) && !(work.runtime > 45)) return 'short'
-    if(work.type === 'movie' && work.runtime > 0 && work.runtime < 40) return intersects(types, WD.special) ? 'special' : 'short'
-    if(intersects(types, WD.webShort)) return 'short'
-    if(intersects(types, WD.special)) return 'special'
-    return 'full'
+export function formOf(work){
+    const special = has(work, ['tv special', 'christmas special', 'holiday special', 'special']) || work.type === 'movie' && /\bspecial\b/i.test(work.original)
+    if(special && work.runtime < 75) return 'special'
+    return work.type === 'movie' && work.runtime > 0 && work.runtime < 40 ? 'short' : 'full'
 }
 
 export class Universe {
     /**
-     * @param {{id,title,works,members,edges,curated,qids}} data
-     *   works — карточки TMDB по ссылке, members — сведения Wikidata по ссылке
+     * @param {{id,title,works,lists,curated}} data
+     *   works — карточки TMDB по ссылке, lists — порядки зрителей
      */
     constructor(data){
         this.id = data.id
         this.title = data.title
         this.works = data.works
-        this.members = data.members || {}
-        this.edges = data.edges || []
+        this.lists = data.lists || []
+        this.votes = votes(this.lists)
         this.curated = data.curated || null
         this.items = this.curated ? this.curated.items : {}
         this.lines = this.collectLines()
@@ -57,16 +52,14 @@ export class Universe {
         return Object.keys(this.works)
     }
 
-    /** Линии повествования: коллекции TMDB и серии Wikidata разумного размера. */
+    /** Линии повествования: коллекции TMDB разумного размера. */
     collectLines(){
         const sizes = {}
         const lines = {}
 
         this.refs().forEach((ref) => {
             const work = this.works[ref]
-            const member = this.members[ref]
-            const own = (member ? member.lines : []).slice()
-            if(work.collection) own.push('c' + work.collection.id)
+            const own = work.collection ? ['c' + work.collection.id] : []
             lines[ref] = own
             own.forEach((line) => { sizes[line] = (sizes[line] || 0) + 1 })
         })
@@ -79,17 +72,13 @@ export class Universe {
     }
 
     sameLine(a, b){
-        return intersects(this.lines[a], this.lines[b]) || this.linked('next', a, b) || this.linked('next', b, a)
+        return intersects(this.lines[a], this.lines[b])
     }
 
     sameCollection(a, b){
         const x = this.works[a].collection
         const y = this.works[b].collection
         return Boolean(x && y && x.id === y.id)
-    }
-
-    linked(rel, from, to){
-        return this.edges.some((edge) => edge.rel === rel && edge.from === from && edge.to === to)
     }
 
     characters(first, second){
@@ -99,14 +88,13 @@ export class Universe {
 
     form(ref){
         const item = this.items[ref]
-        return item && item.f || formOf(this.works[ref], this.members[ref])
+        return item && item.f || formOf(this.works[ref])
     }
 
     prequel(ref){
         const item = this.items[ref]
         if(item && item.r) return item.r === R.PREQUEL
-        const member = this.members[ref]
-        return isPrequel(this.works[ref]) || Boolean(member && intersects(member.types, WD.prequel))
+        return isPrequel(this.works[ref])
     }
 
     /** Тип связи для подписи. Без target — роль внутри вселенной. */
@@ -120,7 +108,7 @@ export class Universe {
         if(form === 'special') return R.SPECIAL_EPISODE
         if(has(work, ['remake'])) return R.REMAKE
         if(has(work, ['reboot'])) return R.REBOOT
-        if(this.edges.some((edge) => edge.rel === 'spinoff' && edge.to === ref) || has(work, ['spin off', 'spin-off', 'spinoff'])) return R.SPIN_OFF
+        if(has(work, ['spin off', 'spin-off', 'spinoff'])) return R.SPIN_OFF
         if(this.prequel(ref)) return R.PREQUEL
 
         const base = target ? this.works[target] : this.main()
@@ -159,21 +147,18 @@ export class Universe {
     /** Кто подтверждает, что произведение относится к этой вселенной. */
     evidence(ref, target){
         const sources = []
-        const member = this.members[ref]
         const work = this.works[ref]
-        const hows = member ? member.hows : []
+        const people = this.votes[ref] || 0
 
+        if(people) sources.push('people')
         if(this.items[ref]) sources.push('watchorder')
-        if(member) sources.push('wikidata')
         if(work.collection && (target ? this.sameCollection(ref, target) : this.sizes['c' + work.collection.id] > 1)) sources.push('tmdb')
 
         const chars = target ? this.characters(ref, target).length > 0 : false
         let quality = Q.LOW
 
-        if(this.items[ref] || sources.indexOf('tmdb') >= 0 || hows.indexOf('S') >= 0) quality = Q.HIGH
-        else if(target && (this.sameLine(ref, target) || this.linked('spinoff', target, ref) || this.linked('spinoff', ref, target))) quality = Q.HIGH
-        else if(member) quality = (hows.indexOf('F') >= 0 && hows.indexOf('U') >= 0) || chars ? Q.HIGH : Q.MEDIUM
-        else if(chars) quality = Q.MEDIUM
+        if(this.items[ref] || sources.indexOf('tmdb') >= 0 || people > 2 && chars) quality = Q.HIGH
+        else if(chars || people > 1) quality = Q.MEDIUM
 
         if(chars && sources.indexOf('tmdb') < 0) sources.push('tmdb')
 
@@ -245,18 +230,13 @@ export class Universe {
 
         if(line){
             if(strong.length) return { level: soft ? L.RECOMMENDED : L.REQUIRED, reasons: soft ? [{ code: 'prequel_of' }] : reasons }
-            const near = this.linked('next', ref, target) || this.lineDistance(ref, target) === 1
-            if(near) return { level: L.RECOMMENDED, reasons: reasons.length ? reasons : [{ code: 'previous' }] }
+            if(this.lineDistance(ref, target) === 1) return { level: L.RECOMMENDED, reasons: reasons.length ? reasons : [{ code: 'previous' }] }
             if(this.firstInLine(ref)) return { level: L.RECOMMENDED, reasons: [{ code: 'origin' }] }
             return { level: this.lineDistance(ref, target) <= 4 ? L.RECOMMENDED : L.OPTIONAL, reasons: reasons.length ? reasons : [{ code: 'same_series' }] }
         }
 
         // Анимационные фильмы и сериалы по одной франшизе чаще дополняют друг друга, чем продолжают
         const cartoons = y.animation && x.animation && y.type !== x.type
-
-        if(this.linked('spinoff', ref, target)){
-            return { level: strong.length && !soft ? L.REQUIRED : L.RECOMMENDED, reasons: [{ code: 'spinoff_of' }].concat(reasons) }
-        }
 
         if(strong.length){
             const lead = strong.some((c) => c.a < 3 && c.b < 3)
@@ -267,7 +247,17 @@ export class Universe {
             return { level: L.RECOMMENDED, reasons: reasons }
         }
 
+        // Пропуск в середине серии, которая нужна почти вся, запутает сильнее лишнего фильма
+        if(!this.curated && this.gap(ref, target)) return { level: L.RECOMMENDED, reasons: [{ code: 'gap' }] }
+
         return { level: L.NONE, reasons: [{ code: 'universe' }] }
+    }
+
+    gap(ref, target){
+        const until = this.works[target].date || '9999'
+        const kin = this.refs().filter((other) => other !== ref && other !== target && this.sameLine(other, ref) && this.form(other) === 'full' && (this.works[other].date || '9999') < until)
+        const tied = kin.filter((other) => this.characters(other, target).some((c) => c.a < 5 && c.b < 15 || c.a < 15 && c.b < 5))
+        return tied.length > 1 && tied.length >= kin.length * 0.6
     }
 
     place(ref){

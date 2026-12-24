@@ -1,9 +1,9 @@
 /** Search Engine: названия, франшизы, персонажи, люди, год и внешние идентификаторы. */
 import * as tmdb from '../data/tmdb.js'
-import * as wikidata from '../data/wikidata.js'
 import * as catalog from '../data/catalog.js'
 import { report } from '../core/errors.js'
-import { yearOf } from '../core/util.js'
+import { stem } from '../data/people.js'
+import { parseRef, pool, uniq, yearOf } from '../core/util.js'
 
 /** Разобрать запрос. Чистая функция: проверяется тестами. */
 export function parseQuery(text){
@@ -15,7 +15,6 @@ export function parseQuery(text){
     if((match = /^(movie|tv|фильм|сериал)\s*[:#\/ ]\s*(\d+)$/i.exec(query))) return { kind: 'tmdb', type: /^(tv|сериал)$/i.test(match[1]) ? 'tv' : 'movie', id: match[2] }
     if((match = /^tmdb\s*[:#\/ ]\s*(\d+)$/i.exec(query))) return { kind: 'tmdb', type: '', id: match[1] }
     if((match = /^tvdb\s*[:#\/ ]\s*(\d+)$/i.exec(query))) return { kind: 'tvdb', id: match[1] }
-    if((match = /^(Q\d+)$/i.exec(query))) return { kind: 'wikidata', id: match[1].toUpperCase() }
     if((match = /^((?:19|20)\d{2})$/.exec(query))) return { kind: 'year', year: parseInt(match[1], 10), text: query }
     if((match = /^(.+?)[\s(]+((?:19|20)\d{2})\)?$/.exec(query))) return { kind: 'text', text: match[1].trim(), year: parseInt(match[2], 10), full: query }
 
@@ -32,7 +31,58 @@ function split(works, out){
 
 const asBrief = (work) => ({ ref: work.ref, type: work.type, id: work.id, title: work.title, original: work.original, date: work.date, poster: work.poster, backdrop: work.backdrop, votes: work.votes, popularity: 0 })
 
-export function search(text, lang){
+/** Играл ли человек героя с таким именем. Сравниваем целиком: «Batman» — не «Batman Fan». */
+export const plays = (roles, name) => (roles || []).some((role) => role.toLowerCase() === name.toLowerCase())
+
+/**
+ * Поиска по персонажам у TMDB нет, зато есть роли. Смотрим, кто играет героя в найденных фильмах,
+ * а список персонажа собираем из фильмографий этих актёров.
+ */
+function heroes(text, works, collections){
+    const query = text.toLowerCase()
+    // Роли в TMDB записаны латиницей: «Бэтмен» узнаём по оригинальному названию
+    const names = /[a-z]/i.test(text) ? [text] : works.filter((work) => stem(work.title) === query).map((work) => stem(work.original))
+        .concat(collections.filter((item) => stem(item.title) === query).map((item) => stem(item.original)))
+    const wanted = uniq(names).filter((name) => /[a-z]/i.test(name)).slice(0, 3)
+    if(!wanted.length || !works.length) return Promise.resolve([])
+
+    // В серии о герое его играли разные люди: берём фильмы равномерно по всей её длине
+    const saga = collections.filter((item) => stem(item.title) === query || stem(item.original) === query)[0]
+    const parts = saga ? tmdb.collection(saga.id).then((collection) => {
+        const refs = collection.parts.filter((part) => part.date).map((part) => part.ref)
+        const step = Math.max(1, refs.length / 8)
+        return refs.filter((ref, index) => Math.floor(index / step) !== Math.floor((index - 1) / step))
+    }).catch(() => []) : Promise.resolve([])
+
+    return parts.then((refs) => pool(uniq(refs.concat(works.slice(0, 8).map((work) => work.ref))), 6, (ref) => {
+        const id = parseRef(ref)
+        return tmdb.work(id.type, id.id)
+    })).then((full) => {
+        return wanted.map((name) => {
+            const actors = []
+            full.filter(Boolean).forEach((work) => work.cast.forEach((person) => {
+                if(person.o < 12 && plays(person.c, name) && actors.indexOf(person.p) < 0) actors.push(person.p)
+            }))
+            const role = name.replace(/(^|[\s-])[a-z]/g, (letter) => letter.toUpperCase())
+            return { id: actors.slice(0, 8).join(','), actors: Math.min(actors.length, 8), role: role, title: text }
+        }).filter((item) => item.actors).slice(0, 1)
+    })
+}
+
+/** Все произведения, где эти актёры играют героя. */
+export function worksOfHero(ids, role){
+    return pool(ids.split(','), 4, (id) => tmdb.person(id)).then((lists) => {
+        const seen = {}
+        const known = lists.filter(Boolean)
+        if(!known.length) throw new Error('credits')
+        return known.reduce((all, list) => all.concat(list), []).filter((work) => {
+            if(seen[work.ref] || !plays(work.roles, role)) return false
+            return seen[work.ref] = true
+        })
+    })
+}
+
+export function search(text){
     const query = parseQuery(text)
     const out = empty()
 
@@ -43,16 +93,11 @@ export function search(text, lang){
         return Promise.all(types.map((type) => quiet(tmdb.work(type, query.id), null))).then((works) => split(works.filter(Boolean).map(asBrief), out))
     }
 
-    if(query.kind === 'wikidata') return wikidata.groupInfo(query.id, lang).then((info) => {
-        out.groups.push({ scope: 'q:' + query.id, title: info.title })
-        return out
-    })
-
     if(query.kind === 'text' && query.text.length < 2) return Promise.resolve(out)
 
     const jobs = [
         quiet(tmdb.search(query.full || query.text), { works: [], people: [] }),
-        query.kind === 'year' ? Promise.resolve({ groups: [], characters: [] }) : quiet(wikidata.searchEntities(query.text, lang), { groups: [], characters: [] }),
+        query.kind === 'year' ? Promise.resolve([]) : quiet(tmdb.searchCollections(query.text), []),
         query.kind === 'year' ? quiet(tmdb.byYear('movie', query.year), []) : query.year ? quiet(tmdb.searchTyped('movie', query.text, query.year), []) : Promise.resolve([]),
         query.kind === 'year' ? quiet(tmdb.byYear('tv', query.year), []) : query.year ? quiet(tmdb.searchTyped('tv', query.text, query.year), []) : Promise.resolve([])
     ]
@@ -69,18 +114,20 @@ export function search(text, lang){
         const local = query.kind === 'text' ? catalog.searchLocal(query.text) : []
         out.groups = local.map((universe) => ({ scope: 'c:' + universe.id, title: catalog.title(universe), size: Object.keys(universe.items).length }))
 
-        const covered = catalog.all().reduce((list, universe) => list.concat(universe.wd), [])
         const names = local.reduce((list, universe) => list.concat([universe.title.ru, universe.title.en], universe.alias || []), []).map((name) => name.toLowerCase())
 
-        found[1].groups.forEach((group) => {
-            // «Вселенная Гарри Поттера» рядом с проверенным порядком по Гарри Поттеру только запутает
-            const twin = names.some((name) => group.title.toLowerCase().indexOf(name) >= 0)
-            if(covered.indexOf(group.q) < 0 && !twin) out.groups.push({ scope: 'q:' + group.q, title: group.title, descr: group.descr, size: group.size })
+        found[1].slice(0, 12).forEach((item) => {
+            // Коллекция «Гарри Поттер» рядом с готовым порядком по Гарри Поттеру только запутает
+            const twin = names.some((name) => item.title.toLowerCase().indexOf(name) >= 0)
+            if(!twin) out.groups.push({ scope: 'k:' + item.id, title: item.title, backdrop: item.backdrop })
         })
 
-        out.characters = found[1].characters.slice(0, 12)
         out.people = found[0].people.filter((person) => person.popularity > 0.5).slice(0, 12)
+        if(query.kind !== 'text') return out
 
-        return out
+        return quiet(heroes(query.text, works, found[1]), []).then((list) => {
+            out.characters = list
+            return out
+        })
     })
 }

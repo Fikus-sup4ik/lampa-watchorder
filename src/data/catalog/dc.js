@@ -5,7 +5,6 @@ export const dceu = universe({
     title: { ru: 'Расширенная вселенная DC', en: 'DC Extended Universe' },
     about: { ru: 'Фильмы DC с 2013 по 2023 год, от «Человека из стали» до второго «Аквамена». Новая вселенная DC начинается отдельно.', en: 'DC films from 2013 to 2023, from Man of Steel to the second Aquaman. The new DC Universe starts separately.' },
     alias: ['DC', 'ДиСи', 'DCEU', 'Лига справедливости', 'Justice League'],
-    wd: ['Q18281265'],
     items: `
         m49521 core | Man of Steel 2013
         m209112 core | Batman v Superman: Dawn of Justice 2016
@@ -51,7 +50,6 @@ export const dcu = universe({
     title: { ru: 'Новая вселенная DC', en: 'DC Universe' },
     about: { ru: 'Вселенная Джеймса Ганна и Питера Сафрана, начатая в 2024 году. С фильмами 2013–2023 годов она почти не связана.', en: 'The continuity led by James Gunn and Peter Safran since 2024, mostly unconnected to the 2013–2023 films.' },
     alias: ['DC', 'ДиСи', 'DCU', 'Супермен', 'Superman'],
-    wd: [],
     items: `
         t219543 rec | Creature Commandos 2024
         m1061474 core | Superman 2025

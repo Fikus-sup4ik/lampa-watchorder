@@ -18,7 +18,7 @@ const push = (component, title, params) => {
 
 export const openHome = () => push(SCREEN.home, t('menu'), {})
 export const openSearch = (query) => push(SCREEN.search, t('search_title'), { query: query })
-export const openList = (kind, id, name) => push(SCREEN.list, name, { kind: kind, id: id, name: name })
+export const openList = (kind, id, name, role) => push(SCREEN.list, name, { kind: kind, id: id, name: name, role: role || '' })
 
 /** @param {{ref?:string, scope?:string, before?:boolean}} params */
 export const openGuide = (params) => push(SCREEN.guide, t('button'), {

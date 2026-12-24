@@ -1,10 +1,10 @@
-/* Lampa WatchOrder 1.0.0 */
+/* Lampa WatchOrder 1.1.0 */
 (function () {
    'use strict';
 
-   var WATCHORDER_VERSION = "1.0.0";
+   var WATCHORDER_VERSION = "1.1.0";
 
-   var styles = ".wo{color: #fff;}.wo:before{content: '';position: fixed;top: 0;left: 0;right: 0;bottom: 0;z-index: -1;background: rgba(17,19,21,0.82);}.wo__body{padding: 0 1.5em 4em;}.wo .selector{cursor: pointer;}.wo-icon{display: inline-block;width: 1.5em;height: 1.5em;flex-shrink: 0;}.wo-check{stroke: #16181a;}.wo-row__status.focus .wo-check{stroke: #fff;}.wo-icon svg{display: block;width: 100%;height: 100%;}.wo-level{font-weight: 600;}.wo-level-0 .wo-level{color: #f3b95f;}.wo-level-1 .wo-level{color: #8dbcf5;}.wo-level-2 .wo-level{color: #b9bec4;}.wo-level-0 .wo-row__node,.wo-level-0 .wo-stop__node{border-color: #f3b95f;}.wo-level-1 .wo-row__node,.wo-level-1 .wo-stop__node{border-color: #8dbcf5;}.wo-level-2 .wo-row__node,.wo-level-2 .wo-stop__node{border-color: #82888f;}.wo-hero{position: relative;padding: 1em 0 1.6em;}.wo-hero__art{position: absolute;top: -2.5em;right: -1.5em;width: 62%;height: 27em;overflow: hidden;opacity: 0;transition: opacity 0.5s;-webkit-mask-image: linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);-webkit-mask-composite: source-in;mask-image: linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);mask-composite: intersect;}.wo-hero__art.is-ready{opacity: 0.55;}.wo-hero__art img{width: 100%;height: 100%;object-fit: cover;object-position: 50% 20%;}.wo-hero__title{position: relative;max-width: 14.5em;font-size: 3.4em;line-height: 1.1;font-weight: 600;}.wo-hero__facts{position: relative;margin-top: 0.7em;font-size: 1.2em;color: rgba(255,255,255,0.65);}.wo-hero__lead{position: relative;max-width: 32em;margin-top: 0.9em;font-size: 1.55em;line-height: 1.4;}.wo-hero__about{position: relative;max-width: 44em;margin-top: 0.7em;font-size: 1.2em;line-height: 1.5;color: rgba(255,255,255,0.7);display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 3;overflow: hidden;max-height: 4.5em;}.wo-progress{position: relative;max-width: 44em;margin-top: 1.4em;}.wo-progress__bar{height: 0.35em;border-radius: 0.2em;background: rgba(255,255,255,0.18);overflow: hidden;}.wo-progress__fill{height: 100%;border-radius: 0.2em;background: #fff;transition: width 0.4s;}.wo-progress__text{margin-top: 0.6em;font-size: 1.15em;color: rgba(255,255,255,0.65);}.wo-actions{position: relative;display: flex;flex-wrap: wrap;margin: 1.3em -0.6em -0.6em 0;}.wo-button{display: flex;align-items: center;max-width: 30em;height: 2.9em;padding: 0 1.1em;margin: 0 0.6em 0.6em 0;border-radius: 0.8em;font-size: 1.2em;background: rgba(255,255,255,0.12);}.wo-button__text{margin-left: 0.6em;line-height: 1.4;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-button--primary{background: rgba(255,255,255,0.24);}.wo-button.focus{background: #fff;color: #16181a;}.wo-modes{position: relative;display: flex;flex-wrap: wrap;align-items: center;margin: 0.4em 0 1em;}.wo-segment{display: flex;margin: 0 1.2em 0.6em 0;padding: 0.3em;border-radius: 1em;background: rgba(0,0,0,0.3);}.wo-segment__item{padding: 0.65em 1.1em;border-radius: 0.6em;font-size: 1.15em;line-height: 1.2;color: rgba(255,255,255,0.75);white-space: nowrap;}.wo-segment__item.is-active{background: rgba(255,255,255,0.18);color: #fff;}.wo-toggle{display: flex;align-items: center;margin-bottom: 0.6em;padding: 0.75em 1em;border-radius: 0.7em;font-size: 1.15em;line-height: 1.2;}.wo-toggle__box{position: relative;width: 1.1em;height: 1.1em;margin-right: 0.6em;border: 0.14em solid currentColor;border-radius: 0.3em;flex-shrink: 0;}.wo-toggle.is-active .wo-toggle__box:after{content: '';position: absolute;top: 0.14em;left: 0.14em;right: 0.14em;bottom: 0.14em;border-radius: 0.12em;background: currentColor;}.wo-segment__item.focus,.wo-toggle.focus{background: #fff;color: #16181a;}.wo-warning{max-width: 50em;margin-bottom: 1em;font-size: 1.15em;line-height: 1.4;color: #f3b95f;}.wo-row{position: relative;display: flex;align-items: stretch;}.wo-row__number{width: 1.7em;padding-top: 0.62em;font-size: 2.3em;line-height: 1;font-weight: 300;text-align: right;color: rgba(255,255,255,0.8);flex-shrink: 0;}.wo-row__thread{position: relative;width: 3.4em;flex-shrink: 0;}.wo-row__thread:before{content: '';position: absolute;top: 0;bottom: 0;left: 50%;width: 0.14em;margin-left: -0.07em;background: rgba(255,255,255,0.18);}.wo-row:first-child .wo-row__thread:before{top: 2.1em;}.wo-row:last-child .wo-row__thread:before{bottom: auto;height: 2.1em;}.wo-row__node{position: absolute;top: 1.7em;left: 50%;width: 1em;height: 1em;margin-left: -0.5em;border: 0.22em solid #82888f;border-radius: 50%;background: #1d1f20;box-sizing: border-box;}.is-watched>.wo-row__thread .wo-row__node{background: #fff;border-color: #fff;}.wo-row__main{display: flex;flex: 1 1 auto;min-width: 0;margin: 0.35em 0;padding: 0.7em;border-radius: 1em;}.wo-row__poster{position: relative;width: 5.6em;height: 8.4em;border-radius: 0.5em;background: rgba(255,255,255,0.08);overflow: hidden;flex-shrink: 0;}.wo-row__text{flex: 1 1 auto;min-width: 0;margin-left: 1.2em;align-self: center;}.wo-row__title{font-size: 1.55em;line-height: 1.25;font-weight: 600;}.wo-row__seasons{margin-left: 0.5em;font-weight: 400;color: rgba(255,255,255,0.75);}.wo-row__here{display: inline-block;margin-left: 0.7em;padding: 0.15em 0.55em;border-radius: 0.4em;font-size: 0.68em;font-weight: 400;vertical-align: middle;background: rgba(255,255,255,0.2);}.wo-row__meta{margin-top: 0.4em;font-size: 1.15em;line-height: 1.35;color: rgba(255,255,255,0.7);}.wo-row__meta .wo-level{margin-right: 0.8em;}.wo-row__why{margin-top: 0.35em;font-size: 1.15em;line-height: 1.4;}.wo-row__about{max-width: 60em;max-height: 2.8em;margin-top: 0.35em;font-size: 1.05em;line-height: 1.4;color: rgba(255,255,255,0.7);overflow: hidden;display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;}.wo-row__proof{margin-top: 0.4em;font-size: 1em;line-height: 1.35;color: rgba(255,255,255,0.5);}.wo-row__status{display: flex;align-items: center;align-self: center;width: 13em;margin-left: 0.8em;padding: 0.8em 0.9em;border-radius: 0.8em;font-size: 1.1em;line-height: 1.2;color: rgba(255,255,255,0.75);flex-shrink: 0;box-sizing: border-box;}.wo-row__label{margin-left: 0.6em;}.wo-row.is-watched .wo-row__poster,.wo-row.is-watched .wo-row__text,.wo-row.is-skipped .wo-row__poster,.wo-row.is-skipped .wo-row__text{opacity: 0.55;}.wo-row.is-watched .wo-row__main.focus>div,.wo-row.is-skipped .wo-row__main.focus>div{opacity: 1;}.wo-row__main.focus{background: rgba(255,255,255,0.12);box-shadow: 0 0 0 0.2em #fff;}.wo-row__status.focus{background: #fff;color: #16181a;}.wo-row__number .wo-icon{width: 0.8em;height: 0.8em;}.wo-timeline{margin: 0 -1.5em;}.wo-stop{position: relative;}.wo-stop__point{font-weight: 300;line-height: 1;color: rgba(255,255,255,0.85);}.wo-stop__axis{position: relative;}.wo-stop__axis:before{content: '';position: absolute;background: rgba(255,255,255,0.2);}.wo-stop__node{position: absolute;width: 1em;height: 1em;border: 0.22em solid #82888f;border-radius: 50%;background: #1d1f20;box-sizing: border-box;}.wo-stop.is-watched .wo-stop__node{background: #fff;border-color: #fff;}.wo-stop__poster{position: relative;border-radius: 0.7em;background: rgba(255,255,255,0.08);}.wo-stop__poster img{border-radius: 0.7em;}.wo-stop__title{font-size: 1.2em;line-height: 1.3;font-weight: 600;overflow: hidden;}.wo-stop__meta{margin: 0.35em 0;font-size: 1.05em;color: rgba(255,255,255,0.65);}.wo-stop.focus .wo-stop__poster{box-shadow: 0 0 0 0.22em #fff;}.wo-timeline--wide .wo-timeline__line{display: flex;padding: 0.5em 0;}.wo-timeline--wide .wo-stop{width: 12em;padding-right: 1.4em;box-sizing: content-box;flex-shrink: 0;}.wo-timeline--wide .wo-stop__point{height: 1em;font-size: 2em;}.wo-timeline--wide .wo-stop__axis{height: 2.6em;margin-right: -1.4em;}.wo-timeline--wide .wo-stop__axis:before{top: 50%;left: 0;right: 0;height: 0.14em;margin-top: -0.07em;}.wo-timeline--wide .wo-stop:last-child .wo-stop__axis:before{right: auto;width: 0.5em;}.wo-timeline--wide .wo-stop__node{top: 50%;left: 0;margin-top: -0.5em;}.wo-timeline--wide .wo-stop__poster{height: 18em;}.wo-timeline--wide .wo-stop__text{margin-top: 0.8em;}.wo-timeline--wide .wo-stop__title{max-height: 2.6em;}.wo-timeline--tall{margin: 0;}.wo-timeline--tall .wo-stop{display: flex;padding: 0.7em 0;}.wo-timeline--tall .wo-stop__point{width: 2.3em;font-size: 1.7em;text-align: right;padding-top: 0.2em;flex-shrink: 0;}.wo-timeline--tall .wo-stop__axis{width: 2.6em;margin: -0.7em 0;flex-shrink: 0;}.wo-timeline--tall .wo-stop__axis:before{top: 0;bottom: 0;left: 50%;width: 0.14em;margin-left: -0.07em;}.wo-timeline--tall .wo-stop__node{top: 1.35em;left: 50%;margin-left: -0.5em;}.wo-timeline--tall .wo-stop__card{display: flex;flex: 1 1 auto;min-width: 0;}.wo-timeline--tall .wo-stop__poster{width: 7em;height: 10.5em;flex-shrink: 0;}.wo-timeline--tall .wo-stop__text{min-width: 0;margin-left: 1.2em;align-self: center;}.wo-rail{margin: 0 -1.5em 2.2em;}.wo-rail__title{padding: 0 1.15em;margin-bottom: 0.7em;font-size: 1.4em;font-weight: 600;}.wo-rail__line{display: flex;padding: 0.4em 0;}.wo-rail>.wo-button{margin-left: 1.25em;display: inline-flex;}.wo-rail__blank{height: 17em;}.wo-list + .wo-rail,.wo-timeline + .wo-rail,.wo-hero + .wo-rail{margin-top: 2.4em;}.wo-poster{width: 11em;margin-right: 1.3em;flex-shrink: 0;}.wo-poster__image{position: relative;height: 16.5em;border-radius: 0.8em;background: rgba(255,255,255,0.08);}.wo-poster__image img{border-radius: 0.8em;}.wo-poster__title{max-height: 2.6em;margin-top: 0.8em;font-size: 1.15em;line-height: 1.3;overflow: hidden;}.wo-poster__note{margin-top: 0.4em;font-size: 1em;line-height: 1.3;color: rgba(255,255,255,0.6);}.wo-poster.focus .wo-poster__image{box-shadow: 0 0 0 0.22em #fff;}.wo-poster__mark,.wo-stop__mark{position: absolute;top: 0.5em;right: 0.5em;width: 2.2em;height: 2.2em;padding: 0.35em;border-radius: 50%;background: rgba(0,0,0,0.7);box-sizing: border-box;z-index: 1;}.is-none .wo-poster__mark,.is-none .wo-stop__mark{display: none;}.wo-wide{width: 21em;margin-right: 1.3em;flex-shrink: 0;}.wo-wide__image{position: relative;height: 11.8em;border-radius: 0.8em;background: rgba(255,255,255,0.08);overflow: hidden;}.wo-wide__image .wo-progress__bar{position: absolute;left: 0.9em;right: 0.9em;bottom: 0.9em;z-index: 1;background: rgba(255,255,255,0.35);}.wo-wide__title{margin-top: 0.7em;font-size: 1.2em;line-height: 1.3;font-weight: 600;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-wide__note{margin-top: 0.3em;font-size: 1.05em;line-height: 1.3;color: rgba(255,255,255,0.6);white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-wide.focus .wo-wide__image{box-shadow: 0 0 0 0.22em #fff;}.wo-tile{width: 17em;padding: 1.1em;margin-right: 1.1em;border-radius: 0.8em;background: rgba(255,255,255,0.08);flex-shrink: 0;box-sizing: border-box;}.wo-tile__title{font-size: 1.2em;line-height: 1.3;font-weight: 600;}.wo-tile__note{max-height: 2.8em;margin-top: 0.4em;font-size: 1em;line-height: 1.4;color: rgba(255,255,255,0.6);overflow: hidden;}.wo-tile.focus{background: #fff;color: #16181a;}.wo-tile.focus .wo-tile__note{color: rgba(0,0,0,0.65);}.wo-row__poster img,.wo-stop__poster img,.wo-poster__image img,.wo-wide__image img{position: absolute;top: 0;left: 0;width: 100%;height: 100%;object-fit: cover;opacity: 0;transition: opacity 0.3s;}.is-ready>img{opacity: 1 !important;}.wo-noimage{position: absolute;top: 0;left: 0;right: 0;bottom: 0;display: flex;align-items: center;justify-content: center;padding: 0.6em;font-size: 0.95em;line-height: 1.25;text-align: center;color: rgba(255,255,255,0.6);overflow: hidden;word-wrap: break-word;}.wo-search{display: flex;align-items: center;max-width: 46em;height: 3.2em;margin: 0.5em 0 2em;padding: 0 1.2em;border-radius: 0.9em;font-size: 1.3em;background: rgba(255,255,255,0.1);color: rgba(255,255,255,0.7);box-sizing: border-box;}.wo-search span + span{margin-left: 0.8em;line-height: 1.4;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-search__query{color: #fff;}.wo-search.focus,.wo-search.focus .wo-search__query{background: #fff;color: #16181a;}.wo-heading{margin: 0.4em 0 0.9em;font-size: 2.2em;font-weight: 600;}.wo-grid{display: flex;flex-wrap: wrap;margin-right: -1.3em;}.wo-grid .wo-poster{margin-bottom: 1.8em;}.wo-message,.wo-loading{max-width: 46em;padding: 7em 0 0;}.wo-message__title{font-size: 2.2em;line-height: 1.2;font-weight: 600;}.wo-message__text{margin-top: 0.7em;font-size: 1.3em;line-height: 1.5;color: rgba(255,255,255,0.75);}.wo-loading__bar{width: 24em;max-width: 100%;height: 0.35em;border-radius: 0.2em;background: rgba(255,255,255,0.15);overflow: hidden;}.wo-loading__fill{width: 25%;height: 100%;border-radius: 0.2em;background: #fff;-webkit-animation: wo-wait 1.4s ease-in-out infinite alternate;animation: wo-wait 1.4s ease-in-out infinite alternate;}.wo-loading__bar.is-exact .wo-loading__fill{-webkit-animation: none;animation: none;transition: width 0.3s;}.wo-loading__text{margin-top: 1em;font-size: 1.3em;color: rgba(255,255,255,0.75);}@-webkit-keyframes wo-wait{from{-webkit-transform: translateX(0);}to{-webkit-transform: translateX(300%);}}@keyframes wo-wait{from{transform: translateX(0);}to{transform: translateX(300%);}}.wo-sources{font-size: 1.2em;line-height: 1.5;}.wo-sources p{margin: 0 0 1em;}body.no--animation .wo *,body.no--animation .wo{transition: none !important;-webkit-animation: none !important;animation: none !important;}@media screen and (max-width: 767px){.wo-hero__art{width: auto;left: -1.5em;height: 24em;-webkit-mask-image: linear-gradient(to top,transparent,#000 70%);mask-image: linear-gradient(to top,transparent,#000 70%);}.wo-hero__art.is-ready{opacity: 0.4;}.wo-hero{padding-top: 5em;}.wo-hero__title{font-size: 2.7em;}.wo-button{height: 3.4em;max-width: 100%;box-sizing: border-box;}.wo-segment{width: 100%;margin-right: 0;}.wo-segment__item{flex: 1 1 auto;padding: 0.9em 0.4em;text-align: center;}.wo-row__number{width: 1.25em;font-size: 1.7em;padding-top: 0.95em;}.wo-row__thread{width: 2em;}.wo-row__main{padding: 0.6em 0.3em;}.wo-row__text{margin-left: 1em;align-self: flex-start;}.wo-row__title{font-size: 1.45em;}.wo-row__status{width: 4em;height: 4em;margin-left: 0;padding: 0;justify-content: center;align-self: flex-start;margin-top: 0.6em;}.wo-row__label{display: none;}.wo-poster{width: 11.5em;}.wo-poster__image{height: 17.2em;}.wo-search{font-size: 1.35em;}}";
+   var styles = ".wo{color: #fff;}.wo:before{content: '';position: fixed;top: 0;left: 0;right: 0;bottom: 0;z-index: -1;background: rgba(17,19,21,0.82);}.wo__body{padding: 0 1.5em 4em;}.wo .selector{cursor: pointer;}.wo-icon{display: inline-block;width: 1.5em;height: 1.5em;flex-shrink: 0;}.wo-check{stroke: #16181a;}.wo-row__status.focus .wo-check{stroke: #fff;}.wo-icon svg{display: block;width: 100%;height: 100%;}.wo-level{font-weight: 600;}.wo-level-0 .wo-level{color: #f3b95f;}.wo-level-1 .wo-level{color: #8dbcf5;}.wo-level-2 .wo-level{color: #b9bec4;}.wo-level-0 .wo-row__node,.wo-level-0 .wo-stop__node{border-color: #f3b95f;}.wo-level-1 .wo-row__node,.wo-level-1 .wo-stop__node{border-color: #8dbcf5;}.wo-level-2 .wo-row__node,.wo-level-2 .wo-stop__node{border-color: #82888f;}.wo-hero{position: relative;padding: 1em 0 1.6em;}.wo-hero__art{position: absolute;top: -2.5em;right: -1.5em;width: 62%;height: 27em;overflow: hidden;opacity: 0;transition: opacity 0.5s;-webkit-mask-image: linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);-webkit-mask-composite: source-in;mask-image: linear-gradient(to left,#000 35%,transparent),linear-gradient(to top,transparent,#000 45%);mask-composite: intersect;}.wo-hero__art.is-ready{opacity: 0.55;}.wo-hero__art img{width: 100%;height: 100%;object-fit: cover;object-position: 50% 20%;}.wo-hero__title{position: relative;max-width: 14.5em;font-size: 3.4em;line-height: 1.1;font-weight: 600;}.wo-hero__facts{position: relative;margin-top: 0.7em;font-size: 1.2em;color: rgba(255,255,255,0.65);}.wo-hero__lead{position: relative;max-width: 32em;margin-top: 0.9em;font-size: 1.55em;line-height: 1.4;}.wo-hero__about{position: relative;max-width: 44em;margin-top: 0.7em;font-size: 1.2em;line-height: 1.5;color: rgba(255,255,255,0.7);display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 3;overflow: hidden;max-height: 4.5em;}.wo-progress{position: relative;max-width: 44em;margin-top: 1.4em;}.wo-progress__bar{height: 0.35em;border-radius: 0.2em;background: rgba(255,255,255,0.18);overflow: hidden;}.wo-progress__fill{height: 100%;border-radius: 0.2em;background: #fff;transition: width 0.4s;}.wo-progress__text{margin-top: 0.6em;font-size: 1.15em;color: rgba(255,255,255,0.65);}.wo-actions{position: relative;display: flex;flex-wrap: wrap;margin: 1.3em -0.6em -0.6em 0;}.wo-button{display: flex;align-items: center;max-width: 30em;height: 2.9em;padding: 0 1.1em;margin: 0 0.6em 0.6em 0;border-radius: 0.8em;font-size: 1.2em;background: rgba(255,255,255,0.12);}.wo-button__text{margin-left: 0.6em;line-height: 1.4;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-button--primary{background: rgba(255,255,255,0.24);}.wo-button.focus{background: #fff;color: #16181a;}.wo-modes{position: relative;display: flex;flex-wrap: wrap;align-items: center;margin: 0.4em 0 1em;}.wo-segment{display: flex;margin: 0 1.2em 0.6em 0;padding: 0.3em;border-radius: 1em;background: rgba(0,0,0,0.3);}.wo-segment__item{padding: 0.65em 1.1em;border-radius: 0.6em;font-size: 1.15em;line-height: 1.2;color: rgba(255,255,255,0.75);white-space: nowrap;}.wo-segment__item.is-active{background: rgba(255,255,255,0.18);color: #fff;}.wo-toggle{display: flex;align-items: center;margin-bottom: 0.6em;padding: 0.75em 1em;border-radius: 0.7em;font-size: 1.15em;line-height: 1.2;}.wo-toggle__box{position: relative;width: 1.1em;height: 1.1em;margin-right: 0.6em;border: 0.14em solid currentColor;border-radius: 0.3em;flex-shrink: 0;}.wo-toggle.is-active .wo-toggle__box:after{content: '';position: absolute;top: 0.14em;left: 0.14em;right: 0.14em;bottom: 0.14em;border-radius: 0.12em;background: currentColor;}.wo-segment__item.focus,.wo-toggle.focus{background: #fff;color: #16181a;}.wo-origin{margin: -0.4em 0 1.2em;font-size: 1.15em;line-height: 1.4;color: rgba(255,255,255,0.65);}.wo-origin:empty{display: none;}.wo-warning{max-width: 50em;margin-bottom: 1em;font-size: 1.15em;line-height: 1.4;color: #f3b95f;}.wo-row{position: relative;display: flex;align-items: stretch;}.wo-row__number{width: 1.7em;padding-top: 0.62em;font-size: 2.3em;line-height: 1;font-weight: 300;text-align: right;color: rgba(255,255,255,0.8);flex-shrink: 0;}.wo-row__thread{position: relative;width: 3.4em;flex-shrink: 0;}.wo-row__thread:before{content: '';position: absolute;top: 0;bottom: 0;left: 50%;width: 0.14em;margin-left: -0.07em;background: rgba(255,255,255,0.18);}.wo-row:first-child .wo-row__thread:before{top: 2.1em;}.wo-row:last-child .wo-row__thread:before{bottom: auto;height: 2.1em;}.wo-row__node{position: absolute;top: 1.7em;left: 50%;width: 1em;height: 1em;margin-left: -0.5em;border: 0.22em solid #82888f;border-radius: 50%;background: #1d1f20;box-sizing: border-box;}.is-watched>.wo-row__thread .wo-row__node{background: #fff;border-color: #fff;}.wo-row__main{display: flex;flex: 1 1 auto;min-width: 0;margin: 0.35em 0;padding: 0.7em;border-radius: 1em;}.wo-row__poster{position: relative;width: 5.6em;height: 8.4em;border-radius: 0.5em;background: rgba(255,255,255,0.08);overflow: hidden;flex-shrink: 0;}.wo-row__text{flex: 1 1 auto;min-width: 0;margin-left: 1.2em;align-self: center;}.wo-row__title{font-size: 1.55em;line-height: 1.25;font-weight: 600;}.wo-row__seasons{margin-left: 0.5em;font-weight: 400;color: rgba(255,255,255,0.75);}.wo-row__here{display: inline-block;margin-left: 0.7em;padding: 0.15em 0.55em;border-radius: 0.4em;font-size: 0.68em;font-weight: 400;vertical-align: middle;background: rgba(255,255,255,0.2);}.wo-row__meta{margin-top: 0.4em;font-size: 1.15em;line-height: 1.35;color: rgba(255,255,255,0.7);}.wo-row__meta .wo-level{margin-right: 0.8em;}.wo-row__why{margin-top: 0.35em;font-size: 1.15em;line-height: 1.4;}.wo-row__about{max-width: 60em;max-height: 2.8em;margin-top: 0.35em;font-size: 1.05em;line-height: 1.4;color: rgba(255,255,255,0.7);overflow: hidden;display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;}.wo-row__proof{margin-top: 0.4em;font-size: 1em;line-height: 1.35;color: rgba(255,255,255,0.5);}.wo-row__status{display: flex;align-items: center;align-self: center;width: 13em;margin-left: 0.8em;padding: 0.8em 0.9em;border-radius: 0.8em;font-size: 1.1em;line-height: 1.2;color: rgba(255,255,255,0.75);flex-shrink: 0;box-sizing: border-box;}.wo-row__label{margin-left: 0.6em;}.wo-row.is-watched .wo-row__poster,.wo-row.is-watched .wo-row__text,.wo-row.is-skipped .wo-row__poster,.wo-row.is-skipped .wo-row__text{opacity: 0.55;}.wo-row.is-watched .wo-row__main.focus>div,.wo-row.is-skipped .wo-row__main.focus>div{opacity: 1;}.wo-row__main.focus{background: rgba(255,255,255,0.12);box-shadow: 0 0 0 0.2em #fff;}.wo-row__status.focus{background: #fff;color: #16181a;}.wo-row__number .wo-icon{width: 0.8em;height: 0.8em;}.wo-timeline{margin: 0 -1.5em;}.wo-stop{position: relative;}.wo-stop__point{font-weight: 300;line-height: 1;color: rgba(255,255,255,0.85);}.wo-stop__axis{position: relative;}.wo-stop__axis:before{content: '';position: absolute;background: rgba(255,255,255,0.2);}.wo-stop__node{position: absolute;width: 1em;height: 1em;border: 0.22em solid #82888f;border-radius: 50%;background: #1d1f20;box-sizing: border-box;}.wo-stop.is-watched .wo-stop__node{background: #fff;border-color: #fff;}.wo-stop__poster{position: relative;border-radius: 0.7em;background: rgba(255,255,255,0.08);}.wo-stop__poster img{border-radius: 0.7em;}.wo-stop__title{font-size: 1.2em;line-height: 1.3;font-weight: 600;overflow: hidden;}.wo-stop__meta{margin: 0.35em 0;font-size: 1.05em;color: rgba(255,255,255,0.65);}.wo-stop.focus .wo-stop__poster{box-shadow: 0 0 0 0.22em #fff;}.wo-timeline--wide .wo-timeline__line{display: flex;padding: 0.5em 0;}.wo-timeline--wide .wo-stop{width: 12em;padding-right: 1.4em;box-sizing: content-box;flex-shrink: 0;}.wo-timeline--wide .wo-stop__point{height: 1em;font-size: 2em;}.wo-timeline--wide .wo-stop__axis{height: 2.6em;margin-right: -1.4em;}.wo-timeline--wide .wo-stop__axis:before{top: 50%;left: 0;right: 0;height: 0.14em;margin-top: -0.07em;}.wo-timeline--wide .wo-stop:last-child .wo-stop__axis:before{right: auto;width: 0.5em;}.wo-timeline--wide .wo-stop__node{top: 50%;left: 0;margin-top: -0.5em;}.wo-timeline--wide .wo-stop__poster{height: 18em;}.wo-timeline--wide .wo-stop__text{margin-top: 0.8em;}.wo-timeline--wide .wo-stop__title{max-height: 2.6em;}.wo-timeline--tall{margin: 0;}.wo-timeline--tall .wo-stop{display: flex;padding: 0.7em 0;}.wo-timeline--tall .wo-stop__point{width: 2.3em;font-size: 1.7em;text-align: right;padding-top: 0.2em;flex-shrink: 0;}.wo-timeline--tall .wo-stop__axis{width: 2.6em;margin: -0.7em 0;flex-shrink: 0;}.wo-timeline--tall .wo-stop__axis:before{top: 0;bottom: 0;left: 50%;width: 0.14em;margin-left: -0.07em;}.wo-timeline--tall .wo-stop__node{top: 1.35em;left: 50%;margin-left: -0.5em;}.wo-timeline--tall .wo-stop__card{display: flex;flex: 1 1 auto;min-width: 0;}.wo-timeline--tall .wo-stop__poster{width: 7em;height: 10.5em;flex-shrink: 0;}.wo-timeline--tall .wo-stop__text{min-width: 0;margin-left: 1.2em;align-self: center;}.wo-rail{margin: 0 -1.5em 2.2em;}.wo-rail__title{padding: 0 1.15em;margin-bottom: 0.7em;font-size: 1.4em;font-weight: 600;}.wo-rail__line{display: flex;padding: 0.4em 0;}.wo-rail>.wo-button{margin-left: 1.25em;display: inline-flex;}.wo-rail__blank{height: 17em;}.wo-list + .wo-rail,.wo-timeline + .wo-rail,.wo-hero + .wo-rail{margin-top: 2.4em;}.wo-poster{width: 11em;margin-right: 1.3em;flex-shrink: 0;}.wo-poster__image{position: relative;height: 16.5em;border-radius: 0.8em;background: rgba(255,255,255,0.08);}.wo-poster__image img{border-radius: 0.8em;}.wo-poster__title{max-height: 2.6em;margin-top: 0.8em;font-size: 1.15em;line-height: 1.3;overflow: hidden;}.wo-poster__note{margin-top: 0.4em;font-size: 1em;line-height: 1.3;color: rgba(255,255,255,0.6);}.wo-poster.focus .wo-poster__image{box-shadow: 0 0 0 0.22em #fff;}.wo-poster__mark,.wo-stop__mark{position: absolute;top: 0.5em;right: 0.5em;width: 2.2em;height: 2.2em;padding: 0.35em;border-radius: 50%;background: rgba(0,0,0,0.7);box-sizing: border-box;z-index: 1;}.is-none .wo-poster__mark,.is-none .wo-stop__mark{display: none;}.wo-wide{width: 21em;margin-right: 1.3em;flex-shrink: 0;}.wo-wide__image{position: relative;height: 11.8em;border-radius: 0.8em;background: rgba(255,255,255,0.08);overflow: hidden;}.wo-wide__image .wo-progress__bar{position: absolute;left: 0.9em;right: 0.9em;bottom: 0.9em;z-index: 1;background: rgba(255,255,255,0.35);}.wo-wide__title{margin-top: 0.7em;font-size: 1.2em;line-height: 1.3;font-weight: 600;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-wide__note{margin-top: 0.3em;font-size: 1.05em;line-height: 1.3;color: rgba(255,255,255,0.6);white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-wide.focus .wo-wide__image{box-shadow: 0 0 0 0.22em #fff;}.wo-tile{width: 17em;padding: 1.1em;margin-right: 1.1em;border-radius: 0.8em;background: rgba(255,255,255,0.08);flex-shrink: 0;box-sizing: border-box;}.wo-tile__title{font-size: 1.2em;line-height: 1.3;font-weight: 600;}.wo-tile__note{max-height: 2.8em;margin-top: 0.4em;font-size: 1em;line-height: 1.4;color: rgba(255,255,255,0.6);overflow: hidden;}.wo-tile.focus{background: #fff;color: #16181a;}.wo-tile.focus .wo-tile__note{color: rgba(0,0,0,0.65);}.wo-row__poster img,.wo-stop__poster img,.wo-poster__image img,.wo-wide__image img{position: absolute;top: 0;left: 0;width: 100%;height: 100%;object-fit: cover;opacity: 0;transition: opacity 0.3s;}.is-ready>img{opacity: 1 !important;}.wo-noimage{position: absolute;top: 0;left: 0;right: 0;bottom: 0;display: flex;align-items: center;justify-content: center;padding: 0.6em;font-size: 0.95em;line-height: 1.25;text-align: center;color: rgba(255,255,255,0.6);overflow: hidden;word-wrap: break-word;}.wo-search{display: flex;align-items: center;max-width: 46em;height: 3.2em;margin: 0.5em 0 2em;padding: 0 1.2em;border-radius: 0.9em;font-size: 1.3em;background: rgba(255,255,255,0.1);color: rgba(255,255,255,0.7);box-sizing: border-box;}.wo-search span + span{margin-left: 0.8em;line-height: 1.4;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.wo-search__query{color: #fff;}.wo-search.focus,.wo-search.focus .wo-search__query{background: #fff;color: #16181a;}.wo-heading{margin: 0.4em 0 0.9em;font-size: 2.2em;font-weight: 600;}.wo-grid{display: flex;flex-wrap: wrap;margin-right: -1.3em;}.wo-grid .wo-poster{margin-bottom: 1.8em;}.wo-message,.wo-loading{max-width: 46em;padding: 7em 0 0;}.wo-message__title{font-size: 2.2em;line-height: 1.2;font-weight: 600;}.wo-message__text{margin-top: 0.7em;font-size: 1.3em;line-height: 1.5;color: rgba(255,255,255,0.75);}.wo-loading__bar{width: 24em;max-width: 100%;height: 0.35em;border-radius: 0.2em;background: rgba(255,255,255,0.15);overflow: hidden;}.wo-loading__fill{width: 25%;height: 100%;border-radius: 0.2em;background: #fff;-webkit-animation: wo-wait 1.4s ease-in-out infinite alternate;animation: wo-wait 1.4s ease-in-out infinite alternate;}.wo-loading__bar.is-exact .wo-loading__fill{-webkit-animation: none;animation: none;transition: width 0.3s;}.wo-loading__text{margin-top: 1em;font-size: 1.3em;color: rgba(255,255,255,0.75);}@-webkit-keyframes wo-wait{from{-webkit-transform: translateX(0);}to{-webkit-transform: translateX(300%);}}@keyframes wo-wait{from{transform: translateX(0);}to{transform: translateX(300%);}}.wo-sources{font-size: 1.2em;line-height: 1.5;}.wo-sources p{margin: 0 0 1em;}body.no--animation .wo *,body.no--animation .wo{transition: none !important;-webkit-animation: none !important;animation: none !important;}@media screen and (max-width: 767px){.wo-hero__art{width: auto;left: -1.5em;height: 24em;-webkit-mask-image: linear-gradient(to top,transparent,#000 70%);mask-image: linear-gradient(to top,transparent,#000 70%);}.wo-hero__art.is-ready{opacity: 0.4;}.wo-hero{padding-top: 5em;}.wo-hero__title{font-size: 2.7em;}.wo-button{height: 3.4em;max-width: 100%;box-sizing: border-box;}.wo-segment{width: 100%;margin-right: 0;}.wo-segment__item{flex: 1 1 auto;padding: 0.9em 0.4em;text-align: center;}.wo-row__number{width: 1.25em;font-size: 1.7em;padding-top: 0.95em;}.wo-row__thread{width: 2em;}.wo-row__main{padding: 0.6em 0.3em;}.wo-row__text{margin-left: 1em;align-self: flex-start;}.wo-row__title{font-size: 1.45em;}.wo-row__status{width: 4em;height: 4em;margin-left: 0;padding: 0;justify-content: center;align-self: flex-start;margin-top: 0.6em;}.wo-row__label{display: none;}.wo-poster{width: 11.5em;}.wo-poster__image{height: 17.2em;}.wo-search{font-size: 1.35em;}}";
 
    /** Тексты интерфейса. Остальные языки Lampa подставляет из русского. */
    var TEXT = {
@@ -132,9 +132,12 @@
        ru: 'база WatchOrder',
        en: 'WatchOrder database'
      },
-     source_wikidata: {
-       ru: 'Wikidata',
-       en: 'Wikidata'
+     source_people: {
+       ru: '{n} списков зрителей',
+       en: '{n} viewer lists',
+       ru1: '{n} список зрителей',
+       ru2: '{n} списка зрителей',
+       en1: '{n} viewer list'
      },
      source_tmdb: {
        ru: 'TMDB',
@@ -160,6 +163,10 @@
        ru: 'С этого началась серия',
        en: 'Where the series began'
      },
+     why_gap: {
+       ru: 'Часть серии, остальные фильмы которой связаны с этим',
+       en: 'Part of a series whose other films tie into this one'
+     },
      why_previous: {
        ru: 'Предыдущая часть серии',
        en: 'The previous entry'
@@ -171,10 +178,6 @@
      why_prequel_of: {
        ru: 'По сюжету идёт позже, но вышло раньше и знакомит с героями',
        en: 'Set later but released earlier; introduces the characters'
-     },
-     why_spinoff_of: {
-       ru: 'Отсюда вырос этот спин-офф',
-       en: 'The spin-off grew out of this'
      },
      why_short: {
        ru: 'Короткая история в той же вселенной',
@@ -197,8 +200,8 @@
        en: 'Main storyline'
      },
      why_found: {
-       ru: 'Найдено в Wikidata, в проверенный порядок пока не входит',
-       en: 'Found in Wikidata, not yet part of the verified order'
+       ru: 'Зрители ставят это рядом, в базу WatchOrder пока не внесено',
+       en: 'Viewers list it alongside; not in the WatchOrder database yet'
      },
      why_animated: {
        ru: 'Анимация в той же вселенной',
@@ -446,17 +449,51 @@
        ru: 'Удерживайте OK, чтобы поставить отметку',
        en: 'Hold OK to set a status'
      },
-     warn_wikidata: {
-       ru: 'Wikidata не отвечает: список может быть неполным.',
-       en: 'Wikidata is not responding: the list may be incomplete.'
+     warn_people: {
+       ru: 'Списки зрителей не загрузились: показано только то, что знает TMDB.',
+       en: 'Viewer lists did not load: only what TMDB knows is shown.'
+     },
+     by_people: {
+       ru: 'Порядок по {n} спискам зрителей TMDB',
+       en: 'Order based on {n} TMDB viewer lists',
+       ru1: 'Порядок по {n} списку зрителя TMDB',
+       en1: 'Order based on {n} TMDB viewer list'
+     },
+     by_base: {
+       ru: 'Зрители такой порядок не составляли, показан порядок из базы WatchOrder',
+       en: 'No viewer has made this order; the WatchOrder database order is shown'
+     },
+     by_release: {
+       ru: 'Списков зрителей не нашлось, показан порядок выхода',
+       en: 'No viewer lists found; release order is shown'
+     },
+     by_one: {
+       ru: 'Список зрителя «{title}», как он его составил',
+       en: 'A viewer’s list “{title}”, exactly as they made it'
+     },
+     act_people: {
+       ru: 'Списки зрителей',
+       en: 'Viewer lists'
+     },
+     people_common: {
+       ru: 'Общий порядок большинства',
+       en: 'What most viewers agree on'
+     },
+     people_chrono: {
+       ru: 'по хронологии событий',
+       en: 'in story order'
+     },
+     people_link: {
+       ru: 'Список целиком: themoviedb.org/list/{id}',
+       en: 'Full list: themoviedb.org/list/{id}'
      },
      warn_partial: {
        ru: 'Часть карточек не загрузилась.',
        en: 'Some titles failed to load.'
      },
      warn_chrono: {
-       ru: 'Точной хронологии в открытых базах нет. Раньше остальных поставлены только известные приквелы.',
-       en: 'Open databases have no exact chronology. Only known prequels were moved forward.'
+       ru: 'Хронологию зрители не составляли. Раньше остальных поставлены только известные приквелы.',
+       en: 'No viewer has made a chronology. Only known prequels were moved forward.'
      },
      warn_chrono_none: {
        ru: 'Хронология событий неизвестна, показан порядок выхода.',
@@ -495,8 +532,8 @@
        en: 'Favourite universes'
      },
      home_catalog: {
-       ru: 'Проверенные порядки просмотра',
-       en: 'Verified watch orders'
+       ru: 'Порядки от зрителей',
+       en: 'Orders from viewers'
      },
      home_popular: {
        ru: 'Популярные франшизы',
@@ -533,6 +570,13 @@
      search_characters: {
        ru: 'Персонажи',
        en: 'Characters'
+     },
+     n_actors: {
+       ru: '{n} актёров в этой роли',
+       en: '{n} actors in this role',
+       ru1: '{n} актёр в этой роли',
+       ru2: '{n} актёра в этой роли',
+       en1: '{n} actor in this role'
      },
      search_people: {
        ru: 'Актёры и создатели',
@@ -702,17 +746,21 @@
        ru: 'TMDB: названия, постеры, даты, актёры и роли, коллекции. Продукт использует TMDB API, но не одобрен и не сертифицирован TMDB.',
        en: 'TMDB: titles, posters, dates, cast and roles, collections. This product uses the TMDB API but is not endorsed or certified by TMDB.'
      },
-     src_wikidata: {
-       ru: 'Wikidata: франшизы, серии, вселенные, спин-оффы. Лицензия CC0.',
-       en: 'Wikidata: franchises, series, universes, spin-offs. CC0 licence.'
+     src_people: {
+       ru: 'Порядок: списки, которые составляют пользователи TMDB. В каждой паре раньше стоит то, что раньше ставит большинство. У каждого автора один голос.',
+       en: 'Order: lists made by TMDB users. In every pair, the title most viewers put first comes first. One vote per author.'
+     },
+     src_people_date: {
+       ru: 'Списки собраны {date}.',
+       en: 'Lists collected on {date}.'
      },
      src_catalog: {
-       ru: 'База WatchOrder: хронология, ветки и необходимость, составлены вручную. Версия {v}.',
-       en: 'WatchOrder database: chronology, branches and importance, curated by hand. Version {v}.'
+       ru: 'База WatchOrder: состав вселенной, ветки и важность. Порядок в ней решает только спорные места. Версия {v}.',
+       en: 'WatchOrder database: members, branches and importance. Its order only settles ties. Version {v}.'
      },
      src_auto: {
-       ru: 'Для этой вселенной ручной базы нет: порядок рассчитан автоматически.',
-       en: 'No curated data for this universe: the order was computed automatically.'
+       ru: 'Этой вселенной нет в базе WatchOrder: состав и важность определены автоматически по коллекциям TMDB, общим героям и спискам зрителей.',
+       en: 'This universe is not in the WatchOrder database: members and importance come from TMDB collections, shared characters and viewer lists.'
      },
      src_note: {
        ru: 'Единственно верного порядка не существует: это рекомендация, а не правило.',
@@ -1018,12 +1066,10 @@
     */
    var LIMITS = {
      tmdb: 6,
-     wikidata: 2,
      other: 2
    };
    var TIMEOUTS = {
      tmdb: 12000,
-     wikidata: 15000,
      other: 15000
    };
    var RETRIES = 2;
@@ -1205,18 +1251,18 @@
    }
 
    /** Metadata Provider: TMDB. Адреса и ключ берём у Lampa, поэтому её прокси и зеркала работают сами. */
-   var DAY$1 = 1440;
+   var DAY = 1440;
    var CAST_LIMIT = 30;
-   function language$1() {
+   function language() {
      return Lampa.Storage.field('tmdb_lang') || Lampa.Storage.get('language', 'ru') || 'ru';
    }
-   function request(path, params, ttl, map) {
-     var query = ['language=' + language$1()];
+   function request(path, params, ttl, map, anyLanguage) {
+     var query = anyLanguage ? [] : ['language=' + language()];
      for (var name in params) query.push(name + '=' + encodeURIComponent(params[name]));
      var tail = query.join('&');
      return getJSON(Lampa.TMDB.api(path + '?api_key=' + (get('tmdb_key') || Lampa.TMDB.key()) + '&' + tail), {
        source: 'tmdb',
-       key: 'tmdb2:' + path + '?' + tail,
+       key: 'tmdb3:' + path + '?' + tail,
        ttl: ttl,
        map: map
      });
@@ -1302,19 +1348,18 @@
        votes: json.vote_count || 0,
        rating: json.vote_average || 0,
        imdb: json.imdb_id || ids.imdb_id || '',
-       tvdb: ids.tvdb_id || 0,
-       wikidata: ids.wikidata_id || ''
+       tvdb: ids.tvdb_id || 0
      };
    }
    function work(type, id) {
      return request(type + '/' + id, {
        append_to_response: (type === 'tv' ? 'aggregate_credits' : 'credits') + ',keywords,external_ids'
-     }, DAY$1 * 7, function (json) {
+     }, DAY * 7, function (json) {
        return normalizeWork(json, type);
      });
    }
    function collection(id) {
-     return request('collection/' + id, {}, DAY$1 * 7, function (json) {
+     return request('collection/' + id, {}, DAY * 7, function (json) {
        return {
          id: json.id,
          title: json.name || '',
@@ -1393,7 +1438,7 @@
        'vote_count.gte': 50
      };
      params[type === 'tv' ? 'first_air_date_year' : 'primary_release_year'] = year;
-     return request('discover/' + type, params, DAY$1, function (json) {
+     return request('discover/' + type, params, DAY, function (json) {
        return (json.results || []).map(function (item) {
          return brief(item, type);
        });
@@ -1402,7 +1447,7 @@
    function findExternal(id, source) {
      return request('find/' + id, {
        external_source: source
-     }, DAY$1 * 7, function (json) {
+     }, DAY * 7, function (json) {
        return (json.movie_results || []).map(function (item) {
          return brief(item, 'movie');
        }).concat((json.tv_results || []).map(function (item) {
@@ -1411,7 +1456,7 @@
      });
    }
    function person(id) {
-     return request('person/' + id + '/combined_credits', {}, DAY$1, function (json) {
+     return request('person/' + id + '/combined_credits', {}, DAY, function (json) {
        var seen = {};
        return (json.cast || []).filter(function (item) {
          var ref = makeRef(item.media_type, item.id);
@@ -1422,12 +1467,14 @@
          if (seen[ref] || noise || (item.vote_count || 0) < 20) return false;
          return seen[ref] = true;
        }).map(function (item) {
-         return brief(item);
+         var work = brief(item);
+         work.roles = splitCharacters(item.character);
+         return work;
        });
      });
    }
    function popular(type) {
-     return request('trending/' + type + '/week', {}, DAY$1, function (json) {
+     return request('trending/' + type + '/week', {}, DAY, function (json) {
        return (json.results || []).map(function (item) {
          return brief(item, type);
        });
@@ -1438,9 +1485,90 @@
        sort_by: 'popularity.desc',
        'vote_count.gte': 3000,
        page: page
-     }, DAY$1, function (json) {
+     }, DAY, function (json) {
        return (json.results || []).map(function (item) {
          return brief(item, 'movie');
+       });
+     });
+   }
+
+   /** Списки пользователей, в которые входит произведение. Язык не указываем: с ним TMDB отдаёт лишь малую часть. */
+   function listsWith(ref, page) {
+     var path = (ref.charAt(0) === 't' ? 'tv/' : 'movie/') + ref.slice(1) + '/lists';
+     return request(path, {
+       page: page
+     }, DAY * 14, function (json) {
+       return {
+         total: json.total_results || 0,
+         pages: json.total_pages || 0,
+         lists: (json.results || []).map(function (list) {
+           return {
+             id: list.id,
+             name: list.name || '',
+             about: (list.description || '').slice(0, 200),
+             size: list.item_count || 0
+           };
+         })
+       };
+     }, true);
+   }
+   var listPage = function listPage(id, page) {
+     return request('list/' + id, {
+       page: page
+     }, DAY * 14, function (json) {
+       return {
+         id: Number(json.id),
+         name: json.name || '',
+         about: (json.description || '').slice(0, 200),
+         by: json.created_by || '',
+         size: json.item_count || 0,
+         pages: json.total_pages || Math.ceil((json.item_count || 0) / 20),
+         order: (json.items || []).map(function (item) {
+           return makeRef(item.media_type, item.id);
+         })
+       };
+     }, true);
+   };
+
+   /** Список целиком, в том порядке, в каком его составил автор. */
+   function list(id) {
+     return listPage(id, 1).then(function (first) {
+       var rest = [];
+       for (var i = 2; i <= Math.min(first.pages, 6); i++) rest.push(listPage(id, i));
+       return Promise.all(rest).then(function (pages) {
+         return {
+           id: first.id,
+           name: first.name,
+           about: first.about,
+           by: first.by,
+           size: first.size,
+           order: uniq(pages.reduce(function (all, page) {
+             return all.concat(page.order);
+           }, first.order))
+         };
+       });
+     });
+   }
+   var listName = function listName(id) {
+     return listPage(id, 1).then(function (list) {
+       return {
+         id: id,
+         name: list.name,
+         size: list.size
+       };
+     });
+   };
+   function searchCollections(query) {
+     return request('search/collection', {
+       query: query
+     }, 60, function (json) {
+       return (json.results || []).map(function (item) {
+         return {
+           id: item.id,
+           title: item.name || '',
+           original: item.original_name || '',
+           backdrop: item.backdrop_path || ''
+         };
        });
      });
    }
@@ -1481,6 +1609,7 @@
      before: svg('<path d="M4 6h10M4 12h7M4 18h10"/><path d="M21 7l-5 5 5 5"/>'),
      timeline: svg('<path d="M2 12h20"/><circle cx="6" cy="12" r="2.4" fill="currentColor"/><circle cx="13" cy="12" r="2.4" fill="currentColor"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/>'),
      list: svg('<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>'),
+     people: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.2 1 3.5 3.2 3.5 6"/>'),
      more: svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>'),
      retry: svg('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>'),
      search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'),
@@ -1550,11 +1679,12 @@
        query: query
      });
    };
-   var openList = function openList(kind, id, name) {
+   var openList = function openList(kind, id, name, role) {
      return push(SCREEN.list, name, {
        kind: kind,
        id: id,
-       name: name
+       name: name,
+       role: role || ''
      });
    };
 
@@ -1867,7 +1997,7 @@
     * needs: «цель < обязательно ; рекомендуется ; дополнительно». Перечень исчерпывающий: чего в нём нет, перед целью не нужно.
     * Подсказка с названием нужна только проверке идентификаторов, в интерфейс она не попадает.
     */
-   var words = function words(text) {
+   var words$1 = function words(text) {
      return (text || '').trim().split(/\s+/).filter(Boolean);
    };
    var lines = function lines(text) {
@@ -1880,7 +2010,7 @@
      var needs = {};
      lines(data.items).forEach(function (line) {
        var parts = line.split('|');
-       var head = words(parts[0]);
+       var head = words$1(parts[0]);
        var item = {
          k: head[1],
          h: (parts[1] || '').trim()
@@ -1892,8 +2022,8 @@
      });
      lines(data.needs).forEach(function (line) {
        var parts = line.split('<');
-       var lists = parts[1].split(';').map(words);
-       words(parts[0]).forEach(function (target) {
+       var lists = parts[1].split(';').map(words$1);
+       words$1(parts[0]).forEach(function (target) {
          needs[target] = {
            req: lists[0] || [],
            rec: lists[1] || [],
@@ -1902,18 +2032,17 @@
        });
      });
      for (var target in data.why || {}) if (needs[target]) needs[target].why = data.why[target];
-     var order = words(data.order);
+     var order = words$1(data.order);
      return {
        id: data.id,
        title: data.title,
        about: data.about || null,
        alias: data.alias || [],
-       wd: data.wd || [],
        collections: data.collections || [],
-       exclude: words(data.exclude),
+       exclude: words$1(data.exclude),
        items: items,
        order: order,
-       chrono: data.chrono === 'order' ? order : words(data.chrono),
+       chrono: data.chrono === 'order' ? order : words$1(data.chrono),
        needs: needs
      };
    }
@@ -1929,7 +2058,6 @@
        en: 'Films and series by Marvel Studios sharing one continuity. Start with Iron Man: release order keeps the surprises intact.'
      },
      alias: ['MCU', 'КВМ', 'Марвел', 'Мстители', 'Avengers'],
-     wd: ['Q642878'],
      items: "\n        m1726 core | Iron Man 2008\n        m1724 core | The Incredible Hulk 2008\n        m10138 core | Iron Man 2 2010\n        m10195 core | Thor 2011\n        m1771 core | Captain America: The First Avenger 2011\n        m24428 core | The Avengers 2012\n        m68721 core | Iron Man 3 2013\n        m76338 core | Thor: The Dark World 2013\n        m100402 core | Captain America: The Winter Soldier 2014\n        m118340 core | Guardians of the Galaxy 2014\n        m99861 core | Avengers: Age of Ultron 2015\n        m102899 core | Ant-Man 2015\n        m271110 core | Captain America: Civil War 2016\n        m284052 core | Doctor Strange 2016\n        m283995 core | Guardians of the Galaxy Vol. 2 2017\n        m315635 core | Spider-Man: Homecoming 2017\n        m284053 core | Thor: Ragnarok 2017\n        m284054 core | Black Panther 2018\n        m299536 core | Avengers: Infinity War 2018\n        m363088 core | Ant-Man and the Wasp 2018\n        m299537 core | Captain Marvel 2019\n        m299534 core | Avengers: Endgame 2019\n        m429617 core | Spider-Man: Far From Home 2019\n        t85271 core | WandaVision 2021\n        t88396 core | The Falcon and the Winter Soldier 2021\n        t84958 core | Loki 2021\n        m497698 core | Black Widow 2021\n        t91363 opt r=ANIMATED_EXTENSION | What If...? 2021\n        m566525 core | Shang-Chi and the Legend of the Ten Rings 2021\n        m524434 core | Eternals 2021\n        t88329 rec | Hawkeye 2021\n        m634649 core | Spider-Man: No Way Home 2021\n        t92749 rec | Moon Knight 2022\n        m453395 core | Doctor Strange in the Multiverse of Madness 2022\n        t92782 rec | Ms. Marvel 2022\n        m616037 core | Thor: Love and Thunder 2022\n        t92783 rec | She-Hulk: Attorney at Law 2022\n        m894205 opt r=SPECIAL_EPISODE f=special | Werewolf by Night 2022\n        m505642 core | Black Panther: Wakanda Forever 2022\n        m774752 opt r=SPECIAL_EPISODE f=special | The Guardians of the Galaxy Holiday Special 2022\n        m640146 core | Ant-Man and the Wasp: Quantumania 2023\n        m447365 core | Guardians of the Galaxy Vol. 3 2023\n        t114472 rec | Secret Invasion 2023\n        m609681 core | The Marvels 2023\n        t122226 rec | Echo 2024\n        m533535 core r=CROSSOVER | Deadpool & Wolverine 2024\n        t138501 rec | Agatha All Along 2024\n        m822119 core | Captain America: Brave New World 2025\n        t202555 rec | Daredevil: Born Again 2025\n        m986056 core | Thunderbolts* 2025\n        t114471 rec | Ironheart 2025\n        m617126 core | The Fantastic Four: First Steps 2025\n        t198178 rec | Wonder Man 2026\n        m969681 core | Spider-Man: Brand New Day 2026\n        m1003596 core | Avengers: Doomsday 2026\n        t61889 rec | Daredevil 2015\n        t38472 opt | Jessica Jones 2015\n        t62126 opt | Luke Cage 2016\n        t62127 opt | Iron Fist 2017\n        t62285 opt r=CROSSOVER | The Defenders 2017\n        t67178 opt | The Punisher 2017\n        t1403 opt | Agents of S.H.I.E.L.D. 2013\n        t61550 opt | Agent Carter 2015\n        t68716 opt | Inhumans 2017\n        t67466 opt | Runaways 2017\n        t66190 opt | Cloak & Dagger 2018\n        t88987 opt | Helstrom 2020\n        t232125 opt r=SHORT_FILM f=short | I Am Groot 2022\n        t241388 opt r=ANIMATED_EXTENSION | Eyes of Wakanda 2025\n        m557 alt b=sony r=CROSSOVER | Spider-Man 2002\n        m558 alt b=sony r=CROSSOVER | Spider-Man 2 2004\n        m559 alt b=sony r=CROSSOVER | Spider-Man 3 2007\n        m1930 alt b=sony r=CROSSOVER | The Amazing Spider-Man 2012\n        m102382 alt b=sony r=CROSSOVER | The Amazing Spider-Man 2 2014\n        m293660 alt b=fox r=CROSSOVER | Deadpool 2016\n        m383498 alt b=fox r=CROSSOVER | Deadpool 2 2018\n        m263115 alt b=fox r=CROSSOVER | Logan 2017\n        m36657 alt b=fox r=CROSSOVER | X-Men 2000\n        m127585 alt b=fox r=CROSSOVER | X-Men: Days of Future Past 2014",
      order: "m1726 m1724 m10138 m10195 m1771 m24428 m68721 m76338 m100402 m118340 m99861 m102899 m271110 m284052 m283995 m315635 m284053 m284054 m299536 m363088 m299537 m299534\n        m429617 t85271 t88396 t84958 m497698 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t92783 m505642 m640146 m447365 t114472 m609681 t122226 m533535 t138501 m822119 t202555 m986056 t114471 m617126 t198178 m969681 m1003596",
      chrono: "t241388 m1771 t61550 m299537 m1726 m10138 m1724 m10195 m24428 m68721 m76338 m100402 m118340 t232125 m283995 t61889:1 t38472:1 m99861 m102899 t61889:2 t62126:1 t62127:1 t62285 m271110 m497698 m284054 m315635 t67178:1 m284052 t38472:2 t62126:2 t62127:2 t61889:3 t67178:2 t38472:3 m284053 m363088 m299536 m299534\n        t84958 t91363 t85271 t88396 m566525 m524434 m429617 m634649 m453395 t88329 t92749 m505642 t122226 t92783 t92782 m616037 t114471 m894205 m774752 m640146 m447365 t114472 m609681 m533535 t138501 t202555:1 t198178 m822119 m986056",
@@ -1958,7 +2086,6 @@
        en: 'The Fox series about mutants. Its timeline contradicts itself in places, so release order works best.'
      },
      alias: ['Дэдпул', 'Deadpool', 'Росомаха', 'Wolverine', 'Мутанты'],
-     wd: ['Q2006869'],
      items: "\n        m36657 core | X-Men 2000\n        m36658 core | X2 2003\n        m36668 core | X-Men: The Last Stand 2006\n        m2080 rec r=PREQUEL | X-Men Origins: Wolverine 2009\n        m49538 core r=PREQUEL | X-Men: First Class 2011\n        m76170 rec r=SPIN_OFF | The Wolverine 2013\n        m127585 core r=CROSSOVER | X-Men: Days of Future Past 2014\n        m293660 rec r=SPIN_OFF | Deadpool 2016\n        m246655 core | X-Men: Apocalypse 2016\n        m263115 rec r=SPIN_OFF | Logan 2017\n        m383498 rec | Deadpool 2 2018\n        m320288 core | Dark Phoenix 2019\n        m340102 opt r=SPIN_OFF | The New Mutants 2020\n        m533535 rec r=CROSSOVER | Deadpool & Wolverine 2024\n        t84958 alt b=mcu r=CROSSOVER | Loki 2021",
      order: 'm36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 m263115 m383498 m320288 m340102 m533535',
      chrono: 'm49538 m2080 m36657 m36658 m36668 m76170 m127585 m246655 m320288 m293660 m383498 m340102 m263115 m533535',
@@ -1976,7 +2103,6 @@
        en: 'DC films from 2013 to 2023, from Man of Steel to the second Aquaman. The new DC Universe starts separately.'
      },
      alias: ['DC', 'ДиСи', 'DCEU', 'Лига справедливости', 'Justice League'],
-     wd: ['Q18281265'],
      items: "\n        m49521 core | Man of Steel 2013\n        m209112 core | Batman v Superman: Dawn of Justice 2016\n        m297761 rec | Suicide Squad 2016\n        m297762 core | Wonder Woman 2017\n        m141052 core | Justice League 2017\n        m791373 alt b=snyder r=ALTERNATE_TIMELINE | Zack Snyder's Justice League 2021\n        m297802 core | Aquaman 2018\n        m287947 rec | Shazam! 2019\n        m495764 rec r=SPIN_OFF | Birds of Prey 2020\n        m464052 rec r=PREQUEL | Wonder Woman 1984 2020\n        m436969 rec | The Suicide Squad 2021\n        t110492 rec r=SPIN_OFF | Peacemaker 2022\n        m436270 rec r=SPIN_OFF | Black Adam 2022\n        m594767 rec | Shazam! Fury of the Gods 2023\n        m298618 core r=CROSSOVER | The Flash 2023\n        m565770 opt | Blue Beetle 2023\n        m572802 core | Aquaman and the Lost Kingdom 2023\n        m268 alt b=burton r=CROSSOVER | Batman 1989\n        m364 alt b=burton r=CROSSOVER | Batman Returns 1992",
      order: 'm49521 m209112 m297761 m297762 m141052 m297802 m287947 m495764 m464052 m436969 t110492 m436270 m594767 m298618 m565770 m572802',
      chrono: 'm297762 m464052 m49521 m209112 m297761 m141052 m297802 m287947 m495764 m436969 t110492:1 m436270 m594767 m298618 m565770 m572802',
@@ -1993,7 +2119,6 @@
        en: 'The continuity led by James Gunn and Peter Safran since 2024, mostly unconnected to the 2013–2023 films.'
      },
      alias: ['DC', 'ДиСи', 'DCU', 'Супермен', 'Superman'],
-     wd: [],
      items: "\n        t219543 rec | Creature Commandos 2024\n        m1061474 core | Superman 2025\n        t110492 core | Peacemaker 2022\n        m1081003 core | Supergirl 2026\n        t95350 rec | Lanterns 2026\n        m436969 alt b=dceu r=CROSSOVER | The Suicide Squad 2021",
      order: 't219543 m1061474 t110492 m1081003 t95350',
      chrono: 't219543 m1061474 t110492:2',
@@ -2023,7 +2148,6 @@
        en: 'Start with Episode IV: watched chronologically, the prequels give away the biggest twist of the original trilogy.'
      },
      alias: ['Мандалорец', 'The Mandalorian', 'Джедаи', 'Скайуокер'],
-     wd: ['Q462'],
      exclude: 'm72803 m394387 t85536 m1126842 t6472',
      items: "\n        m11 core | Star Wars 1977\n        m1891 core | The Empire Strikes Back 1980\n        m1892 core | Return of the Jedi 1983\n        m1893 core r=PREQUEL | Star Wars: Episode I - The Phantom Menace 1999\n        m1894 core r=PREQUEL | Star Wars: Episode II - Attack of the Clones 2002\n        m1895 core r=PREQUEL | Star Wars: Episode III - Revenge of the Sith 2005\n        m140607 core | Star Wars: The Force Awakens 2015\n        m181808 core | Star Wars: The Last Jedi 2017\n        m181812 core | Star Wars: The Rise of Skywalker 2019\n        m330459 rec r=SPIN_OFF | Rogue One: A Star Wars Story 2016\n        m348350 opt r=SPIN_OFF | Solo: A Star Wars Story 2018\n        m12180 opt r=ANIMATED_EXTENSION | Star Wars: The Clone Wars 2008\n        t4194 rec r=ANIMATED_EXTENSION | Star Wars: The Clone Wars 2008\n        t105971 opt r=SPIN_OFF | Star Wars: The Bad Batch 2021\n        t60554 rec r=ANIMATED_EXTENSION | Star Wars Rebels 2014\n        t79093 opt r=ANIMATED_EXTENSION | Star Wars Resistance 2018\n        t203085 opt f=short r=SHORT_FILM | Star Wars: Tales of the Jedi 2022\n        t251091 opt f=short r=SHORT_FILM | Star Wars: Tales of the Empire 2024\n        t288055 opt f=short r=SHORT_FILM | Star Wars: Tales of the Underworld 2025\n        t289219 opt r=ANIMATED_EXTENSION | Star Wars: Maul - Shadow Lord 2026\n        t82856 rec r=RELATED_SERIES | The Mandalorian 2019\n        t115036 rec r=SPIN_OFF | The Book of Boba Fett 2021\n        t92830 rec r=RELATED_SERIES | Obi-Wan Kenobi 2022\n        t83867 rec r=PREQUEL | Andor 2022\n        t114461 rec r=SPIN_OFF | Ahsoka 2023\n        t114479 opt r=PREQUEL | The Acolyte 2024\n        t202879 opt r=RELATED_SERIES | Star Wars: Skeleton Crew 2024\n        m1228710 rec | The Mandalorian and Grogu 2026\n        t202998 alt b=kids r=ANIMATED_EXTENSION | Star Wars: Young Jedi Adventures 2023\n        t114478 alt b=visions r=ALTERNATE_TIMELINE | Star Wars: Visions 2021\n        t3122 alt b=legends r=ALTERNATE_TIMELINE | Star Wars: Clone Wars 2003\n        t25 alt b=legends r=ALTERNATE_TIMELINE | Star Wars: Droids 1985\n        t3478 alt b=legends r=ALTERNATE_TIMELINE | Ewoks 1985\n        m74849 alt b=legends r=ALTERNATE_TIMELINE | The Star Wars Holiday Special 1978\n        m1884 alt b=legends r=ALTERNATE_TIMELINE | The Ewok Adventure 1984\n        m10372 alt b=legends r=ALTERNATE_TIMELINE | Ewoks: The Battle for Endor 1985",
      order: 'm11 m1891 m1892 m1893 m1894 m12180 t4194 m1895 t105971 t60554 t83867 m330459 m348350 t92830 t82856 t115036 t114461 t202879 m1228710 t79093 m140607 m181808 m181812 t114479 t203085 t251091 t288055 t289219',
@@ -2049,7 +2173,6 @@
        en: 'Four films about Ripley, the prequels Prometheus and Covenant, and the standalone stories Romulus and Alien: Earth.'
      },
      alias: ['Прометей', 'Prometheus', 'Ксеноморф'],
-     wd: ['Q1990792'],
      exclude: 'm1725821 m1783155',
      items: "\n        m348 core | Alien 1979\n        m679 core | Aliens 1986\n        m8077 core | Alien\xB3 1992\n        m8078 core | Alien Resurrection 1997\n        m70981 rec r=PREQUEL | Prometheus 2012\n        m126889 rec r=PREQUEL | Alien: Covenant 2017\n        m945961 rec r=SPIN_OFF | Alien: Romulus 2024\n        t157239 rec r=PREQUEL | Alien: Earth 2025\n        m395 alt b=avp r=CROSSOVER | AVP: Alien vs. Predator 2004\n        m440 alt b=avp r=CROSSOVER | Aliens vs Predator: Requiem 2007",
      order: 'm348 m679 m8077 m8078 m70981 m126889 m945961 t157239',
@@ -2067,7 +2190,6 @@
        en: 'Almost every entry is a separate hunt with new characters, so few of them depend on each other.'
      },
      alias: ['Добыча', 'Prey', 'Яутжа'],
-     wd: ['Q2138108'],
      items: "\n        m106 core | Predator 1987\n        m169 core | Predator 2 1990\n        m34851 rec | Predators 2010\n        m346910 rec | The Predator 2018\n        m766507 rec r=PREQUEL | Prey 2022\n        m1376434 rec r=ANIMATED_EXTENSION | Predator: Killer of Killers 2025\n        m1242898 rec r=SPIN_OFF | Predator: Badlands 2025\n        m395 alt b=avp r=CROSSOVER | AVP: Alien vs. Predator 2004\n        m440 alt b=avp r=CROSSOVER | Aliens vs Predator: Requiem 2007\n        m348 alt b=alien r=CROSSOVER | Alien 1979\n        m679 alt b=alien r=CROSSOVER | Aliens 1986",
      order: 'm106 m169 m34851 m346910 m766507 m1376434 m1242898',
      chrono: 'm766507 m106 m169 m34851 m346910 m1242898',
@@ -2084,7 +2206,6 @@
        en: 'After the second film the story splits: each later sequel offers its own version of the future.'
      },
      alias: ['Скайнет', 'Skynet', 'Сара Коннор'],
-     wd: ['Q620588'],
      items: "\n        m218 core | The Terminator 1984\n        m280 core | Terminator 2: Judgment Day 1991\n        m296 alt b=t3 r=ALTERNATE_TIMELINE | Terminator 3: Rise of the Machines 2003\n        m534 alt b=t3 r=ALTERNATE_TIMELINE | Terminator Salvation 2009\n        t433 alt b=chronicles r=ALTERNATE_TIMELINE | Terminator: The Sarah Connor Chronicles 2008\n        m87101 alt b=genisys r=REBOOT | Terminator Genisys 2015\n        m290859 alt b=darkfate r=ALTERNATE_TIMELINE | Terminator: Dark Fate 2019\n        t239287 alt b=zero r=ALTERNATE_TIMELINE | Terminator Zero 2024",
      order: 'm218 m280 m296 m534 t433 m87101 m290859 t239287',
      chrono: 'm218 m280 m296 m534',
@@ -2101,7 +2222,6 @@
        en: 'Five Michael Bay films and a soft restart with Bumblebee. The cartoons and Transformers One tell separate stories.'
      },
      alias: ['Бамблби', 'Bumblebee', 'Автоботы', 'Оптимус Прайм'],
-     wd: ['Q2073466', 'Q1323565'],
      items: "\n        m1858 core | Transformers 2007\n        m8373 core | Transformers: Revenge of the Fallen 2009\n        m38356 core | Transformers: Dark of the Moon 2011\n        m91314 core | Transformers: Age of Extinction 2014\n        m335988 core | Transformers: The Last Knight 2017\n        m424783 core r=PREQUEL | Bumblebee 2018\n        m667538 core | Transformers: Rise of the Beasts 2023\n        m698687 alt b=one r=REBOOT | Transformers One 2024\n        t4269 alt b=g1 r=ALTERNATE_TIMELINE | The Transformers 1984\n        m1857 alt b=g1 r=ALTERNATE_TIMELINE | The Transformers: The Movie 1986\n        t19237 alt b=g1 r=ALTERNATE_TIMELINE | Transformers: The Headmasters 1987\n        t19553 alt b=g1 r=ALTERNATE_TIMELINE | Transformers: Victory 1989\n        t20469 alt b=rid2000 r=ALTERNATE_TIMELINE | Transformers: Robots in Disguise 2000\n        t982 alt b=unicron r=ALTERNATE_TIMELINE | Transformers: Armada 2002\n        t10085 alt b=unicron r=ALTERNATE_TIMELINE | Transformers: Cybertron 2005\n        t10548 alt b=animated r=ALTERNATE_TIMELINE | Transformers: Animated 2007\n        t32910 alt b=prime r=ALTERNATE_TIMELINE | Transformers: Prime 2010\n        t63090 alt b=prime r=ALTERNATE_TIMELINE | Transformers: Robots in Disguise 2015\n        t85521 alt b=rescue r=ALTERNATE_TIMELINE | Transformers: Rescue Bots Academy 2018\n        t157747 alt b=earthspark r=ALTERNATE_TIMELINE | Transformers: EarthSpark 2022\n        t295480 alt b=cyberworld r=ALTERNATE_TIMELINE | Transformers: Cyberworld 2025",
      order: 'm1858 m8373 m38356 m91314 m335988 m424783 m667538',
      chrono: 'm424783 m667538 m1858 m8373 m38356 m91314 m335988',
@@ -2119,7 +2239,6 @@
        en: 'Tokyo Drift came out third but takes place after the sixth film, which is where the recommended order puts it.'
      },
      alias: ['Токийский дрифт', 'Tokyo Drift', 'Доминик Торетто'],
-     wd: ['Q1576873'],
      items: "\n        m9799 core | The Fast and the Furious 2001\n        m584 core | 2 Fast 2 Furious 2003\n        m9615 rec r=SPIN_OFF | The Fast and the Furious: Tokyo Drift 2006\n        m13804 core | Fast & Furious 2009\n        m51497 core | Fast Five 2011\n        m82992 core | Fast & Furious 6 2013\n        m168259 core | Furious 7 2015\n        m337339 core | The Fate of the Furious 2017\n        m384018 opt r=SPIN_OFF | Fast & Furious Presents: Hobbs & Shaw 2019\n        m385128 core | F9 2021\n        m385687 core | Fast X 2023\n        t95594 opt r=ANIMATED_EXTENSION | Fast & Furious Spy Racers 2019",
      order: 'm9799 m584 m13804 m51497 m82992 m9615 m168259 m337339 m384018 m385128 m385687',
      chrono: 'm9799 m584 m13804 m51497 m82992 m9615 m168259 m337339 m384018 m385128 m385687',
@@ -2136,7 +2255,6 @@
        en: 'The first four films are nearly standalone; from the fifth on the story is continuous.'
      },
      alias: ['Итан Хант', 'Ethan Hunt'],
-     wd: ['Q1356213'],
      items: "\n        m954 core | Mission: Impossible 1996\n        m955 rec | Mission: Impossible II 2000\n        m956 core | Mission: Impossible III 2006\n        m56292 core | Mission: Impossible - Ghost Protocol 2011\n        m177677 core | Mission: Impossible - Rogue Nation 2015\n        m353081 core | Mission: Impossible - Fallout 2018\n        m575264 core | Mission: Impossible - Dead Reckoning Part One 2023\n        m575265 core | Mission: Impossible - The Final Reckoning 2025",
      order: 'm954 m955 m956 m56292 m177677 m353081 m575264 m575265',
      chrono: 'order',
@@ -2153,7 +2271,6 @@
        en: 'Each chapter picks up almost right after the last. Ballerina is set between the third and the fourth.'
      },
      alias: ['Балерина', 'Ballerina', 'Континенталь'],
-     wd: ['Q106544377', 'Q29554576'],
      items: "\n        m245891 core | John Wick 2014\n        m324552 core | John Wick: Chapter 2 2017\n        m458156 core | John Wick: Chapter 3 - Parabellum 2019\n        m603692 core | John Wick: Chapter 4 2023\n        m541671 rec r=SPIN_OFF | Ballerina 2025\n        t72710 opt r=PREQUEL | The Continental: From the World of John Wick 2023",
      order: 'm245891 m324552 m458156 m603692 m541671 t72710',
      chrono: 't72710 m245891 m324552 m458156 m541671 m603692',
@@ -2170,7 +2287,6 @@
        en: 'Two trilogies, the 2025 film and the animated series that run alongside Jurassic World.'
      },
      alias: ['Мир юрского периода', 'Jurassic World', 'Динозавры'],
-     wd: ['Q2336369'],
      items: "\n        m329 core | Jurassic Park 1993\n        m330 core | The Lost World: Jurassic Park 1997\n        m331 rec | Jurassic Park III 2001\n        m135397 core | Jurassic World 2015\n        m351286 core | Jurassic World: Fallen Kingdom 2018\n        m630322 opt r=SHORT_FILM f=short | Battle at Big Rock 2019\n        t93741 rec r=ANIMATED_EXTENSION | Jurassic World Camp Cretaceous 2020\n        m507086 core | Jurassic World Dominion 2022\n        t237512 rec r=ANIMATED_EXTENSION | Jurassic World: Chaos Theory 2024\n        m1234821 core | Jurassic World Rebirth 2025",
      order: 'm329 m330 m331 m135397 t93741 m351286 m630322 m507086 t237512 m1234821',
      chrono: 'm329 m330 m331 m135397 t93741 m351286 m630322 t237512 m507086 m1234821',
@@ -2187,7 +2303,6 @@
        en: 'The Warrens’ cases and the stories of separate curses: Annabelle, the Nun, La Llorona.'
      },
      alias: ['Аннабель', 'Annabelle', 'Монахиня', 'The Nun', 'Уоррены'],
-     wd: ['Q25339704'],
      collections: [313086],
      exclude: 'm471501',
      items: "\n        m138843 core | The Conjuring 2013\n        m250546 rec r=PREQUEL | Annabelle 2014\n        m259693 core | The Conjuring 2 2016\n        m396422 rec r=PREQUEL | Annabelle: Creation 2017\n        m439079 rec r=PREQUEL | The Nun 2018\n        m480414 opt r=SPIN_OFF | The Curse of La Llorona 2019\n        m521029 rec r=SPIN_OFF | Annabelle Comes Home 2019\n        m423108 core | The Conjuring: The Devil Made Me Do It 2021\n        m968051 rec | The Nun II 2023\n        m1038392 core | The Conjuring: Last Rites 2025",
@@ -2206,7 +2321,6 @@
        en: 'Almost every ending depends on the previous film. Saw X is set between the first and the second.'
      },
      alias: ['Джон Крамер', 'Jigsaw', 'Спираль'],
-     wd: ['Q1145690'],
      items: "\n        m176 core | Saw 2004\n        m215 core | Saw II 2005\n        m214 core | Saw III 2006\n        m663 core | Saw IV 2007\n        m11917 core | Saw V 2008\n        m22804 core | Saw VI 2009\n        m41439 core | Saw 3D 2010\n        m298250 rec | Jigsaw 2017\n        m602734 opt r=SPIN_OFF | Spiral: From the Book of Saw 2021\n        m951491 rec r=PREQUEL | Saw X 2023\n        m246355 opt r=SHORT_FILM f=short | Saw 2003",
      order: 'm176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491',
      chrono: 'm176 m951491 m215 m214 m663 m11917 m22804 m41439 m298250 m602734',
@@ -2224,7 +2338,6 @@
        en: 'Eight films about Harry and the prequels about Newt Scamander, which assume you already know the world.'
      },
      alias: ['Гарри Поттер', 'Harry Potter', 'Фантастические твари', 'Fantastic Beasts', 'Хогвартс'],
-     wd: ['Q30739117', 'Q216930'],
      exclude: 'm1722217 m1267671 m1498602 t33279 m899082',
      items: "\n        m671 core | Harry Potter and the Philosopher's Stone 2001\n        m672 core | Harry Potter and the Chamber of Secrets 2002\n        m673 core | Harry Potter and the Prisoner of Azkaban 2004\n        m674 core | Harry Potter and the Goblet of Fire 2005\n        m675 core | Harry Potter and the Order of the Phoenix 2007\n        m767 core | Harry Potter and the Half-Blood Prince 2009\n        m12444 core | Harry Potter and the Deathly Hallows: Part 1 2010\n        m12445 core | Harry Potter and the Deathly Hallows: Part 2 2011\n        m259316 rec r=PREQUEL | Fantastic Beasts and Where to Find Them 2016\n        m338952 rec r=PREQUEL | Fantastic Beasts: The Crimes of Grindelwald 2018\n        m338953 rec r=PREQUEL | Fantastic Beasts: The Secrets of Dumbledore 2022\n        t224377 alt b=series r=REBOOT | Harry Potter 2026",
      order: 'm671 m672 m673 m674 m675 m767 m12444 m12445 m259316 m338952 m338953',
@@ -2242,7 +2355,6 @@
        en: 'Peter Jackson’s The Lord of the Rings and The Hobbit. The Rings of Power was made separately and does not follow the films.'
      },
      alias: ['Властелин колец', 'The Lord of the Rings', 'Хоббит', 'The Hobbit', 'Кольца власти'],
-     wd: ['Q26214973', 'Q190214', 'Q142330074'],
      items: "\n        m120 core | The Lord of the Rings: The Fellowship of the Ring 2001\n        m121 core | The Lord of the Rings: The Two Towers 2002\n        m122 core | The Lord of the Rings: The Return of the King 2003\n        m49051 rec r=PREQUEL | The Hobbit: An Unexpected Journey 2012\n        m57158 rec r=PREQUEL | The Hobbit: The Desolation of Smaug 2013\n        m122917 rec r=PREQUEL | The Hobbit: The Battle of the Five Armies 2014\n        m839033 opt r=PREQUEL | The Lord of the Rings: The War of the Rohirrim 2024\n        t84773 alt b=amazon r=ALTERNATE_TIMELINE | The Lord of the Rings: The Rings of Power 2022\n        m1362 alt b=rankin r=ALTERNATE_TIMELINE | The Hobbit 1977\n        m1361 alt b=rankin r=ALTERNATE_TIMELINE | The Return of the King 1980\n        m123 alt b=bakshi r=ALTERNATE_TIMELINE | The Lord of the Rings 1978",
      order: 'm120 m121 m122 m49051 m57158 m122917 m839033',
      chrono: 'm839033 m49051 m57158 m122917 m120 m121 m122',
@@ -2259,7 +2371,6 @@
        en: 'One continuous story of the Sully family on Pandora. Each film continues the last.'
      },
      alias: ['Пандора', 'Pandora', 'Джеймс Кэмерон'],
-     wd: ['Q29387886'],
      items: "\n        m19995 core | Avatar 2009\n        m76600 core | Avatar: The Way of Water 2022\n        m83533 core | Avatar: Fire and Ash 2025",
      order: 'm19995 m76600 m83533',
      chrono: 'order',
@@ -2277,7 +2388,6 @@
        en: 'The main series and its spin-offs. The last three continue its characters’ stories and make little sense without it.'
      },
      alias: ['Бойтесь ходячих мертвецов', 'Fear the Walking Dead', 'Дэрил Диксон', 'Мёртвый город'],
-     wd: ['Q3177580'],
      exclude: 't42021',
      items: "\n        t1402 core | The Walking Dead 2010\n        t62286 rec r=SPIN_OFF | Fear the Walking Dead 2015\n        t94305 opt r=SPIN_OFF | The Walking Dead: World Beyond 2020\n        t136248 opt r=SPIN_OFF | Tales of the Walking Dead 2022\n        t194583 rec r=SPIN_OFF | The Walking Dead: Dead City 2023\n        t211684 rec r=SPIN_OFF | The Walking Dead: Daryl Dixon 2023\n        t206586 rec r=SPIN_OFF | The Walking Dead: The Ones Who Live 2024\n        t233436 opt r=SHORT_FILM f=short | The Walking Dead: Red Machete 2017\n        t226340 opt r=SHORT_FILM f=short | Fear the Walking Dead: Dead in the Water 2022",
      order: 't1402 t62286 t94305 t136248 t194583 t211684 t206586',
@@ -2295,7 +2405,6 @@
        en: 'The main series and two prequels. The prequels stand alone but are written for viewers who know how it ends.'
      },
      alias: ['Дом дракона', 'House of the Dragon', 'Вестерос', 'Рыцарь Семи королевств', 'Песнь льда и огня'],
-     wd: ['Q17164884', 'Q2461698'],
      exclude: 't66346 m591278',
      items: "\n        t1399 core | Game of Thrones 2011\n        t94997 rec r=PREQUEL | House of the Dragon 2022\n        t224372 rec r=PREQUEL | A Knight of the Seven Kingdoms 2026",
      order: 't1399 t94997 t224372',
@@ -2321,7 +2430,6 @@
        en: 'Better Call Saul is a prequel, yet it contains scenes set after the Breaking Bad finale, so it is best watched second.'
      },
      alias: ['Лучше звоните Солу', 'Better Call Saul', 'El Camino', 'Эль Камино', 'Уолтер Уайт'],
-     wd: ['Q113461786', 'Q113650881'],
      exclude: 't64902 t65664',
      items: "\n        t1396 core | Breaking Bad 2008\n        m559969 core | El Camino: A Breaking Bad Movie 2019\n        t60059 core r=PREQUEL | Better Call Saul 2015\n        t158704 opt r=ANIMATED_EXTENSION | Slippin' Jimmy 2022",
      order: 't1396 m559969 t60059',
@@ -2347,7 +2455,6 @@
        en: 'The main series and an animated story set between its second and third seasons.'
      },
      alias: ['Хоукинс', 'Hawkins', 'Изнанка'],
-     wd: ['Q123728481', 'Q101208105'],
      exclude: 't74851 t341243',
      items: "\n        t66732 core | Stranger Things 2016\n        t224263 opt r=ANIMATED_EXTENSION | Stranger Things: Tales From '85 2026",
      order: 't66732 t224263',
@@ -2363,6 +2470,895 @@
      }
    });
 
+   /**
+    * Порядки просмотра, составленные пользователями TMDB: https://www.themoviedb.org/list/<id>
+    * chrono — автор подписал список как хронологию событий. Собрано инструментом tools/find-lists.js, руками не правится.
+    */
+   var collected$1 = '2026-12-24';
+   var lists = {
+     "wizarding": [{
+       "id": 8730333,
+       "chrono": 1,
+       "order": "m259316 m338952 m338953 m671 m672 m673 m674 m675 m767 m12444 m12445"
+     }, {
+       "id": 8683933,
+       "chrono": 0,
+       "order": "m671 m672 m673 m674 m12444 m767 m675 m338952 m259316 m12445 m338953"
+     }, {
+       "id": 8685316,
+       "chrono": 0,
+       "order": "m259316 m338952 m338953 t224377 m672 m12444 m12445 m674 m767 m675 m671 m673"
+     }, {
+       "id": 8701119,
+       "chrono": 0,
+       "order": "m671 m672 m673 m674 m675 m767 m12444 m12445 m259316 m338952 m338953 t224377"
+     }, {
+       "id": 8711886,
+       "chrono": 0,
+       "order": "m671 m672 m673 m674 m675 m767 m12444 m12445 m259316 m338952 m338953"
+     }, {
+       "id": 8727379,
+       "chrono": 0,
+       "order": "m259316 m338952 m338953 m671 m672 m673 m674 m675 m767 m12444 m12445"
+     }, {
+       "id": 8728232,
+       "chrono": 0,
+       "order": "m259316 m338952 m338953 m672 m12444 m12445 m674 m767 m675 m671 m673"
+     }, {
+       "id": 8686050,
+       "chrono": 0,
+       "order": "m671 m672 m673 m674 m675 m767 m12444 m12445 m259316 m338952 m899082 m338953"
+     }, {
+       "id": 8690130,
+       "chrono": 0,
+       "order": "m671 m672 m673 m674 m675 m767 m12444 m12445 m259316 m1722217 m338952 m338953"
+     }, {
+       "id": 8694029,
+       "chrono": 0,
+       "order": "m672 m673 m674 m675 m671 m767 m12445 m12444 m259316 m338953 m338952 m899082"
+     }],
+     "middleearth": [{
+       "id": 8574099,
+       "chrono": 1,
+       "order": "t84773 m839033 m49051 m57158 m122917 m120 m121 m122"
+     }, {
+       "id": 8662239,
+       "chrono": 1,
+       "order": "t84773 m839033 m49051 m57158 m122917 m1090869 m120 m121 m122"
+     }, {
+       "id": 8730382,
+       "chrono": 1,
+       "order": "m49051 m57158 m122917 m120 m1090869 m121 m122"
+     }, {
+       "id": 8542605,
+       "chrono": 0,
+       "order": "m1362 m123 m1361 m120 m121 m122 m49051 m57158 m122917 t84773 m839033"
+     }, {
+       "id": 8574441,
+       "chrono": 0,
+       "order": "m123 m120 m121 m122 m49051 m57158 m122917 t84773 m839033"
+     }, {
+       "id": 8661467,
+       "chrono": 0,
+       "order": "m120 m121 m122 m123 m839033 m49051 m57158 m122917 m1362"
+     }, {
+       "id": 8726461,
+       "chrono": 0,
+       "order": "m49051 m57158 m122917 m120 m121 m122 m839033"
+     }, {
+       "id": 8559537,
+       "chrono": 0,
+       "order": "t84773 m120 m122 m121 m57158 m122917 m839033 m49051"
+     }, {
+       "id": 8634707,
+       "chrono": 0,
+       "order": "m1362 m123 m1361 m120 m121 m122 m49051 m57158 m122917 t84773 m839033 m1090869"
+     }, {
+       "id": 8543426,
+       "chrono": 0,
+       "order": "m1362 m123 m120 m121 m122 m49051 m57158 m122917 t84773 m839033 m1090869"
+     }, {
+       "id": 8711883,
+       "chrono": 0,
+       "order": "m120 m121 m122 m49051 m57158 m122917"
+     }, {
+       "id": 8528637,
+       "chrono": 0,
+       "order": "m120 m121 m122 m49051 m122917 t84773 m839033"
+     }],
+     "dcu": [{
+       "id": 8689607,
+       "chrono": 0,
+       "order": "t110492 t219543 m1061474 m1081003 t95350"
+     }, {
+       "id": 8650599,
+       "chrono": 0,
+       "order": "t219543 t110492 m1061474 m1081003 t95350"
+     }, {
+       "id": 8643485,
+       "chrono": 0,
+       "order": "t110492 t219543 m1061474 m1081003 t95350 m1400940"
+     }, {
+       "id": 8689559,
+       "chrono": 0,
+       "order": "m1400940 t95350 m1081003 m1061474 t219543 m565770 t110492 m436969"
+     }, {
+       "id": 8238473,
+       "chrono": 0,
+       "order": "t110492 t95350 t219543 m1061474 m1081003 m1523140 m1081004"
+     }, {
+       "id": 8312333,
+       "chrono": 0,
+       "order": "t110492 m565770 t219543 m1061474 m1081003 t95350 m1081004"
+     }, {
+       "id": 8584100,
+       "chrono": 0,
+       "order": "m1061474 m1081003 t95350 t219543 t110492 m1523140 m1400940"
+     }, {
+       "id": 8641719,
+       "chrono": 0,
+       "order": "t110492 t219543 m1061474 m1081003 t95350 m1400940 m1523140"
+     }, {
+       "id": 8264792,
+       "chrono": 0,
+       "order": "t219543 m1061474 m1081003 t95350 m1081004"
+     }],
+     "fast": [{
+       "id": 8685368,
+       "chrono": 0,
+       "order": "m9799 m9615 m385687 m584 m13804 m168259 m385128 m51497 m337339 m384018 m82992 t95594"
+     }, {
+       "id": 8664091,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8669242,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8671623,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8665939,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8699316,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8702738,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8705231,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687"
+     }, {
+       "id": 8665860,
+       "chrono": 0,
+       "order": "m9799 m584 m9615 m13804 m51497 m82992 m168259 m337339 m384018 m385128 m385687 m77959 m253835 t95594"
+     }],
+     "jurassic": [{
+       "id": 8519286,
+       "chrono": 1,
+       "order": "m329 m330 m331 m135397 m351286 m507086 t93741 m630322 t237512"
+     }, {
+       "id": 8286609,
+       "chrono": 1,
+       "order": "m329 m330 m331 m135397 t93741 m351286 m630322 m507086 t237512 m1234821"
+     }, {
+       "id": 8533019,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 m630322 t93741 m507086 t237512 m1234821"
+     }, {
+       "id": 8629388,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 t93741 m507086 t237512 m1234821"
+     }, {
+       "id": 8235296,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 t93741 m507086 m1234821"
+     }, {
+       "id": 8690269,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m419566 m351286 m630322 m507086 m1234821"
+     }, {
+       "id": 8728230,
+       "chrono": 0,
+       "order": "m630322 m329 m331 m135397 m507086 m1234821 m351286 m330 m1714034"
+     }, {
+       "id": 8686066,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 m507086 m1234821"
+     }, {
+       "id": 8705367,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 m507086 m1234821"
+     }, {
+       "id": 8711882,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 m507086 m1234821"
+     }, {
+       "id": 8734969,
+       "chrono": 0,
+       "order": "m329 m330 m331 m135397 m351286 m507086 m1234821"
+     }],
+     "mission": [{
+       "id": 8693073,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }, {
+       "id": 8705427,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }, {
+       "id": 8705532,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575265 m575264"
+     }, {
+       "id": 8711880,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }, {
+       "id": 8716855,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }, {
+       "id": 8701608,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }, {
+       "id": 8705980,
+       "chrono": 0,
+       "order": "m954 m955 m956 m56292 m177677 m353081 m575264 m575265"
+     }],
+     "avatar": [{
+       "id": 8730329,
+       "chrono": 0,
+       "order": "m19995 m76600 m83533"
+     }, {
+       "id": 8729241,
+       "chrono": 0,
+       "order": "m76600 m83533 m19995 m299536"
+     }],
+     "wick": [{
+       "id": 8192257,
+       "chrono": 0,
+       "order": "m603692 m245891 m458156 t72710 m324552 m541671"
+     }, {
+       "id": 8272217,
+       "chrono": 0,
+       "order": "m245891 m324552 m458156 m603692 t72710 m541671"
+     }, {
+       "id": 8530337,
+       "chrono": 0,
+       "order": "m541671 t72710 m603692 m458156 m324552 m245891"
+     }, {
+       "id": 8631431,
+       "chrono": 0,
+       "order": "m245891 m324552 m458156 m603692 t72710 m541671"
+     }, {
+       "id": 8650237,
+       "chrono": 0,
+       "order": "m245891 m324552 m458156 m603692 t72710 m541671"
+     }, {
+       "id": 8676041,
+       "chrono": 0,
+       "order": "m245891 m324552 m458156 m603692 m541671 t72710"
+     }, {
+       "id": 8686105,
+       "chrono": 0,
+       "order": "m245891 m541671 m603692 m324552 m458156 t72710"
+     }, {
+       "id": 8687511,
+       "chrono": 0,
+       "order": "t72710 m245891 m324552 m458156 m541671 m603692"
+     }, {
+       "id": 8706406,
+       "chrono": 0,
+       "order": "m245891 m324552 m458156 m603692 t72710 m541671"
+     }],
+     "terminator": [{
+       "id": 8252666,
+       "chrono": 0,
+       "order": "m218 m280 m296 m534 m290859 m87101"
+     }, {
+       "id": 8728141,
+       "chrono": 0,
+       "order": "m280 m296 m87101 m534 m290859 m218"
+     }, {
+       "id": 8730392,
+       "chrono": 0,
+       "order": "m218 m280 m296 m534"
+     }],
+     "alien": [{
+       "id": 8662227,
+       "chrono": 1,
+       "order": "m70981 m126889 t157239 m348 m945961 m679 m8077 m8078"
+     }, {
+       "id": 8662226,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m70981 m126889 m945961 t157239"
+     }, {
+       "id": 8646083,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m70981 m126889 m945961 t157239"
+     }, {
+       "id": 8686126,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m126889 m945961 m70981 t157239 m440 m395"
+     }, {
+       "id": 8711533,
+       "chrono": 0,
+       "order": "m70981 m126889 t157239 m348 m945961 m679 m8077 m8078"
+     }, {
+       "id": 8542943,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m70981 m126889 m945961 t157239 m395 m1337610"
+     }, {
+       "id": 8651383,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m70981 m126889 m945961 m395 m440"
+     }, {
+       "id": 8705144,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m395 m440 m70981 m126889 m945961"
+     }, {
+       "id": 8705223,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m395 m440 m70981 m126889 m945961"
+     }, {
+       "id": 8708940,
+       "chrono": 0,
+       "order": "m348 m679 m8077 m8078 m70981 m126889 m945961"
+     }],
+     "conjuring": [{
+       "id": 8658103,
+       "chrono": 1,
+       "order": "m439079 m396422 m968051 m250546 m138843 m521029 m480414 m259693 m423108 m1038392"
+     }, {
+       "id": 8223913,
+       "chrono": 0,
+       "order": "m138843 m250546 m259693 m396422 m439079 m480414 m521029 m423108 m968051 m1038392"
+     }, {
+       "id": 8228592,
+       "chrono": 0,
+       "order": "m1038392 m968051 m423108 m521029 m480414 m439079 m396422 m259693 m250546 m138843"
+     }, {
+       "id": 8543327,
+       "chrono": 0,
+       "order": "m138843 m250546 m259693 m396422 m439079 m480414 m521029 m423108 m968051 m1038392"
+     }, {
+       "id": 8576872,
+       "chrono": 0,
+       "order": "m138843 m259693 m423108 m1038392 m396422 m250546 m521029 m439079 m968051 m480414"
+     }, {
+       "id": 8636123,
+       "chrono": 0,
+       "order": "m138843 m250546 m259693 m396422 m439079 m480414 m521029 m423108 m968051 m1038392"
+     }, {
+       "id": 8647974,
+       "chrono": 0,
+       "order": "m138843 m259693 m1038392 m423108 m521029 m968051 m396422 m439079 m250546 m480414"
+     }, {
+       "id": 8642225,
+       "chrono": 0,
+       "order": "m138843 m250546 m259693 m396422 m439079 m480414 m521029 m423108 m968051 m1038392"
+     }, {
+       "id": 8651101,
+       "chrono": 0,
+       "order": "m439079 m968051 m396422 m250546 m138843 m521029 m480414 m259693 m423108 m1038392"
+     }, {
+       "id": 8683921,
+       "chrono": 0,
+       "order": "m138843 m1038392 m423108 m259693 m439079 m968051 m480414 m250546 m396422 m521029"
+     }],
+     "saw": [{
+       "id": 7097439,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8566932,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8568330,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8636128,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8642218,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8651119,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8657703,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8660683,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }, {
+       "id": 8664472,
+       "chrono": 0,
+       "order": "m176 m215 m214 m663 m11917 m22804 m41439 m298250 m602734 m951491"
+     }],
+     "predator": [{
+       "id": 8286499,
+       "chrono": 1,
+       "order": "m766507 m106 m169 m395 m440 m34851 m346910 m1376434 m1242898"
+     }, {
+       "id": 8583232,
+       "chrono": 0,
+       "order": "m766507 m1376434 m106 m169 m395 m440 m34851 m346910 m1242898"
+     }, {
+       "id": 8647952,
+       "chrono": 0,
+       "order": "m766507 m1242898 m1376434 m106 m34851 m346910 m395 m440 m169"
+     }, {
+       "id": 8657886,
+       "chrono": 0,
+       "order": "m106 m169 m395 m440 m34851 m346910 m766507 m1376434 m1242898"
+     }, {
+       "id": 8686121,
+       "chrono": 0,
+       "order": "m106 m766507 m1242898 m169 m1376434 m346910 m34851"
+     }, {
+       "id": 8660664,
+       "chrono": 0,
+       "order": "m106 m169 m34851 m346910 m766507 m1242898"
+     }, {
+       "id": 8664468,
+       "chrono": 0,
+       "order": "m106 m169 m34851 m346910 m766507 m1242898"
+     }, {
+       "id": 8635297,
+       "chrono": 0,
+       "order": "m106 m346910 m34851 m169 m1376434 m440 m395"
+     }],
+     "breakingbad": [{
+       "id": 8629386,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969 t158704"
+     }, {
+       "id": 8689256,
+       "chrono": 0,
+       "order": "t1396 m559969 t60059 t158704"
+     }, {
+       "id": 8651969,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }, {
+       "id": 8660425,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }, {
+       "id": 8673009,
+       "chrono": 0,
+       "order": "t1396 m559969 t60059"
+     }, {
+       "id": 8697340,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }, {
+       "id": 8724681,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }, {
+       "id": 8730403,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }, {
+       "id": 8676527,
+       "chrono": 0,
+       "order": "t1396 t60059 m559969"
+     }],
+     "westeros": [{
+       "id": 8673006,
+       "chrono": 0,
+       "order": "t1399 t224372 t94997"
+     }, {
+       "id": 8718687,
+       "chrono": 0,
+       "order": "t224372 t94997 t1399"
+     }, {
+       "id": 8285275,
+       "chrono": 0,
+       "order": "t1399 t94997 t224372"
+     }, {
+       "id": 8633594,
+       "chrono": 0,
+       "order": "t94997 t224372 t1399"
+     }, {
+       "id": 8686035,
+       "chrono": 0,
+       "order": "t1399 t94997 t224372"
+     }, {
+       "id": 8707606,
+       "chrono": 0,
+       "order": "t1399 t94997 t224372"
+     }, {
+       "id": 8708019,
+       "chrono": 0,
+       "order": "t1399 t94997 t224372"
+     }, {
+       "id": 8697342,
+       "chrono": 0,
+       "order": "t1399 t94997 t224372 m1380804"
+     }],
+     "walkingdead": [{
+       "id": 8563208,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }, {
+       "id": 8566866,
+       "chrono": 0,
+       "order": "t206586 t194583 t211684 t136248 t94305 t1402 t62286 t129035 t226340 t233436"
+     }, {
+       "id": 8517831,
+       "chrono": 0,
+       "order": "t1402 t62286 t206586 t211684 t94305 t194583 t129035 t136248 t225863 t226340 t233436"
+     }, {
+       "id": 8309264,
+       "chrono": 0,
+       "order": "t1402 t62286 t226340 t234950 t94305 t211684 t194583 t206586 t136248"
+     }, {
+       "id": 8269388,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }, {
+       "id": 8285289,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }, {
+       "id": 8636136,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }, {
+       "id": 8650238,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }, {
+       "id": 8709135,
+       "chrono": 0,
+       "order": "t1402 t62286 t94305 t136248 t194583 t211684 t206586"
+     }],
+     "strangerthings": [{
+       "id": 8643892,
+       "chrono": 0,
+       "order": "t66732 t224263"
+     }],
+     "onepiece": [],
+     "naruto": [{
+       "id": 8727094,
+       "chrono": 0,
+       "order": "t46260 t31910 m317442 t70881"
+     }, {
+       "id": 8254409,
+       "chrono": 0,
+       "order": "t46260 t31910 t70881"
+     }, {
+       "id": 8284662,
+       "chrono": 0,
+       "order": "t46260 t31910 t70881"
+     }, {
+       "id": 8198971,
+       "chrono": 0,
+       "order": "t7768 t46260 t70881 t31910"
+     }],
+     "dragonball": [{
+       "id": 8704668,
+       "chrono": 1,
+       "order": "t12609 t12971 t61709 t236994 m38594 t62715 m503314 m610150 t12697"
+     }, {
+       "id": 8644839,
+       "chrono": 0,
+       "order": "t12609 t12697 t62715 t12971 m18095 m503314 m610150 t236994 t80020 t1719"
+     }, {
+       "id": 8515874,
+       "chrono": 0,
+       "order": "t12609 t12971 t62715 t236994 t12697"
+     }, {
+       "id": 8544110,
+       "chrono": 0,
+       "order": "t12971 t62715 t236994 t61709 t12609"
+     }, {
+       "id": 8716779,
+       "chrono": 0,
+       "order": "t12609 t12971 t12697 t61709 t62715 t236994 t312359"
+     }, {
+       "id": 8297360,
+       "chrono": 0,
+       "order": "t12971 t62715 t80020 t61709 t236994 t12609"
+     }],
+     "starwars": [{
+       "id": 8651295,
+       "chrono": 1,
+       "order": "t202998 t114479 m1893 m1894 m12180 t4194 m1895 t203085 t251091 t288055 t105971 t289219 m348350 t92830 t60554 t83867 m330459 m11 m1891 m1892 t82856 t115036 m1228710 t114461 t202879 t79093 m140607 m181808 m181812"
+     }, {
+       "id": 8676607,
+       "chrono": 1,
+       "order": "t114479 m11 m1891 m1892 m1893 m1894 m1895 m140607 m181808 m181812 t4194 t105971 t288055 t289219 m348350 t92830 t60554 t83867 m330459 t82856 t115036 t114461 t202879 m1228710 t203085 t251091 m1884 m10372"
+     }, {
+       "id": 8533717,
+       "chrono": 1,
+       "order": "m11 m140607 m181812 m330459 m181808 m1893 m1895 m348350 m1894 m12180 t4194 t60554 t251091 t3122 t79093 t288055 t114478 t202879 t105971 t203085 t289219 t289324 t83867 t82856 t114461 t114479 t92830 t3478 t115036"
+     }, {
+       "id": 8636096,
+       "chrono": 1,
+       "order": "t114479 m1893 m1894 m12180 t4194 t203085 m1895 t251091 t288055 t105971 m348350 t92830 t83867 t60554 m330459 m11 m1891 m1892 t82856 t115036 t114461 m19969 t79093 m140607 m181808"
+     }, {
+       "id": 8654456,
+       "chrono": 1,
+       "order": "t202998 t256901 t114479 t203085 t288055 m1893 t71412 m1894 t4194 m12180 t251091 m1895 t105971 t289219 m348350 t92830 t83867 t60554 t85536 m330459 m11 m1891 m1892 t82856 t281383 t115036 t114461 t202879 m1228710 t79093 m140607 m181808 t136429 t197443 m181812 t300642 m1417668"
+     }, {
+       "id": 8556856,
+       "chrono": 1,
+       "order": "m1893 m1894 m1895 m348350 m330459 m11 m1891 m1892 m140607 m181808 m181812 t4194 t105971 t92830 t83867 t82856 t114461 t115036"
+     }, {
+       "id": 8730306,
+       "chrono": 1,
+       "order": "m1893 m1894 m12180 m1895 m348350 m330459 m11 m1891 m1892 m1228710 m140607 m181808 m181812"
+     }, {
+       "id": 8633781,
+       "chrono": 1,
+       "order": "m1893 m1894 m1895 m348350 m330459 m11 m1891 m1892 m140607 m181808 m181812 m1228710 m12180 m1417668"
+     }, {
+       "id": 8536949,
+       "chrono": 1,
+       "order": "t114479 t203085 t251091 m1893 m1894 t4194 t3122 t105971 m1895 m348350 t92830 t60554 t83867 m330459 t25 m11 m74849 m1891 t3478 m10372 m1892 t202879 t82856 t115036 t114461 t79093 m140607 m181808 m181812 t288055"
+     }, {
+       "id": 8654451,
+       "chrono": 0,
+       "order": "m11 m1891 m1892 m1893 m1894 m1895 m12180 t4194 t60554 m140607 m330459 t71412 m181808 m348350 t79093 t85536 t82856 m181812 t105971 t136429 t115036 t197443 t92830 t83867 t203085 t202998 t114461 t251091 t114479 t256901 t202879 t281383 t288055 t300642 t289219 m1228710 m1417668"
+     }, {
+       "id": 8512009,
+       "chrono": 0,
+       "order": "m11 m1891 m1892 m1893 m1894 m1895 m12180 t4194 t60554 m140607 m330459 m181808 m348350 t79093 t82856 m181812 t105971 t114478 t115036 t92830 t83867 t203085 t114461 t251091 t114479 t202879 t288055 t289219 m1228710"
+     }, {
+       "id": 8578323,
+       "chrono": 0,
+       "order": "m1228710 t289219 t288055 t202879 t114479 t251091 t114461 t203085 t83867 t92830 t115036 t105971 m181812 t82856 m348350 m181808 m330459 m140607 t60554 t4194 m12180 m1895 m1894 m1893 m10372 m1884 m1892 m1891 m11"
+     }, {
+       "id": 8580861,
+       "chrono": 0,
+       "order": "m11 m74849 m1891 m1892 m1884 t3478 t25 m10372 m1893 m1894 t3122 m1895 m12180 t4194 t60554 m140607 m330459 m181808 m348350 t79093 t82856 m181812 t105971 t114478 t115036 t92830 t83867 t203085 m1044343 t202998 t114461 t251091 t114479 t202879 t288055 t289219 m1228710 m1417668"
+     }, {
+       "id": 8501391,
+       "chrono": 0,
+       "order": "m1893 m1894 m1895 m11 m1891 m1892 m140607 m181808 m181812 t83867 m330459 t203085 t251091 t288055 m348350 t4194 t105971 t60554 t82856 t115036 t92830 t114461 t114479 t202879 t289219 m1228710"
+     }, {
+       "id": 8549014,
+       "chrono": 0,
+       "order": "t289219 t288055 t202879 t114479 t251091 t114461 t202998 t203085 t83867 t92830 t115036 t114478 t105971 m732670 m181812 t79093 m348350 m181808 m330459 m140607 t60554 t4194 m12180 m1895 t3122 m1894 m1893 m10372 t25 m1884 m1892 m1891 m74849 m11"
+     }, {
+       "id": 7076993,
+       "chrono": 0,
+       "order": "t114479 m1893 m1894 m12180 t4194 m1895 t105971 t60554 m348350 t92830 t83867 m330459 m11 m1891 m1892 t82856 t115036 t114461 t79093 m140607 m181808 m181812 t114478 t203085 t202879 t288055 m1228710 m1417668"
+     }, {
+       "id": 8248842,
+       "chrono": 0,
+       "order": "m11 m1891 m1892 m1893 m1894 m1895 m12180 t4194 t60554 m140607 m330459 t71412 m181808 m348350 t79093 t82856 m181812 m825647 t124734 t105971 t114478 t115036 t92830 t83867 t203085 t114461 t251091 t114479 t202879 t288055 t289219"
+     }, {
+       "id": 8498601,
+       "chrono": 0,
+       "order": "m11 m1891 m1892 m1893 m1894 m1895 m140607 m181808 m181812 m330459 m348350 t82856 t114478 t105971 t115036 t92830 t83867 t203085 t114461 t251091 t114479 t202879 m1228710 t60554 t79093 t71412"
+     }],
+     "xmen": [{
+       "id": 8694680,
+       "chrono": 1,
+       "order": "m263115 m340102 m383498 m293660 m320288 m246655 m127585 m76170 m36668 m36658 m36657 m2080 m49538"
+     }, {
+       "id": 8735034,
+       "chrono": 1,
+       "order": "m49538 m2080 m36657 m36658 m36668 m76170 m127585 m246655 m320288 m263115"
+     }, {
+       "id": 8649960,
+       "chrono": 1,
+       "order": "m36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 t67195 m263115 t69629 m383498 m567604 m320288 m340102"
+     }, {
+       "id": 8230689,
+       "chrono": 0,
+       "order": "m49538 m127585 m2080 m246655 m320288 m36657 m36658 m36668 m76170 m293660 m340102 m383498 m533535 m263115"
+     }, {
+       "id": 8663036,
+       "chrono": 0,
+       "order": "m49538 m2080 m246655 m36657 m36658 m36668 m76170 m127585 m340102 m293660 m383498 m533535 m263115 m320288"
+     }, {
+       "id": 8683934,
+       "chrono": 0,
+       "order": "m36657 m2080 m36658 m36668 m76170 m127585 m49538 m293660 m246655 m320288 m263115 m383498 m533535 m340102"
+     }, {
+       "id": 8718077,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 m263115 m383498 m320288 m340102 m533535"
+     }, {
+       "id": 8728089,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 m263115 m383498 m320288 m340102 m533535"
+     }, {
+       "id": 8448685,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 m263115 m383498 m320288 m340102 m533535 m1003596"
+     }, {
+       "id": 8711538,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m49538 m127585 m246655 m320288 m2080 m76170 m263115 m293660 m383498 m340102"
+     }, {
+       "id": 8711878,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m2080 m49538 m76170 m127585 m293660 m246655 m263115 m383498 m320288 m533535"
+     }, {
+       "id": 8658545,
+       "chrono": 0,
+       "order": "m36657 m36658 m36668 m49538 m127585 m246655 m320288 m340102 m263115 m293660 m533535 m383498 m2080 m76170 t138502 t4574"
+     }],
+     "mcu": [{
+       "id": 8683012,
+       "chrono": 1,
+       "order": "t241388 m1771 m211387 t61550 m299537 m1726 m10138 m76535 m10195 m1724 m76122 m24428 m119569 t1403 m76338 m68721 m253980 m100402 m118340 t232125 m283995 t38472 m99861 t69069 m102899 t62126 t62127 t62285 m271110 m497698 m284054 t68716 m315635 t67178 m284052 t66190 t69088 t67466 m284053 m363088 m299536 t88987 m299534 t84958 t91363 t138505 t85271 m566525 t88396 m758025 m429617 m524434 m634649 m453395 t88329 t92783 t92749 m505642 t122226 t92782 t114471 m616037 m894205 m774752 m640146 m447365 t114472 m609681 m533535 t138501 m822119 t198178 m986056 m1439930 m969681 m617126 m1003596"
+     }, {
+       "id": 8716213,
+       "chrono": 1,
+       "order": "t241388 m1771 t61550 m211387 m299537 m1726 m10138 m76535 m10195 m1724 m76122 m24428 m119569 t1403 m76338 m68721 m253980 m100402 m118340 m283995 t232125 t61889 t38472 m99861 t69069 m102899 t62126 t62127 t62285 m271110 m413279 m441829 m497698 m284054 t68716 m315635 t67178 m284052 t66190 t69088 t67466 m284053 m505945 m363088 m299536 m299534 t88987 t84958 t91363 t138505 t85271 m566525 t88396 m429617 t92783 m524434 m634649 m453395 t88329 t92749 m505642 t122226 t92782 m616037 t114471 m894205 m774752 m640146 m447365 t114472 m609681 m533535 t138501 m822119 t202555 m986056 m617126 t198178 m1439930 m969681 m1003596 t213375 m1003598"
+     }, {
+       "id": 8694621,
+       "chrono": 1,
+       "order": "m1003596 t213375 m969681 m1439930 t198178 m617126 m986056 m822119 t202555 t138501 m533535 m609681 t114472 m447365 m640146 m774752 m894205 t114471 m616037 t92782 t92783 t122226 m505642 t92749 t88329 m453395 m634649 m524434 m429617 t88396 m566525 t85271 t138505 t91363 t84958 m299534 m299536 m363088 m284053 m284052 t67178 m315635 m284054 m497698 m271110 t62285 t62127 t62126 m102899 m99861 t38472 t61889 t232125 m283995 m118340 m100402 m253980 m68721 m76338 m119569 m24428 m76122 m10195 m76535 m1724 m10138 m1726 m299537 t61550 m211387 m1771 t241388"
+     }, {
+       "id": 8649958,
+       "chrono": 1,
+       "order": "m1726 m1724 m10138 m10195 m76122 m1771 m24428 m119569 m68721 m211387 t1403 m76338 m253980 m100402 m118340 t61550 t61889 m99861 m102899 t38472 m271110 m413279 t62126 m284052 t69088 m441829 t62127 m283995 m315635 t62285 t68716 m284053 t67178 t67466 m284054 m505945 m299536 t66190 m363088 m299537 m299534 m429617 t88396 t84958 m497698 t91363 m566525 m524434 t88329 m634649 m453395 t92782 m616037 t232125 t92783 m894205 m505642 m774752 m640146 m447365 t114472 m609681 t122226 m533535 t138501 m822119 t202555 m986056 t114471 m617126 t241388 t138505 t198178 m1439930 m969681"
+     }, {
+       "id": 8635296,
+       "chrono": 1,
+       "order": "m1771 t61550 m299537 m1726 m10138 m76535 m1724 m10195 m76122 m24428 m119569 m76338 m68721 m100402 m118340 m283995 t232125 t61889 t38472 m99861 m102899 t62126 t62127 t62285 m271110 m497698 m284054 m315635 t67178 m284052 m284053 m363088 m299536 m299534 t84958 m429617 m634649 t91363 t85271 m566525 t88396 m524434 m453395 t88329 t92749 m505642 t122226 t92783 t92782 m616037 m894205 m774752 m640146 m447365 t114472 m609681 m533535 t138501 m822119 t202555 m986056"
+     }, {
+       "id": 8717947,
+       "chrono": 1,
+       "order": "t241388 m1771 m299537 m211387 m10138 m1726 m1724 m76535 m10195 m76122 m24428 m119569 m76338 m68721 m253980 m100402 m118340 m283995 t232125 t61889 t38472 m102899 m99861 t62126 t62127 t62285 m271110 m497698 m315635 m284054 t67178 m284052 m284053 m299536 m363088 m299534 t84958 t91363 t138505 t85271 m566525 m429617 t88396 m524434 m634649 m453395 t88329 t92749 m505642 t92783 t122226 t92782 m616037 t114471 m774752 m894205 m640146 m447365 t114472 m609681 m533535 t138501 t202555 m822119 m986056 m617126 t198178 m1439930 t213375"
+     }, {
+       "id": 8722676,
+       "chrono": 1,
+       "order": "t241388 m1771 m211387 m299537 m1726 m10138 m1724 m76535 m76122 m24428 m119569 m76338 m68721 m253980 m100402 m118340 m283995 t232125 t61889 t38472 m99861 m102899 t62126 t62127 t62285 m271110 m497698 m284054 m315635 t67178 m284052 m284053 m363088 m299536 m299534 t84958 t91363 t138505 t85271 m566525 t88396 m429617 m524434 m634649 m453395 t88329 t92749 m505642 t122226 t92783 t92782 m616037 t114471 m894205 m774752 m640146 m447365 t114472 m609681 m533535 t138501 t202555 m822119 m986056 m617126 t198178 m1439930 t213375"
+     }, {
+       "id": 8729543,
+       "chrono": 1,
+       "order": "m1771 m617126 m299537 m1726 m10138 m1724 m10195 m24428 m76338 m68721 m100402 m118340 m283995 m99861 m102899 m271110 m497698 m315635 m284054 m284052 m284053 m363088 m299536 m299534 m429617 m566525 m524434 m634649 m453395 m616037 m505642 m640146 m447365 m609681 m533535 m822119 m986056 m969681 m1003596"
+     }, {
+       "id": 8727375,
+       "chrono": 1,
+       "order": "m1771 m617126 m299537 m1726 m10138 m1724 m10195 m24428 m76338 m68721 m100402 m118340 m283995 m99861 m102899 m271110 m497698 m284054 m315635 m284052 m284053 m363088 m299536 m299534 m566525 m429617 m524434 m634649 m453395 m505642 m616037 m640146 m447365 m609681 m533535 m822119 m986056 m969681 m1003596 m1003598 m1293690 m1738010 m1386618"
+     }, {
+       "id": 8716216,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m76122 m76535 m24428 m119569 m68721 m211387 t1403 m76338 m253980 m100402 m118340 t61550 t61889 m99861 t69069 m102899 t38472 m271110 m413279 t62126 m284052 t69088 m441829 t62127 m283995 m315635 t62285 t68716 m284053 t67178 t67466 m284054 m505945 m299536 t66190 m363088 m299537 m299534 m429617 t88987 t85271 t88396 t84958 m497698 t91363 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t232125 t92783 m894205 m505642 m774752 m640146 m447365 t114472 m609681 t122226 m533535 t138501 m822119 t202555 m986056 t114471 m617126 t241388 t138505 t198178 m1439930 m969681 t213375 m1003598 m1003596"
+     }, {
+       "id": 8669736,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m24428 m68721 m76338 m100402 m118340 m99861 m102899 m271110 m284052 m283995 m315635 m284053 m284054 m299536 m363088 m299537 m299534 m429617 t85271 t88396 t84958 m497698 t91363 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t232125 t92783 m894205 m505642 m774752 m640146 m447365 t114472 m609681 t122226 m533535 t138501 m822119 t202555 m986056 m617126 t114471 t241388 t138505 t198178 m969681 m1003596 m1003598"
+     }, {
+       "id": 8650046,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m76122 m76535 m24428 m119569 m68721 m211387 m76338 m253980 m100402 m118340 t61889 m99861 m102899 t69069 t38472 m271110 t62126 m284052 t62127 m283995 m315635 t62285 m284053 t67178 m284054 m299536 m363088 m299537 m299534 m429617 t85271 t88396 t84958 m497698 t91363 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t232125 t92783 m894205 m505642 m774752 m640146 m447365 m609681 t122226 m533535 t138501 t138503 m822119 t202555 m986056 t114471 m617126 t241388 t138505 t198178 m1439930 m969681 t213375"
+     }, {
+       "id": 8719851,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m24428 m68721 t1403 m76338 m100402 m118340 t61550 t61889 m99861 m102899 m293660 m271110 m284052 m283995 m315635 m284053 t67178 m284054 m299536 m383498 m363088 m299537 m299534 m429617 t85271 t88396 t84958 m497698 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t92783 m505642 m774752 m640146 m447365 t114472 m609681 t122226 m533535 t138501 m822119 t202555 m986056 t114471 m617126 t198178 m1439930 m969681 t213375 m1003596 m1003598 m1293690 m1738010 m1386618"
+     }, {
+       "id": 8735048,
+       "chrono": 0,
+       "order": "m1771 m1726 m1724 m10138 m10195 m24428 m76338 m118340 m100402 m68721 m283995 m99861 m284052 m102899 m271110 m497698 m284054 m315635 m363088 m284053 m299536 m299537 m299534 t85271 t88396 m429617 m634649 t88329 m774752 t84958 m640146 m533535 m616037 m447365 m505642 t92749 t114471 m566525 m453395 t138501 m524434 t92783 t92782 m609681 t114472 t122226 t202555 t198178 m822119 m986056 m617126 m1439930 m969681 t213375 m1003596 m1003598"
+     }, {
+       "id": 8729049,
+       "chrono": 0,
+       "order": "m1771 m211387 t61550 m299537 m49538 m2080 m36657 m36658 m36668 m76170 m127585 m246655 m320288 m36647 m36586 m36648 t4619 m557 m558 m559 m1930 m102382 m9480 m9947 m9738 m1979 m324857 m1726 m10138 m1724 m76122 m76535 m10195 m24428 m119569 m68721 m76338 t1403 m253980 m100402 m118340 m283995 t61889 t38472 m99861 m102899 m271110 m413279 m441829 t62126 t62127 t62285 m497698 t241388 m284054 m315635 t67178 m284052 t66190 t69088 t68716 m293660 m263115 m383498 t67466 m284053 m505945 m335983 m363088 m299536 t88987 m299534 t85271 t88396 t84958 t91363 m429617 t88329 m524434 m566525 m580489 m634649 m569094 m526896 m453395 t92749 t92782 m616037 m505642 t92783 t122226 t114471 m894205 m774752 t232125 m640146 m447365 m912649 t114472 m609681 t138505 m533535 t138501 t202555 m822119 m986056 t198178 m1439930 m969681 t213375 m617126 m1003596"
+     }, {
+       "id": 7087129,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m24428 m68721 t1403 m76338 m100402 m118340 t61550 t61889 m99861 m102899 t38472 m271110 t62126 m284052 t62127 m283995 m315635 t62285 t68716 m284053 t67178 t67466 m284054 m299536 t66190 m363088 m299537 m299534 m429617 t88987 t85271 t88396 t84958"
+     }, {
+       "id": 7097923,
+       "chrono": 0,
+       "order": "m1386618 m1293690 m1003598 m1003596 t213375 m969681 t198178 t138505 t241388 m617126 t114471 m986056 t202555 m822119 t138503 t138501 m533535 t122226 m609681 t114472 m447365 m640146 m774752 m505642 m894205 t92783 m616037 t92782 m453395 t92749 m634649 t88329 m524434 m566525 t91363 m497698 t84958 t88396 t85271 t88987 m429617 m299534 m299537 m363088 t66190 m299536 m284054 t67466 t67178 m284053 t68716 t62285 m315635 m283995 t62127 m284052 t62126 m271110 t38472 m102899 m99861 t61889 t61550 m118340 m100402 m76338 t1403 m68721 m24428 m1771 m10195 m10138 m1724 m1726"
+     }, {
+       "id": 141496,
+       "chrono": 0,
+       "order": "m1726 m1724 m10138 m10195 m1771 m24428 m68721 t1403 m76338 m100402 m118340 t61550 t61889 m99861 m102899 t38472 m271110 t62126 m284052 t62127 m283995 m315635 t62285 t68716 m284053 t67178 t67466 m284054 m299536 t66190 m363088 m299537 m299534 m429617 t114695 t85271 t88396 t84958 m497698 t91363 m566525 m524434 t88329 m634649 t92749 m453395 t92782 m616037 t92783 m505642 m774752 m640146 m447365 t114472 m609681 t122226 t114471 m617126"
+     }],
+     "dceu": [{
+       "id": 8671057,
+       "chrono": 1,
+       "order": "m297762 m464052 m49521 m209112 m297761 m141052 m791373 m297802 m287947 m495764 m436969 m436270 m414906 m594767 m298618 m572802"
+     }, {
+       "id": 8703611,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m287947 m495764 m464052 m791373 m436969 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8650595,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m791373 m297802 m287947 m495764 m464052 m436969 m436270 m594767 m298618 m565770 m572802 t110492"
+     }, {
+       "id": 8676888,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m297802 m287947 m495764 m464052 m791373 m436969 t110492 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8687492,
+       "chrono": 0,
+       "order": "m297762 m464052 m49521 m209112 m297761 m141052 m791373 m297802 m287947 m495764 m436969 t110492 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8689558,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m297802 m287947 m495764 m464052 m791373 m436969 t110492 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8668162,
+       "chrono": 0,
+       "order": "t110492 m791373 m436969 m297762 m287947 m297802 m495764 m1255345 m436270 m49521 m565770 m298618 m572802 m594767 m464052 m141052 m209112 m297761"
+     }, {
+       "id": 8643483,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m297802 m287947 m495764 m464052 m791373 m436969 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8644513,
+       "chrono": 0,
+       "order": "m49521 m209112 m297761 m297762 m141052 m297802 m287947 m495764 m464052 m436969 m436270 m594767 m298618 m565770 m572802"
+     }, {
+       "id": 8647942,
+       "chrono": 0,
+       "order": "m436969 m297762 m287947 m495764 m297802 m298618 m464052 m297761 m791373 m436270 m49521 m594767 m141052 m209112 m572802 m565770"
+     }],
+     "transformers": [{
+       "id": 8735014,
+       "chrono": 1,
+       "order": "m424783 m667538 m1858 m8373 m38356 m91314 m335988"
+     }, {
+       "id": 8495585,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538 m698687"
+     }, {
+       "id": 8525957,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538"
+     }, {
+       "id": 8662981,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538"
+     }, {
+       "id": 8664093,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538 m698687"
+     }, {
+       "id": 8664478,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538"
+     }, {
+       "id": 8669247,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538"
+     }, {
+       "id": 8683932,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m335988 m91314 m424783 m698687 m667538"
+     }, {
+       "id": 8693186,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538 m698687"
+     }, {
+       "id": 8705458,
+       "chrono": 0,
+       "order": "m1858 m8373 m38356 m91314 m335988 m424783 m667538"
+     }]
+   };
+
    var onepiece = universe({
      id: 'onepiece',
      title: {
@@ -2374,7 +3370,6 @@
        en: 'The 1999 series is the main story. The films are side adventures and do not move its plot.'
      },
      alias: ['Ван-Пис', 'Ван Пис', 'Луффи', 'Luffy', 'Большой куш'],
-     wd: ['Q673'],
      items: "\n        t37854 core | One Piece 1999\n        t111110 alt b=live r=REMAKE | One Piece 2023\n        m41498 opt | One Piece Film: Strong World 2009\n        m900667 opt | One Piece Film Red 2022",
      order: 't37854',
      chrono: 't37854',
@@ -2399,7 +3394,6 @@
        en: 'Three series in a row: Naruto, Shippuden, Boruto. Of the films only The Last matters to the plot.'
      },
      alias: ['Боруто', 'Boruto', 'Ураганные хроники', 'Shippuden', 'Naruto'],
-     wd: ['Q642'],
      exclude: 'm698940',
      items: "\n        t46260 core | Naruto 2002\n        t31910 core | Naruto Shipp\u016Bden 2007\n        m317442 rec | The Last: Naruto the Movie 2014\n        m347201 opt | Boruto: Naruto the Movie 2015\n        t70881 core | Boruto: Naruto Next Generations 2017",
      order: 't46260 t31910 m317442 m347201 t70881',
@@ -2425,7 +3419,6 @@
        en: 'The main line is Dragon Ball, Z and Super. GT is a separate continuation, Kai is a shorter cut of Z.'
      },
      alias: ['Dragon Ball', 'Жемчуг дракона', 'Драгонболл', 'Гоку', 'Goku'],
-     wd: ['Q2020'],
      items: "\n        t12609 core | Dragon Ball 1986\n        t12971 core | Dragon Ball Z 1989\n        t62715 core | Dragon Ball Super 2015\n        t236994 rec | Dragon Ball DAIMA 2024\n        m126963 rec | Dragon Ball Z: Battle of Gods 2013\n        m303857 opt | Dragon Ball Z: Resurrection 'F' 2015\n        m503314 core | Dragon Ball Super: Broly 2018\n        m610150 core | Dragon Ball Super: Super Hero 2022\n        t61709 alt b=kai r=REMAKE | Dragon Ball Z Kai 2009\n        t12697 alt b=gt r=ALTERNATE_TIMELINE | Dragon Ball GT 1996\n        m18095 alt b=gt r=ALTERNATE_TIMELINE | Dragon Ball GT: A Hero's Legacy 1997\n        m14164 alt b=live r=ALTERNATE_TIMELINE | Dragonball Evolution 2009",
      order: 't12609 t12971 m126963 m303857 t62715 m503314 m610150 t236994',
      chrono: 't12609 t12971 t236994 m126963 m303857 t62715 m503314 m610150',
@@ -2445,22 +3438,28 @@
    });
 
    /** База связей WatchOrder. version — дата правки, по ней плагин сравнивает встроенную и внешнюю базу. */
-   var builtin = {
-     version: 20261224,
+   var base = {
+     version: 20261225,
      universes: [mcu, starwars, wizarding, middleearth, xmen, dceu, dcu, fast, jurassic, avatar, mission, wick, transformers, terminator, alien, predator, conjuring, saw, breakingbad, westeros, walkingdead, strangerthings, onepiece, naruto, dragonball]
    };
 
+   // Порядки зрителей лежат рядом с базой и обновляются вместе с ней
+   base.universes.forEach(function (universe) {
+     universe.lists = lists[universe.id] || [];
+   });
+
    /**
     * Собственная база связей WatchOrder.
-    * Хранит только то, чего нет в открытых базах: внутреннюю хронологию, ветки и необходимость.
+    * Хранит состав вселенных, ветки, необходимость и порядки, собранные из списков зрителей.
     * Названия, постеры, даты и длительность всегда приходят из TMDB.
     */
-   var universes = builtin.universes;
-   var version = builtin.version;
+   var universes = base.universes;
+   var version = base.version;
+   var date = collected$1;
    var loading = null;
    function valid(data) {
      return Boolean(data && data.format === 1 && data.version && Array.isArray(data.universes) && data.universes.every(function (u) {
-       return u.id && u.title && u.items && Array.isArray(u.wd) && Array.isArray(u.order) && Array.isArray(u.chrono) && u.needs;
+       return u.id && u.title && u.items && Array.isArray(u.order) && Array.isArray(u.chrono) && u.needs;
      }));
    }
 
@@ -2474,9 +3473,10 @@
        ttl: 1440
      }).then(function (data) {
        if (!valid(data)) throw new Error('catalog format');
-       if (data.version >= builtin.version) {
+       if (data.version >= base.version) {
          universes = data.universes;
          version = data.version;
+         date = data.collected || date;
        }
      }).catch(function (error) {
        return report('catalog', error);
@@ -2485,8 +3485,9 @@
    }
    function reload() {
      loading = null;
-     universes = builtin.universes;
-     version = builtin.version;
+     universes = base.universes;
+     version = base.version;
+     date = collected$1;
      return ready();
    }
    var all = function all() {
@@ -2494,6 +3495,9 @@
    };
    var info = function info() {
      return version;
+   };
+   var collected = function collected() {
+     return date;
    };
    var byId = function byId(id) {
      return universes.filter(function (universe) {
@@ -2507,12 +3511,9 @@
      return local(universe.about);
    };
 
-   /** Вселенные каталога, к которым относится произведение: по списку или по группе Wikidata. */
-   function find(target, context) {
+   /** Вселенные каталога, в которых записано произведение. */
+   function find(target) {
      if (!target) return [];
-     var qids = context ? context.groups.map(function (group) {
-       return group.q;
-     }) : [];
      var direct = universes.filter(function (universe) {
        return universe.items[target.ref];
      });
@@ -2521,13 +3522,8 @@
      var guest = function guest(universe) {
        return universe.items[target.ref].b ? 1 : 0;
      };
-     if (direct.length) return direct.sort(function (a, b) {
+     return direct.sort(function (a, b) {
        return guest(a) - guest(b);
-     });
-     return universes.filter(function (universe) {
-       return (universe.exclude || []).indexOf(target.ref) < 0 && universe.wd.some(function (q) {
-         return qids.indexOf(q) >= 0;
-       });
      });
    }
    function searchLocal(query) {
@@ -3028,9 +4024,13 @@
    /** Окно «Откуда эти данные». */
    function showSources(guide) {
      var curated = Boolean(guide.data.universe.curated);
-     var lines = [t('src_note'), curated ? t('src_catalog', {
+     var lines = [t('src_note'), t('src_people') + (curated ? ' ' + t('src_people_date', {
+       date: collected()
+     }) : ''), curated ? t('src_catalog', {
        v: info()
-     }) : t('src_auto'), t('src_wikidata'), t('src_tmdb')].concat(guide.warnings());
+     }) : t('src_auto'), t('src_tmdb')].concat(guide.own ? t('people_link', {
+       id: guide.own.id
+     }) : [], guide.warnings());
      Lampa.Modal.open({
        title: t('src_title'),
        size: 'medium',
@@ -3077,7 +4077,7 @@
    }
    function evidence(item) {
      var list = item.sources.map(function (name) {
-       return t('source_' + name);
+       return name === 'people' ? plural('source_people', item.votes) : t('source_' + name);
      }).join(', ');
      var quality = t('quality_' + item.quality);
      var text = quality.charAt(0).toUpperCase() + quality.slice(1);
@@ -3149,278 +4149,168 @@
    }
 
    /**
-    * Metadata Provider: Wikidata (лицензия CC0). Отсюда берём связи: серия (P179), франшиза (P8345),
-    * вымышленная вселенная (P1434), предыдущее/следующее (P155/P156), спин-офф (P2512), основа (P144).
-    * Ключ не нужен, сервер разрешает запросы из браузера (CORS).
+    * Порядки просмотра от людей: списки, которые составляют пользователи TMDB.
+    * Для вселенных из базы списки собраны заранее (catalog/lists.js), для остальных ищем на ходу.
     */
-   var DAY = 1440;
-   var ENDPOINT = 'https://query.wikidata.org/sparql';
-   var API = 'https://www.wikidata.org/w/api.php';
-   var ENTITY = 'http://www.wikidata.org/entity/';
+   var CHRONO = /chrono|crono|timeline|story order|in.universe|хронолог/i;
+   var ORDER = /order|viewing|marathon|machete|watch ?(guide|through)|порядок/i;
+   // Списки, которые ведёт программа, и рейтинги порядком просмотра не считаются
+   var ROBOT = /script|speedmonster|agregarr|copied from|copy of|imported|kometa|official tmdb|rank|\bbest\b|\btop\b/i;
+   var LONGEST = 60;
+   var SEEDS = 4;
+   // Сколько страниц читать у самой редкой части, у второй и у остальных
+   var DEPTH = [12, 4, 1];
+   var TAKE = 14;
 
-   // «Серии», которые на деле являются списками, брендами, реестрами или подборками
-   var NOT_A_STORY = ['Q431289', 'Q138337574', 'Q13406463', 'Q861437', 'Q10387680'];
-   function sparql(name, query, ttl) {
-     var text = query.replace(/\s+/g, ' ').trim();
-     return getJSON(ENDPOINT + '?format=json&query=' + encodeURIComponent(text), {
-       source: 'wikidata',
-       key: 'wd2:' + name + ':' + text,
-       ttl: ttl || DAY * 7,
-       map: function map(json) {
-         return json.results.bindings.map(function (row) {
-           var out = {};
-           for (var field in row) out[field] = row[field].value.replace(ENTITY, '');
-           return out;
-         });
-       }
-     });
-   }
-   var list = function list(text) {
-     return text ? text.split(',') : [];
-   };
-   var strip = function strip(name) {
-     return 'REPLACE(STR(' + name + '),"' + ENTITY + '","")';
-   };
-   function refOf$1(row, m, t) {
-     return row[m] ? makeRef('movie', row[m]) : row[t] ? makeRef('tv', row[t]) : '';
-   }
-   var values = function values(qids) {
-     return qids.map(function (q) {
-       return 'wd:' + q;
-     }).join(' ');
-   };
-
-   // Планировщик Wikidata быстро выполняет UNION и подзапросы, но не «путь через |» и не VALUES по свойствам
-   var membership = function membership(item, group) {
-     return ' { ' + item + ' wdt:P179 ' + group + ' BIND("S" AS ?how) } UNION { ' + item + ' wdt:P8345 ' + group + ' BIND("F" AS ?how) } UNION { ' + item + ' wdt:P1434 ' + group + ' BIND("U" AS ?how) }';
-   };
-   var known = function known(item) {
-     return ' { ' + item + ' wdt:P4947 [] } UNION { ' + item + ' wdt:P4983 [] }';
-   };
-   var isStory = function isStory(types) {
-     return !types.some(function (type) {
-       return NOT_A_STORY.indexOf(type) >= 0;
-     });
-   };
-
-   /** Найти произведение: сначала по идентификатору TMDB, затем по ссылке из самой TMDB. */
-   function locate(type, id, qid) {
-     return sparql('item', 'SELECT ?i WHERE { ?i wdt:' + (type === 'tv' ? 'P4983' : 'P4947') + ' "' + id + '" } LIMIT 3').then(function (rows) {
-       var found = rows.map(function (row) {
-         return row.i;
-       });
-       if (!found.length) return /^Q\d+$/.test(qid || '') ? [qid] : [];
-       return found;
-     });
-   }
-
-   /** Группы, в которые входит произведение, и прямые связи с другими произведениями. */
-   function context(type, id, qid, lang) {
-     return locate(type, id, qid).then(function (seeds) {
-       if (!seeds.length) return {
-         groups: [],
-         edges: [],
-         found: false
+   /** Подготовленные списки вселенной из базы. */
+   function prepared(universe) {
+     return (universe.lists || []).map(function (list) {
+       return {
+         id: list.id,
+         chrono: Boolean(list.chrono),
+         order: list.order.split(' ')
        };
-       var seed = ' VALUES ?i { ' + values(seeds) + ' }';
-       var groups = sparql('groups', 'SELECT ?how ?g ?label ?en ?c WHERE {' + seed + membership('?i', '?g') + ' OPTIONAL { ?g wdt:P31 ?c }' + ' OPTIONAL { ?g rdfs:label ?en FILTER(LANG(?en)="en") } OPTIONAL { ?g rdfs:label ?label FILTER(LANG(?label)="' + lang + '") } }');
-       var links = sparql('links', 'SELECT DISTINCT ?rel ?m ?t WHERE {' + seed + ' { ?i wdt:P155 ?x BIND("prev" AS ?rel) } UNION { ?i wdt:P156 ?x BIND("next" AS ?rel) } UNION { ?i wdt:P2512 ?x BIND("child" AS ?rel) }' + ' UNION { ?i wdt:P144 ?x BIND("based" AS ?rel) } UNION { ?x wdt:P2512 ?i BIND("parent" AS ?rel) } UNION { ?x wdt:P144 ?i BIND("basis" AS ?rel) }' + ' OPTIONAL { ?x wdt:P4947 ?m } OPTIONAL { ?x wdt:P4983 ?t } FILTER(BOUND(?m) || BOUND(?t)) }');
-       return Promise.all([groups, links]).then(function (result) {
-         var seen = {};
-         var found = [];
-         result[0].forEach(function (row) {
-           // «Batman in film», «Superman in other media» — подборки о персонаже, а не одна история
-           if (/ in (film|films|other media|television|popular culture)$/i.test(row.en || '')) return;
-           var group = seen[row.g] || {
-             q: row.g,
-             title: row.label || row.en || row.g,
-             types: [],
-             size: 0,
-             how: []
-           };
-           if (row.c && group.types.indexOf(row.c) < 0) group.types.push(row.c);
-           if (group.how.indexOf(row.how) < 0) group.how.push(row.how);
-           if (!seen[row.g]) found.push(seen[row.g] = group);
-         });
-         found = found.filter(function (group) {
-           return isStory(group.types) || group.types.indexOf('Q196600') >= 0 || group.types.indexOf('Q130371093') >= 0;
-         });
-         var edges = result[1].map(function (row) {
-           return {
-             rel: row.rel,
-             ref: refOf$1(row, 'm', 't')
-           };
-         });
-         if (!found.length) return {
-           groups: found,
-           edges: edges,
-           found: true
-         };
-         return sparql('sizes', 'SELECT ?g (COUNT(DISTINCT ?x) AS ?n) WHERE { VALUES ?g { ' + values(found.map(function (group) {
-           return group.q;
-         })) + ' }' + membership('?x', '?g') + known('?x') + ' } GROUP BY ?g', DAY * 3).then(function (sizes) {
-           sizes.forEach(function (row) {
-             seen[row.g].size = parseInt(row.n, 10) || 0;
-           });
-           return {
-             groups: found,
-             edges: edges,
-             found: true
-           };
-         });
-       });
      });
    }
-   var inside = function inside(qids) {
-     return ' { SELECT DISTINCT ?i ?how WHERE { VALUES ?g { ' + values(qids) + ' }' + membership('?i', '?g') + ' } }';
+
+   /** Название без номера части и подзаголовка: по нему узнаём списки о той же франшизе. */
+   function stem(title) {
+     return (title || '').toLowerCase().replace(/\s*[(（].*$/, '').split(/\s*[:–—]\s*|\s+-\s+/)[0].replace(/\b(collection|part|chapter|vol\.?|volume)\b.*$/, '').replace(/[\s,]+(\d{1,2}|[ivx]{2,4})$/, '').trim();
+   }
+   var words = function words(text) {
+     return ' ' + (text || '').toLowerCase().replace(/[\s:;,.!?'"«»()\[\]&\/|+_*#-]+/g, ' ').replace(/[–—’“”]/g, ' ').trim() + ' ';
+   };
+   var EMPTY = /^( (the|a|an|of|and|in|to|for|part|\d+|[ivx]+|и|в|на|из))* $/;
+
+   /** Встречается ли название франшизы отдельными словами: «Oscars 2020» — не о «Тачках» (Cars). */
+   function mentions(text, stem) {
+     var key = words(stem).replace(/^ the /, ' ');
+     return key.length > 4 && words(text).indexOf(key) >= 0;
+   }
+   var trimName = function trimName(piece) {
+     return piece.trim().replace(/^((the|a|an|of|and|in|to|for) )+/, '').replace(/( (the|a|an|of|and|in|to|for|part))+$/, '');
    };
 
-   /** Состав групп: всё, у чего есть идентификатор TMDB. */
-   function members(qids) {
-     var group = function group(name) {
-       return '(GROUP_CONCAT(DISTINCT ' + strip('?' + name) + ';separator=",") AS ?' + name + 's)';
+   /** Общая часть названий: из «Восстание…», «Рассвет…» и «Война планеты обезьян» получаем «планеты обезьян». */
+   function commonName(titles) {
+     var all = titles.map(words);
+     var need = Math.max(2, Math.ceil(all.length * 0.6));
+     var parts = (all[0] || '').trim().split(' ');
+     for (var size = parts.length; size > 0; size--) {
+       var _loop = function _loop() {
+           var piece = ' ' + parts.slice(from, from + size).join(' ') + ' ';
+           if (!EMPTY.test(piece) && all.filter(function (title) {
+             return title.indexOf(piece) >= 0;
+           }).length >= need) return {
+             v: trimName(piece)
+           };
+         },
+         _ret;
+       for (var from = 0; from + size <= parts.length; from++) {
+         _ret = _loop();
+         if (_ret) return _ret.v;
+       }
+     }
+     return '';
+   }
+
+   /** Насколько список похож на порядок просмотра именно этой франшизы. */
+   function rate(list, stems) {
+     var text = list.name + ' ' + list.about;
+     if (list.size < 2 || list.size > LONGEST || ROBOT.test(text)) return -1;
+     var own = stems.some(function (stem) {
+       return mentions(list.name, stem);
+     });
+     return (own ? 4 : 0) + (CHRONO.test(text) ? 2 : ORDER.test(text) ? 1 : 0) + (list.size <= 15 ? 1 : 0);
+   }
+
+   /**
+    * Найти списки, в которых люди ставят эти произведения рядом с другими.
+    * Известный фильм лежит в тысячах общих подборок, редкая часть франшизы — почти только в нужных,
+    * и все части ведут к одним и тем же спискам. Поэтому глубоко читаем только самую редкую.
+    */
+   function gather(refs, stems) {
+     var seen = {};
+     var keep = function keep(pages) {
+       return pages.filter(Boolean).forEach(function (page) {
+         return page.lists.forEach(function (list) {
+           seen[list.id] = list;
+         });
+       });
      };
-     return sparql('members', 'SELECT ?i ?m ?t (MIN(?d) AS ?date) ' + group('c') + ' ' + group('gn') + ' ' + group('s') + ' (GROUP_CONCAT(DISTINCT ?how;separator=",") AS ?hows) (SAMPLE(?en) AS ?title) WHERE {' + inside(qids) + ' OPTIONAL { ?i wdt:P4947 ?m } OPTIONAL { ?i wdt:P4983 ?t } FILTER(BOUND(?m) || BOUND(?t))' + ' OPTIONAL { ?i wdt:P577 ?d1 } OPTIONAL { ?i wdt:P580 ?d2 } BIND(COALESCE(?d1, ?d2) AS ?d)' + ' OPTIONAL { ?i wdt:P31 ?c } OPTIONAL { ?i wdt:P136 ?gn } OPTIONAL { ?i wdt:P179 ?s }' + ' OPTIONAL { ?i rdfs:label ?en FILTER(LANG(?en)="en") } } GROUP BY ?i ?m ?t LIMIT 400', DAY * 3).then(function (rows) {
-       var seen = {};
-       var result = rows.map(function (row) {
+     return pool(refs.slice(0, SEEDS), 6, function (ref) {
+       return listsWith(ref, 1).then(function (page) {
          return {
-           q: row.i,
-           ref: refOf$1(row, 'm', 't'),
-           title: row.title || '',
-           date: (row.date || '').slice(0, 10),
-           types: list(row.cs),
-           genres: list(row.gns),
-           lines: list(row.ss),
-           hows: list(row.hows)
+           ref: ref,
+           page: page
+         };
+       });
+     }).then(function (all) {
+       var known = all.filter(Boolean);
+       if (!known.length && refs.length) throw new Error('lists');
+       known.sort(function (a, b) {
+         return a.page.total - b.page.total;
+       });
+       keep(known.map(function (item) {
+         return item.page;
+       }));
+       var more = [];
+       known.forEach(function (item, index) {
+         for (var i = 2; i <= Math.min(item.page.pages, DEPTH[Math.min(index, 2)]); i++) more.push([item.ref, i]);
+       });
+       return pool(more, 6, function (job) {
+         return listsWith(job[0], job[1]);
+       });
+     }).then(function (pages) {
+       keep(pages);
+       var best = Object.keys(seen).map(function (id) {
+         return {
+           list: seen[id],
+           rate: rate(seen[id], stems)
          };
        }).filter(function (item) {
-         if (!item.ref || seen[item.ref]) return false;
-         return seen[item.ref] = true;
-       });
-       var lines = [];
-       result.forEach(function (item) {
-         lines = lines.concat(item.lines);
-       });
-       lines = uniq(lines);
-       if (!lines.length) return result;
-
-       // Фазы, бренды и подборки линиями повествования не считаем
-       return sparql('lines', 'SELECT ?s ?c WHERE { VALUES ?s { ' + values(lines) + ' } ?s wdt:P31 ?c }').then(function (types) {
-         var bad = types.filter(function (row) {
-           return NOT_A_STORY.indexOf(row.c) >= 0;
-         }).map(function (row) {
-           return row.s;
-         });
-         result.forEach(function (item) {
-           item.lines = item.lines.filter(function (line) {
-             return bad.indexOf(line) < 0;
-           });
-         });
-         return result;
-       });
-     });
-   }
-
-   /** Связи между участниками групп. Принимает результат members(). */
-   function edges(list) {
-     var refs = {};
-     list.forEach(function (item) {
-       (refs[item.q] = refs[item.q] || []).push(item.ref);
-     });
-     var qids = Object.keys(refs).sort();
-     if (qids.length < 2) return Promise.resolve([]);
-     return sparql('edges', 'SELECT ?i ?rel ?b WHERE { VALUES ?i { ' + values(qids) + ' }' + ' { ?i wdt:P155 ?b BIND("prev" AS ?rel) } UNION { ?i wdt:P156 ?b BIND("next" AS ?rel) } UNION { ?i wdt:P2512 ?b BIND("child" AS ?rel) } }', DAY * 3).then(function (rows) {
-       var seen = {};
-       var out = [];
-       rows.forEach(function (row) {
-         return (refs[row.i] || []).forEach(function (a) {
-           return (refs[row.b] || []).forEach(function (b) {
-             // Приводим к одному направлению: from предшествует to
-             var edge = row.rel === 'prev' ? {
-               rel: 'next',
-               from: b,
-               to: a
-             } : {
-               rel: row.rel === 'next' ? 'next' : 'spinoff',
-               from: a,
-               to: b
-             };
-             var key = edge.rel + edge.from + edge.to;
-             if (edge.from === edge.to || seen[key]) return;
-             seen[key] = true;
-             out.push(edge);
-           });
-         });
-       });
-       return out;
-     });
-   }
-   function groupInfo(qid, lang) {
-     return sparql('info', 'SELECT ?label ?en WHERE { OPTIONAL { wd:' + qid + ' rdfs:label ?label FILTER(LANG(?label)="' + lang + '") } OPTIONAL { wd:' + qid + ' rdfs:label ?en FILTER(LANG(?en)="en") } }', DAY * 30).then(function (rows) {
-       return {
-         q: qid,
-         title: rows[0] && (rows[0].label || rows[0].en) || qid
-       };
-     });
-   }
-
-   /** Поиск франшиз и персонажей по названию. */
-   function searchEntities(query, lang) {
-     var url = API + '?action=wbsearchentities&format=json&origin=*&type=item&limit=20&language=' + lang + '&uselang=' + lang + '&search=' + encodeURIComponent(query);
-     return getJSON(url, {
-       source: 'wikidata',
-       key: 'wd2:search:' + lang + ':' + query.toLowerCase(),
-       ttl: DAY,
-       map: function map(json) {
-         return (json.search || []).map(function (item) {
+         return item.rate > 0;
+       }).sort(function (a, b) {
+         return b.rate - a.rate || a.list.size - b.list.size;
+       }).slice(0, TAKE);
+       return pool(best, 6, function (item) {
+         return list(item.list.id).then(function (list) {
            return {
-             q: item.id,
-             title: item.label || item.id,
-             descr: item.description || ''
+             id: list.id,
+             by: list.by,
+             order: list.order,
+             named: item.rate > 3,
+             chrono: CHRONO.test(list.name + ' ' + list.about)
            };
          });
-       }
-     }).then(function (found) {
-       if (!found.length) return {
-         groups: [],
-         characters: []
-       };
-       var all = values(found.map(function (f) {
-         return f.q;
-       }));
-       return sparql('kinds', 'SELECT ?q ?kind (COUNT(DISTINCT ?i) AS ?n) WHERE { VALUES ?q { ' + all + ' } { {' + membership('?i', '?q') + ' } BIND("group" AS ?kind) }' + ' UNION { ?i wdt:P674 ?q BIND("character" AS ?kind) } UNION { ?q wdt:P1441 ?i BIND("character" AS ?kind) }' + known('?i') + ' } GROUP BY ?q ?kind', DAY).then(function (rows) {
-         var pick = function pick(kind, min) {
-           return rows.filter(function (row) {
-             return row.kind === kind && parseInt(row.n, 10) >= min;
-           }).map(function (row) {
-             var item = found.filter(function (f) {
-               return f.q === row.q;
-             })[0];
-             return {
-               q: row.q,
-               title: item.title,
-               descr: item.descr,
-               size: parseInt(row.n, 10)
-             };
-           }).sort(function (a, b) {
-             return b.size - a.size;
-           });
-         };
+       });
+     }).then(function (lists) {
+       var voted = {};
+       return lists.filter(Boolean).filter(function (list) {
+         // Один человек — один голос в каждом виде порядка
+         var key = list.by + (list.chrono ? ':chrono' : '');
+         if (voted[key]) return false;
+         return voted[key] = true;
+       }).map(function (list) {
          return {
-           groups: pick('group', 2),
-           characters: pick('character', 1)
+           id: list.id,
+           named: list.named,
+           chrono: list.chrono,
+           order: list.order
          };
        });
      });
    }
 
-   /** Произведения, в которых есть персонаж. */
-   function characterWorks(qid) {
-     return sparql('character', 'SELECT DISTINCT ?m ?t WHERE { { ?i wdt:P674 wd:' + qid + ' } UNION { wd:' + qid + ' wdt:P1441 ?i }' + ' OPTIONAL { ?i wdt:P4947 ?m } OPTIONAL { ?i wdt:P4983 ?t } FILTER(BOUND(?m) || BOUND(?t)) } LIMIT 80').then(function (rows) {
-       return uniq(rows.map(function (row) {
-         return refOf$1(row, 'm', 't');
-       }).filter(Boolean));
+   /** Сколько человек поставили произведение в свои списки. */
+   function votes(lists) {
+     var out = {};
+     lists.forEach(function (list) {
+       return uniq(list.order).forEach(function (ref) {
+         out[ref] = (out[ref] || 0) + 1;
+       });
      });
+     return out;
    }
 
    /** Словарь движка. */
@@ -3453,17 +4343,6 @@
      MEDIUM: 'MEDIUM',
      LOW: 'LOW'
    };
-
-   /** Типы Wikidata (P31/P136), по которым узнаём форму произведения. */
-   var WD = {
-     // Не произведения вселенной: фан-фильмы, отдельные серии, реклама, расширенные версии, отменённое
-     junk: ['Q2301591', 'Q21191270', 'Q21664088', 'Q1869909', 'Q914242', 'Q113629797', 'Q2412459'],
-     // Ток-шоу, документальное, пародии
-     junkGenres: ['Q622812', 'Q93204', 'Q7603925', 'Q170238'],
-     short: ['Q24862', 'Q17517379'],
-     special: ['Q1261214', 'Q104775758', 'Q123126551', 'Q220898'],
-     webShort: ['Q526877', 'Q117467240', 'Q17145545'],
-     prequel: ['Q678345']};
 
    /**
     * Проверка сюжетной связи по персонажам.
@@ -3555,41 +4434,35 @@
      return has(work, ['reboot', 'remake']);
    };
 
-   /** Отсев по Wikidata: до загрузки карточек, чтобы не тратить запросы. */
-   function isJunkMember(member) {
-     if (intersects(member.types, WD.junk) || intersects(member.genres, WD.junkGenres)) return true;
-     return /^lego\b/i.test(member.title);
-   }
-
    /** Отсев по TMDB: документальные, новости, ток-шоу, реалити и почти никому не известные записи. */
    function isJunkWork(work) {
      if (work.genres.some(function (id) {
        return id === 99 || id === 10763 || id === 10767 || id === 10764;
      })) return true;
      if (/^lego\b/i.test(work.original) || /^lego\b/i.test(work.title)) return true;
+     if (has(work, ['fan film', 'making of', 'behind the scenes'])) return true;
+     // Пародия на чужую франшизу — лишняя, а «Шрек» и «Очень страшное кино» пародийны сами по себе
+     if (!work.collection && has(work, ['parody', 'spoof'])) return true;
      return Boolean(work.date) && work.votes < 5 && work.runtime > 0 && work.runtime < 45 && work.type === 'movie';
    }
 
    /** Форма произведения: полноценная часть, короткометражка или специальный выпуск. */
-   function formOf(work, member) {
-     var types = member ? member.types : [];
-     if (intersects(types, WD.short) && !(work.runtime > 45)) return 'short';
-     if (work.type === 'movie' && work.runtime > 0 && work.runtime < 40) return intersects(types, WD.special) ? 'special' : 'short';
-     if (intersects(types, WD.webShort)) return 'short';
-     if (intersects(types, WD.special)) return 'special';
-     return 'full';
+   function formOf(work) {
+     var special = has(work, ['tv special', 'christmas special', 'holiday special', 'special']) || work.type === 'movie' && /\bspecial\b/i.test(work.original);
+     if (special && work.runtime < 75) return 'special';
+     return work.type === 'movie' && work.runtime > 0 && work.runtime < 40 ? 'short' : 'full';
    }
    var Universe = /*#__PURE__*/function () {
      /**
-      * @param {{id,title,works,members,edges,curated,qids}} data
-      *   works — карточки TMDB по ссылке, members — сведения Wikidata по ссылке
+      * @param {{id,title,works,lists,curated}} data
+      *   works — карточки TMDB по ссылке, lists — порядки зрителей
       */
      function Universe(data) {
        this.id = data.id;
        this.title = data.title;
        this.works = data.works;
-       this.members = data.members || {};
-       this.edges = data.edges || [];
+       this.lists = data.lists || [];
+       this.votes = votes(this.lists);
        this.curated = data.curated || null;
        this.items = this.curated ? this.curated.items : {};
        this.lines = this.collectLines();
@@ -3600,16 +4473,14 @@
        return Object.keys(this.works);
      }
 
-     /** Линии повествования: коллекции TMDB и серии Wikidata разумного размера. */;
+     /** Линии повествования: коллекции TMDB разумного размера. */;
      _proto.collectLines = function collectLines() {
        var _this = this;
        var sizes = {};
        var lines = {};
        this.refs().forEach(function (ref) {
          var work = _this.works[ref];
-         var member = _this.members[ref];
-         var own = (member ? member.lines : []).slice();
-         if (work.collection) own.push('c' + work.collection.id);
+         var own = work.collection ? ['c' + work.collection.id] : [];
          lines[ref] = own;
          own.forEach(function (line) {
            sizes[line] = (sizes[line] || 0) + 1;
@@ -3622,17 +4493,12 @@
        return lines;
      };
      _proto.sameLine = function sameLine(a, b) {
-       return intersects(this.lines[a], this.lines[b]) || this.linked('next', a, b) || this.linked('next', b, a);
+       return intersects(this.lines[a], this.lines[b]);
      };
      _proto.sameCollection = function sameCollection(a, b) {
        var x = this.works[a].collection;
        var y = this.works[b].collection;
        return Boolean(x && y && x.id === y.id);
-     };
-     _proto.linked = function linked(rel, from, to) {
-       return this.edges.some(function (edge) {
-         return edge.rel === rel && edge.from === from && edge.to === to;
-       });
      };
      _proto.characters = function characters(first, second) {
        var key = first + '>' + second;
@@ -3640,13 +4506,12 @@
      };
      _proto.form = function form(ref) {
        var item = this.items[ref];
-       return item && item.f || formOf(this.works[ref], this.members[ref]);
+       return item && item.f || formOf(this.works[ref]);
      };
      _proto.prequel = function prequel(ref) {
        var item = this.items[ref];
        if (item && item.r) return item.r === RELATION.PREQUEL;
-       var member = this.members[ref];
-       return isPrequel(this.works[ref]) || Boolean(member && intersects(member.types, WD.prequel));
+       return isPrequel(this.works[ref]);
      }
 
      /** Тип связи для подписи. Без target — роль внутри вселенной. */;
@@ -3659,9 +4524,7 @@
        if (form === 'special') return RELATION.SPECIAL_EPISODE;
        if (has(work, ['remake'])) return RELATION.REMAKE;
        if (has(work, ['reboot'])) return RELATION.REBOOT;
-       if (this.edges.some(function (edge) {
-         return edge.rel === 'spinoff' && edge.to === ref;
-       }) || has(work, ['spin off', 'spin-off', 'spinoff'])) return RELATION.SPIN_OFF;
+       if (has(work, ['spin off', 'spin-off', 'spinoff'])) return RELATION.SPIN_OFF;
        if (this.prequel(ref)) return RELATION.PREQUEL;
        var base = target ? this.works[target] : this.main();
        if (base && work.animation && !base.animation) return RELATION.ANIMATED_EXTENSION;
@@ -3711,15 +4574,14 @@
      /** Кто подтверждает, что произведение относится к этой вселенной. */;
      _proto.evidence = function evidence(ref, target) {
        var sources = [];
-       var member = this.members[ref];
        var work = this.works[ref];
-       var hows = member ? member.hows : [];
+       var people = this.votes[ref] || 0;
+       if (people) sources.push('people');
        if (this.items[ref]) sources.push('watchorder');
-       if (member) sources.push('wikidata');
        if (work.collection && (target ? this.sameCollection(ref, target) : this.sizes['c' + work.collection.id] > 1)) sources.push('tmdb');
        var chars = target ? this.characters(ref, target).length > 0 : false;
        var quality = QUALITY.LOW;
-       if (this.items[ref] || sources.indexOf('tmdb') >= 0 || hows.indexOf('S') >= 0) quality = QUALITY.HIGH;else if (target && (this.sameLine(ref, target) || this.linked('spinoff', target, ref) || this.linked('spinoff', ref, target))) quality = QUALITY.HIGH;else if (member) quality = hows.indexOf('F') >= 0 && hows.indexOf('U') >= 0 || chars ? QUALITY.HIGH : QUALITY.MEDIUM;else if (chars) quality = QUALITY.MEDIUM;
+       if (this.items[ref] || sources.indexOf('tmdb') >= 0 || people > 2 && chars) quality = QUALITY.HIGH;else if (chars || people > 1) quality = QUALITY.MEDIUM;
        if (chars && sources.indexOf('tmdb') < 0) sources.push('tmdb');
        return {
          sources: sources,
@@ -3858,8 +4720,7 @@
              code: 'prequel_of'
            }] : reasons
          };
-         var near = this.linked('next', ref, target) || this.lineDistance(ref, target) === 1;
-         if (near) return {
+         if (this.lineDistance(ref, target) === 1) return {
            level: LEVEL.RECOMMENDED,
            reasons: reasons.length ? reasons : [{
              code: 'previous'
@@ -3881,14 +4742,6 @@
 
        // Анимационные фильмы и сериалы по одной франшизе чаще дополняют друг друга, чем продолжают
        var cartoons = y.animation && x.animation && y.type !== x.type;
-       if (this.linked('spinoff', ref, target)) {
-         return {
-           level: strong.length && !soft ? LEVEL.REQUIRED : LEVEL.RECOMMENDED,
-           reasons: [{
-             code: 'spinoff_of'
-           }].concat(reasons)
-         };
-       }
        if (strong.length) {
          var lead = strong.some(function (c) {
            return c.a < 3 && c.b < 3;
@@ -3911,6 +4764,14 @@
            reasons: reasons
          };
        }
+
+       // Пропуск в середине серии, которая нужна почти вся, запутает сильнее лишнего фильма
+       if (!this.curated && this.gap(ref, target)) return {
+         level: LEVEL.RECOMMENDED,
+         reasons: [{
+           code: 'gap'
+         }]
+       };
        return {
          level: LEVEL.NONE,
          reasons: [{
@@ -3918,28 +4779,41 @@
          }]
        };
      };
-     _proto.place = function place(ref) {
+     _proto.gap = function gap(ref, target) {
        var _this5 = this;
+       var until = this.works[target].date || '9999';
+       var kin = this.refs().filter(function (other) {
+         return other !== ref && other !== target && _this5.sameLine(other, ref) && _this5.form(other) === 'full' && (_this5.works[other].date || '9999') < until;
+       });
+       var tied = kin.filter(function (other) {
+         return _this5.characters(other, target).some(function (c) {
+           return c.a < 5 && c.b < 15 || c.a < 15 && c.b < 5;
+         });
+       });
+       return tied.length > 1 && tied.length >= kin.length * 0.6;
+     };
+     _proto.place = function place(ref) {
+       var _this6 = this;
        if (!this.curated) return -1;
        if (!this.places) {
          this.places = {};
          this.curated.order.forEach(function (item, index) {
-           _this5.places[item.split(':')[0]] = index;
+           _this6.places[item.split(':')[0]] = index;
          });
        }
        return this.places[ref] === undefined ? -1 : this.places[ref];
      };
      _proto.longestLine = function longestLine(ref) {
-       var _this6 = this;
+       var _this7 = this;
        return Math.max.apply(null, [0].concat(this.lines[ref].map(function (line) {
-         return _this6.sizes[line];
+         return _this7.sizes[line];
        })));
      };
      _proto.hasParentSeries = function hasParentSeries(ref) {
-       var _this7 = this;
+       var _this8 = this;
        return this.refs().some(function (other) {
-         var work = _this7.works[other];
-         return work.type === 'tv' && work.animation && (work.date || '9999') < (_this7.works[ref].date || '') && _this7.characters(other, ref).some(function (c) {
+         var work = _this8.works[other];
+         return work.type === 'tv' && work.animation && (work.date || '9999') < (_this8.works[ref].date || '') && _this8.characters(other, ref).some(function (c) {
            return c.a < 5 && c.b < 5;
          });
        });
@@ -3956,17 +4830,17 @@
 
      /** Сколько частей той же линии вышло между ref и target (1 — соседние). */;
      _proto.lineDistance = function lineDistance(ref, target) {
-       var _this8 = this;
+       var _this9 = this;
        var from = this.works[ref].date || '';
        var to = this.works[target].date || '9999';
        return 1 + this.refs().filter(function (other) {
-         return other !== ref && other !== target && _this8.sameLine(other, target) && _this8.form(other) === 'full' && (_this8.works[other].date || '9999') > from && (_this8.works[other].date || '9999') < to;
+         return other !== ref && other !== target && _this9.sameLine(other, target) && _this9.form(other) === 'full' && (_this9.works[other].date || '9999') > from && (_this9.works[other].date || '9999') < to;
        }).length;
      }
 
      /** Роль произведения во вселенной целиком, без привязки к конкретному фильму. */;
      _proto.standing = function standing(ref) {
-       var _this9 = this;
+       var _this0 = this;
        var item = this.items[ref];
        var form = this.form(ref);
        var work = this.works[ref];
@@ -3981,7 +4855,7 @@
            }],
            quality: proof.quality,
            sources: proof.sources,
-           relation: _this9.relation(ref)
+           relation: _this0.relation(ref)
          };
        };
        if (item) {
@@ -4012,61 +4886,32 @@
     * Сборка вселенной вокруг произведения: кто участвует, откуда это известно, какие есть варианты.
     * Недоступный источник не ломает ответ, а превращается в предупреждение.
     */
-   var AUTO_LIMIT = 60;
    var HARD_LIMIT = 120;
-   var language = function language() {
-     var code = Lampa.Storage.get('language', 'ru');
-     return typeof code === 'string' && /^[a-z]{2}$/.test(code) ? code : 'en';
-   };
-   var soft = function soft(promise, name, warnings, empty) {
-     return promise.catch(function (error) {
-       report('resolve.' + name, error);
-       if (warnings.indexOf(name) < 0) warnings.push(name);
-       return empty;
-     });
-   };
-
-   /** Не ждать дольше ms. Ответ всё равно дойдёт до кэша и пригодится в следующий раз. */
-   var within = function within(promise, ms) {
-     return ms ? Promise.race([promise, new Promise(function (done, fail) {
-       return setTimeout(function () {
-         return fail(new Error('slow'));
-       }, ms);
-     })]) : promise;
-   };
-
-   // Проверенная вселенная полна и без Wikidata: из-за медленных ответов не задерживаем зрителя дольше этого
-   var PATIENCE = 6000;
-
-   /** Общий запас времени на все запросы к Wikidata: сколько осталось. */
-   function countdown() {
-     var started = Date.now();
-     return function () {
-       return Math.max(500, PATIENCE - (Date.now() - started));
-     };
-   }
+   // Дольше списки зрителей не ждём: порядок покажем и без них, а ответ пригодится в следующий раз
+   var PATIENCE = 9000;
 
    /** Сбой источника отмечаем, отсутствие записи (404) — нет: такого произведения просто больше не существует. */
    function note(error, warnings) {
      if (error.status !== 404 && warnings.indexOf('partial') < 0) warnings.push('partial');
      throw error;
    }
+   var within = function within(promise, ms) {
+     return Promise.race([promise, new Promise(function (done, fail) {
+       return setTimeout(function () {
+         return fail(new Error('slow'));
+       }, ms);
+     })]);
+   };
 
-   /** Какие круги произведений предложить пользователю. Первый используется по умолчанию. */
-   function buildScopes(target, context, curated) {
+   /** Какие круги произведений предложить зрителю. Первый используется по умолчанию. */
+   function buildScopes(target, curated) {
      var scopes = [];
-     var groups = context ? context.groups.filter(function (group) {
-       return group.size > 1;
-     }) : [];
 
      // Кроссовер вроде «Чужого против Хищника» везде гость — тогда на равных все вселенные, где он записан
-     var listed = curated.filter(function (universe) {
-       return target && universe.items[target.ref];
-     });
-     var home = listed.filter(function (universe) {
+     var home = curated.filter(function (universe) {
        return !universe.items[target.ref].b;
      });
-     var equal = home.length ? home : listed;
+     var equal = home.length ? home : curated;
      curated.forEach(function (universe) {
        return scopes.push({
          id: 'c:' + universe.id,
@@ -4075,73 +4920,37 @@
          size: Object.keys(universe.items).length
        });
      });
-     var taken = [];
-     curated.forEach(function (universe) {
-       return universe.wd.forEach(function (q) {
-         return taken.push(q);
-       });
-     });
-
-     // Объединяем группы от самой тесной к широкой, пока круг остаётся обозримым
-     var near = [];
-     var total = 0;
-     groups.slice().sort(function (a, b) {
-       return a.size - b.size;
-     }).forEach(function (group) {
-       if (total + group.size <= AUTO_LIMIT || !near.length && group.size <= HARD_LIMIT) {
-         near.push(group.q);
-         total += group.size;
-       }
-     });
-     if (!curated.length && target && (near.length || target.collection)) {
-       var widest = groups.filter(function (group) {
-         return near.indexOf(group.q) >= 0;
-       }).sort(function (a, b) {
-         return b.size - a.size;
-       })[0];
-       scopes.push({
+     if (target.collection) {
+       if (!curated.length) scopes.push({
          id: 'r:' + target.ref,
-         title: widest ? widest.title : target.collection.name,
-         qids: near,
-         size: total
+         title: target.collection.name
+       });
+       scopes.push({
+         id: 'k:' + target.collection.id,
+         title: target.collection.name,
+         collections: [target.collection.id]
        });
      }
-     groups.slice().sort(function (a, b) {
-       return b.size - a.size;
-     }).forEach(function (group) {
-       if (taken.indexOf(group.q) >= 0 || group.size > HARD_LIMIT) return;
-       if (scopes.some(function (scope) {
-         return scope.size === group.size && scope.title === group.title;
-       })) return;
-       scopes.push({
-         id: 'q:' + group.q,
-         title: group.title,
-         size: group.size,
-         qids: [group.q]
-       });
-     });
-     if (target && target.collection) scopes.push({
-       id: 'k:' + target.collection.id,
-       title: target.collection.name,
-       collections: [target.collection.id]
-     });
      return scopes;
    }
+   var sameDirector = function sameDirector(a, b) {
+     return intersects(a.directors, b.directors);
+   };
 
-   /** Однофамильцы в каталоге TMDB: последний шанс, когда ни одна база не знает о связях. */
+   /** Произведения с тем же названием: так находятся сериалы, приквелы и продолжения вне коллекций. */
    function byTitle(target) {
-     var base = target.original.split(/\s*[:–—]\s*|\s+-\s+/)[0].trim();
-     if (base.length < 4) return Promise.resolve([]);
+     var base = stem(target.original);
+     if (base.length < 3) return Promise.resolve([]);
      return Promise.all([searchTyped('movie', base), searchTyped('tv', base)]).then(function (found) {
        var near = found[0].concat(found[1]).filter(function (item) {
-         return item.ref !== target.ref && item.votes >= 10 && item.original.toLowerCase().indexOf(base.toLowerCase()) === 0;
+         return item.ref !== target.ref && item.votes >= 10 && item.original.toLowerCase().indexOf(base) === 0;
        }).slice(0, 8);
        return pool(near, 4, function (item) {
          return work(item.type, item.id);
        });
      }).then(function (works) {
        return works.filter(function (work) {
-         return work && sharedCharacters(work, target).length;
+         return work && (sharedCharacters(work, target).length || sameDirector(work, target));
        });
      });
    }
@@ -4155,108 +4964,84 @@
      var onStep = hooks && hooks.onStep;
      var choose = hooks && hooks.choose;
      var warnings = [];
-     var lang = language();
      var start = request.ref ? parseRef(request.ref) : null;
+     // Группы Wikidata из старых версий плагина больше не открываются: собираем вселенную заново от произведения
+     var wanted = /^q:/.test(request.scope || '') ? '' : request.scope;
      return ready().then(function () {
        return start ? work(start.type, start.id) : null;
      }).then(function (target) {
-       var listed = find(target, null).length > 0;
-       var left = countdown();
-       var contextRequest = target ? soft(within(context(target.type, target.id, target.wikidata, lang), listed && left()), 'wikidata', warnings, null) : Promise.resolve(null);
-       return contextRequest.then(function (context) {
-         var curated = find(target, context);
-         var scopes = target ? buildScopes(target, context, curated) : [];
-         var equal = scopes.filter(function (scope) {
-           return scope.main;
-         });
-         var asked = !request.scope && equal.length > 1 && choose ? choose(equal).then(function (id) {
-           left = countdown();
-           return id;
-         }) : Promise.resolve(request.scope);
-         return asked.then(function (id) {
-           var scope = id ? scopes.filter(function (item) {
-             return item.id === id;
-           })[0] || {
-             id: id,
-             title: ''
-           } : scopes[0];
-           return expand(scope, target, context, warnings, lang, onStep, left).then(function (universe) {
-             return {
-               target: target,
-               scopes: scopes,
-               scope: scope || null,
-               universe: universe,
-               warnings: warnings
-             };
-           });
+       var scopes = target ? buildScopes(target, find(target)) : [];
+       var equal = scopes.filter(function (scope) {
+         return scope.main;
+       });
+       var asked = !wanted && equal.length > 1 && choose ? choose(equal) : Promise.resolve(wanted);
+       return asked.then(function (id) {
+         var scope = id ? scopes.filter(function (item) {
+           return item.id === id;
+         })[0] || {
+           id: id,
+           title: ''
+         } : scopes[0];
+         if (!scope && !target) throw new Error('nothing to resolve');
+         return expand(scope, target, warnings, onStep).then(function (universe) {
+           return {
+             target: target,
+             scopes: scopes,
+             scope: scope || null,
+             universe: universe,
+             warnings: warnings
+           };
          });
        });
      });
    }
-   function expand(scope, target, context, warnings, lang, onStep, left) {
+   function expand(scope, target, warnings, onStep) {
      var kind = scope ? scope.id.charAt(0) : '';
      var value = scope ? scope.id.slice(2) : '';
      var curated = kind === 'c' ? byId(value) : null;
      if (kind === 'c' && !curated) return Promise.reject(new Error('unknown universe ' + value));
-     var qids = curated ? curated.wd : kind === 'q' ? [value] : scope && scope.qids || [];
-     var collections = curated ? curated.collections || [] : kind === 'k' ? [value] : scope && scope.collections || [];
-     if (target && target.collection && !curated && kind !== 'q') collections.push(target.collection.id);
-     var members$1 = {};
+     var collections = curated ? (curated.collections || []).slice() : kind === 'k' ? [value] : [];
+     if (target && target.collection && !curated && kind !== 'k') collections.push(target.collection.id);
+     var skip = curated ? curated.exclude || [] : [];
      var works = {};
      var info = {
        title: curated ? title(curated) : scope ? scope.title : '',
        overview: curated ? about(curated) : '',
        backdrop: ''
      };
-     var load = function load(refs, from) {
-       return pool(refs.filter(function (ref) {
-         return !works[ref];
-       }), 6, function (ref) {
-         var id = parseRef(ref);
-         return work(id.type, id.id).catch(function (error) {
-           return note(error, warnings);
-         });
-       }, function (done, all) {
-         return onStep && onStep((from || 0) + done, (from || 0) + all);
-       }).then(function (list) {
-         list.forEach(function (work) {
-           if (work) works[work.ref] = work;
-         });
-       });
-     };
 
-     // Без списка серии нельзя обещать, что смотреть заранее нечего, поэтому сбой здесь тоже виден зрителю
+     // Без списка серии нельзя обещать, что смотреть заранее нечего, поэтому сбой здесь виден зрителю
      var collectionOf = function collectionOf(id) {
        return collection(id).catch(function (error) {
          return note(error, warnings);
        });
      };
-
-     // Состав проверенной вселенной известен заранее: грузим карточки, не дожидаясь Wikidata
-     var early = curated ? load(Object.keys(curated.items)) : Promise.resolve();
-     var membersRequest = qids.length ? soft(within(members(qids), curated && left()), 'wikidata', warnings, []) : Promise.resolve([]);
-     var edgesRequest = membersRequest.then(function (list) {
-       return soft(within(edges(list), curated && left()), 'edges', warnings, []);
-     });
-     var collectionRequest = pool(uniq(collections), 3, collectionOf);
-     var titleRequest = !info.title && kind === 'q' ? soft(groupInfo(value, lang), 'wikidata', warnings, null) : Promise.resolve(null);
-     if (target) works[target.ref] = target;
-     return Promise.all([membersRequest, collectionRequest, titleRequest, early]).then(function (result) {
-       var refs = [];
-       var dropped = {};
-       result[0].forEach(function (member) {
-         members$1[member.ref] = member;
-         if (isJunkMember(member) && !(target && target.ref === member.ref)) dropped[member.ref] = true;
+     var load = function load(refs) {
+       var from = Object.keys(works).length;
+       return pool(uniq(refs).filter(function (ref) {
+         return !works[ref] && skip.indexOf(ref) < 0;
+       }).slice(0, HARD_LIMIT), 6, function (ref) {
+         var id = parseRef(ref);
+         return work(id.type, id.id).catch(function (error) {
+           return note(error, warnings);
+         });
+       }, function (done, all) {
+         return onStep && onStep(from + done, from + all);
+       }).then(function (list) {
+         return list.filter(Boolean);
        });
-       if (curated) refs = Object.keys(curated.items);
-       // Анонсы без даты в порядок просмотра не ставим
-       refs = refs.concat(result[0].filter(function (member) {
-         return member.date && !dropped[member.ref];
-       }).map(function (member) {
-         return member.ref;
-       }));
-       result[1].forEach(function (collection) {
-         if (!collection) return;
+     };
+     var add = function add(list) {
+       return list.forEach(function (work) {
+         works[work.ref] = work;
+       });
+     };
+     if (target) works[target.ref] = target;
+     var lists = curated ? prepared(curated) : [];
+     return pool(uniq(collections), 3, collectionOf).then(function (found) {
+       var refs = curated ? Object.keys(curated.items).concat(newcomers(curated, lists)) : [];
+       found.filter(Boolean).forEach(function (collection) {
+         // Анонсы без даты в порядок просмотра не ставим
          refs = refs.concat(collection.parts.filter(function (part) {
            return part.date;
          }).map(function (part) {
@@ -4266,94 +5051,135 @@
          if (!info.overview) info.overview = collection.overview;
          if (!info.backdrop) info.backdrop = collection.backdrop;
        });
-       if (result[2]) info.title = result[2].title;
-
-       // Прямые связи целевого произведения, даже если общей группы нет
-       if (context && target && (kind === 'r' || !scope)) {
-         refs = refs.concat(context.edges.filter(function (edge) {
-           return edge.rel !== 'based' && edge.rel !== 'basis';
-         }).map(function (edge) {
-           return edge.ref;
-         }));
-       }
-       var skip = curated ? curated.exclude || [] : [];
-       refs = uniq(refs.filter(function (ref) {
-         return (!dropped[ref] || curated && curated.items[ref]) && skip.indexOf(ref) < 0;
-       })).slice(0, HARD_LIMIT);
        return load(refs);
+     }).then(add).then(function () {
+       if (curated) return addCollections();
+       var title = target && kind !== 'k' ? byTitle(target).catch(function (error) {
+         report('resolve.title', error);
+         return [];
+       }) : Promise.resolve([]);
+       return title.then(add).then(complete).then(askPeople).then(complete);
      }).then(function () {
-       // Wikidata знает не о каждом фильме: добираем пропуски из коллекций TMDB, где уже есть двое участников
-       var seen = {};
-       Object.keys(works).forEach(function (ref) {
-         var collection = works[ref].collection;
-         // Гость из соседней вселенной не должен приводить за собой всю свою серию
-         var guest = curated && curated.items[ref] && curated.items[ref].b;
-         if (collection && !guest) seen[collection.id] = (seen[collection.id] || 0) + 1;
-       });
-       var extra = Object.keys(seen).filter(function (id) {
-         return seen[id] > 1 && collections.map(String).indexOf(id) < 0;
-       }).slice(0, 8);
-       return pool(extra, 4, collectionOf).then(function (list) {
-         var skip = curated ? curated.exclude || [] : [];
-         var missing = [];
-         list.forEach(function (collection) {
-           return collection && collection.parts.forEach(function (part) {
-             if (part.date && !works[part.ref] && skip.indexOf(part.ref) < 0 && !(members$1[part.ref] && isJunkMember(members$1[part.ref]))) missing.push(part.ref);
-           });
-         });
-         return load(uniq(missing), Object.keys(works).length);
-       });
-     }).then(function () {
-       if (target && Object.keys(works).length === 1 && !(context && context.groups.length)) {
-         return soft(byTitle(target), 'tmdb', warnings, []).then(function (found) {
-           return found.forEach(function (work) {
-             works[work.ref] = work;
-           });
-         });
-       }
-     }).then(function () {
-       return edgesRequest;
-     }).then(function (edges) {
-       var all = edges.slice();
-       if (context && target) {
-         context.edges.forEach(function (edge) {
-           if (edge.rel === 'prev') all.push({
-             rel: 'next',
-             from: edge.ref,
-             to: target.ref
-           });
-           if (edge.rel === 'next') all.push({
-             rel: 'next',
-             from: target.ref,
-             to: edge.ref
-           });
-           if (edge.rel === 'parent') all.push({
-             rel: 'spinoff',
-             from: edge.ref,
-             to: target.ref
-           });
-           if (edge.rel === 'child') all.push({
-             rel: 'spinoff',
-             from: target.ref,
-             to: edge.ref
-           });
-         });
-       }
        Object.keys(works).forEach(function (ref) {
          var listed = curated && curated.items[ref];
-         if (!listed && !(target && target.ref === ref) && isJunkWork(works[ref])) delete works[ref];
+         var lost = !works[ref].date && !listed;
+         if (!listed && !(target && target.ref === ref) && (lost || isJunkWork(works[ref]))) delete works[ref];
        });
        var universe = new Universe({
          id: scope ? scope.id : '',
          title: info.title,
          works: works,
-         members: members$1,
-         edges: all,
+         lists: lists,
          curated: curated
        });
        universe.overview = info.overview;
        universe.backdrop = info.backdrop || cover(works, target);
        return universe;
+     });
+
+     /** Части, вышедшие после правки базы, добираем из коллекций TMDB, где уже есть двое участников. */
+     function addCollections() {
+       var seen = {};
+       Object.keys(works).forEach(function (ref) {
+         var collection = works[ref].collection;
+         // Гость из соседней вселенной не должен приводить за собой всю свою серию
+         var guest = curated.items[ref] && curated.items[ref].b;
+         if (collection && !guest) seen[collection.id] = (seen[collection.id] || 0) + 1;
+       });
+       var extra = Object.keys(seen).filter(function (id) {
+         return seen[id] > 1 && collections.map(String).indexOf(id) < 0;
+       }).slice(0, 8);
+       return pool(extra, 4, collectionOf).then(function (found) {
+         return load(found.filter(Boolean).reduce(function (refs, collection) {
+           return refs.concat(collection.parts.filter(function (part) {
+             return part.date;
+           }).map(function (part) {
+             return part.ref;
+           }));
+         }, []));
+       }).then(add);
+     }
+
+     /** Если нашлась одна часть серии, нужна вся серия: порядок с пропусками хуже, чем никакого. */
+     function complete() {
+       var found = uniq(Object.keys(works).filter(function (ref) {
+         return works[ref].collection && works[ref] !== target;
+       }).map(function (ref) {
+         return String(works[ref].collection.id);
+       }));
+       var extra = found.filter(function (id) {
+         return collections.map(String).indexOf(id) < 0;
+       }).slice(0, 6);
+       extra.forEach(function (id) {
+         return collections.push(id);
+       });
+       return pool(extra, 3, collectionOf).then(function (list) {
+         return load(list.filter(Boolean).reduce(function (refs, collection) {
+           return refs.concat(collection.parts.filter(function (part) {
+             return part.date;
+           }).map(function (part) {
+             return part.ref;
+           }));
+         }, []));
+       }).then(add);
+     }
+
+     /** Кого зрители ставят рядом с этими произведениями и в каком порядке. */
+     function askPeople() {
+       var family = Object.keys(works).map(function (ref) {
+         return works[ref];
+       });
+       var name = commonName(family.map(function (work) {
+         return work.original;
+       }));
+       var stems = uniq([info.title, name].concat(target ? [target.original, target.title] : []).map(stem)).filter(Boolean);
+
+       // Короткометражки и анонсы лежат в случайных подборках. Из остальных к нужным спискам быстрее ведут редкие
+       var full = family.filter(function (work) {
+         return work.date && work.date <= today() && !(work.type === 'movie' && work.runtime < 60);
+       });
+       var seeds = (full.length ? full : family).sort(function (a, b) {
+         return a.votes - b.votes;
+       }).map(function (work) {
+         return work.ref;
+       });
+       return within(gather(uniq((target ? [target.ref] : []).concat(seeds)), stems), PATIENCE).catch(function (error) {
+         report('resolve.people', error);
+         warnings.push('people');
+         return [];
+       }).then(function (found) {
+         // Список о чём-то своём, где наши фильмы попались случайно, голоса не имеет
+         lists = found.filter(function (list) {
+           var own = list.order.filter(function (ref) {
+             return works[ref];
+           }).length;
+           return own > 1 && own / list.order.length >= 0.5 || list.named && own >= Math.max(2, seeds.length / 2);
+         });
+         var votes$1 = votes(lists);
+         var often = Object.keys(votes$1).filter(function (ref) {
+           return !works[ref] && votes$1[ref] > 1;
+         }).sort(function (a, b) {
+           return votes$1[b] - votes$1[a];
+         }).slice(0, 14);
+         return load(often).then(function (candidates) {
+           return candidates.forEach(function (work) {
+             // Соседство — лишь повод проверить: нужны общие герои, общее название или согласие заметной доли зрителей
+             var near = family.some(function (own) {
+               return sharedCharacters(own, work).length;
+             }) || name && mentions(work.original, name);
+             if (near || votes$1[work.ref] > 2 && votes$1[work.ref] >= lists.length * 0.4) works[work.ref] = work;
+           });
+         });
+       });
+     }
+   }
+
+   /** Новинки, которых ещё нет в базе, но которые зрители уже внесли в свои списки. */
+   function newcomers(curated, lists) {
+     var votes$1 = votes(lists);
+     var need = Math.max(3, lists.length * 0.3);
+     return Object.keys(votes$1).filter(function (ref) {
+       return !curated.items[ref] && votes$1[ref] >= need;
      });
    }
 
@@ -4369,6 +5195,178 @@
        return b.votes - a.votes || byDate(a.date, b.date);
      });
      return list.length ? list[0].backdrop : '';
+   }
+
+   /** Общий порядок из многих: в каждой паре произведений побеждает тот, кого большинство ставит раньше. */
+
+   // Голос базы чуть слабее человеческого: один несогласный зритель её перевешивает, при равенстве она решает спор
+   var BASE = 0.9;
+   var RELEASE = 0.05;
+   function places(order) {
+     var out = {};
+     order.forEach(function (ref, index) {
+       if (out[ref] === undefined) out[ref] = index;
+     });
+     return out;
+   }
+
+   /** Доля пар, стоящих не в порядке выхода: 0 — порядок выхода, около половины — как попало, 1 — задом наперёд. */
+   function disorder(order, dateOf) {
+     var pairs = 0;
+     var wrong = 0;
+     for (var i = 0; i < order.length; i++) for (var j = i + 1; j < order.length; j++) {
+       var side = byDate(dateOf(order[i]), dateOf(order[j]));
+       if (!side) continue;
+       pairs++;
+       if (side > 0) wrong++;
+     }
+     return pairs ? wrong / pairs : 0;
+   }
+
+   /** Доля пар, которые оба порядка ставят одинаково. null — слишком мало общего, чтобы судить. */
+   function agreement(first, second) {
+     var map = places(second);
+     var common = uniq(first.filter(function (ref) {
+       return map[ref] !== undefined;
+     }));
+     if (common.length < 3) return null;
+     var same = 0;
+     var all = 0;
+     for (var i = 0; i < common.length; i++) for (var j = i + 1; j < common.length; j++) {
+       all++;
+       if (map[common[i]] < map[common[j]]) same++;
+     }
+     return same / all;
+   }
+
+   /** Убрать небрежные списки: те, что заметно чаще прочих спорят с остальными. */
+   function trusted(lists, base) {
+     if (lists.length < 2) return lists;
+     var others = lists.map(function (list) {
+       return list.order;
+     }).concat(base.length > 2 ? [base] : []);
+     var marks = lists.map(function (list) {
+       var all = others.filter(function (order) {
+         return order !== list.order;
+       }).map(function (order) {
+         return agreement(list.order, order);
+       }).filter(function (value) {
+         return value !== null;
+       });
+       return all.length ? all.reduce(function (sum, value) {
+         return sum + value;
+       }, 0) / all.length : 1;
+     });
+     var best = Math.max.apply(null, marks);
+     return lists.filter(function (list, index) {
+       return marks[index] >= best - 0.08;
+     });
+   }
+
+   /** Какие списки годятся для этого вида порядка. */
+   function suitable(lists, refs, dateOf, chrono, base) {
+     var own = lists.map(function (list) {
+       return {
+         id: list.id,
+         chrono: list.chrono,
+         order: list.order.filter(function (ref) {
+           return refs.indexOf(ref) >= 0;
+         })
+       };
+     }).filter(function (list) {
+       return list.order.length > 1;
+     });
+
+     // Неподписанный список, далёкий от порядка выхода, — просто набор, а не порядок
+     if (!chrono) return trusted(own.filter(function (list) {
+       return !list.chrono && disorder(list.order, dateOf) <= 0.25;
+     }), base || []);
+
+     // Почти зеркальный порядок — это список «от новых к старым», а не хронология
+     var labelled = own.filter(function (list) {
+       return list.chrono && !(list.order.length > 2 && disorder(list.order, dateOf) > 0.8);
+     });
+     // «Хронологией» нередко подписывают порядок выхода. Если кто-то расставил события иначе, слушаем их
+     var real = labelled.filter(function (list) {
+       return disorder(list.order, dateOf) > 0;
+     });
+     return trusted(real.length ? real : labelled, base || []);
+   }
+
+   /**
+    * Ищем расстановку, которая спорит с наименьшим числом голосов: начинаем с порядка базы или выхода
+    * и переставляем по одному произведению, пока это уменьшает число недовольных.
+    * @param {string[]} refs что расставить
+    * @param {Array<{order:string[]}>} lists порядки людей
+    * @param {string[]} base порядок из базы, может быть пустым
+    */
+   function consensus(refs, lists, base, dateOf) {
+     var maps = lists.map(function (list) {
+       return places(list.order);
+     });
+     var own = places(base || []);
+     var size = refs.length;
+     // Сколько голосов за то, чтобы i стояло раньше j, минус голоса против
+     var lead = refs.map(function () {
+       return new Array(size);
+     });
+     for (var i = 0; i < size; i++) {
+       var _loop = function _loop() {
+         var a = refs[i];
+         var b = refs[j];
+         var sum = 0;
+         maps.forEach(function (map) {
+           if (map[a] !== undefined && map[b] !== undefined) sum += map[a] < map[b] ? 1 : -1;
+         });
+         if (own[a] !== undefined && own[b] !== undefined) sum += own[a] < own[b] ? BASE : -BASE;
+         sum -= byDate(dateOf(a), dateOf(b)) * RELEASE;
+         lead[i][j] = sum;
+         lead[j][i] = -sum;
+       };
+       for (var j = i + 1; j < size; j++) {
+         _loop();
+       }
+     }
+     var order = refs.map(function (ref, index) {
+       return index;
+     }).sort(function (x, y) {
+       var a = own[refs[x]];
+       var b = own[refs[y]];
+       if (a !== undefined && b !== undefined) return a - b;
+       return byDate(dateOf(refs[x]), dateOf(refs[y])) || x - y;
+     });
+     for (var pass = 0, moved = true; moved && pass < 30; pass++) {
+       moved = false;
+       for (var from = 0; from < size; from++) {
+         var item = order[from];
+         var gain = 0;
+         var best = 0.0001;
+         var to = from;
+         for (var _i = from - 1; _i >= 0; _i--) {
+           gain += lead[item][order[_i]];
+           if (gain > best) {
+             best = gain;
+             to = _i;
+           }
+         }
+         gain = 0;
+         for (var _i2 = from + 1; _i2 < size; _i2++) {
+           gain += lead[order[_i2]][item];
+           if (gain > best) {
+             best = gain;
+             to = _i2;
+           }
+         }
+         if (to !== from) {
+           order.splice(from, 1);
+           order.splice(to, 0, item);
+           moved = true;
+         }
+       }
+     }
+     return order.map(function (index) {
+       return refs[index];
+     });
    }
 
    /** Watch Order Generator: три порядка просмотра и подбор «что посмотреть до». */
@@ -4443,51 +5441,123 @@
      });
      return out;
    }
-   function recommendedOrder(universe, refs) {
-     var curated = universe.curated && universe.curated.order;
-     if (curated) {
-       var known = curated.map(parseEntry).filter(function (item) {
-         return refs.indexOf(item.ref) >= 0;
-       });
-       var names = known.map(function (item) {
-         return item.ref;
-       });
-       return insertByRelease(universe, known, refs.filter(function (ref) {
-         return names.indexOf(ref) < 0;
-       }));
-     }
 
-     // Порядок выхода не раскрывает будущих событий: приквелы сняты для тех, кто видел оригинал
-     return byRelease(universe, refs).map(function (ref) {
+   /** Вернуть сериалам деление на сезоны, если оно записано в базе: зрители ставят сериал в список целиком. */
+   function withSeasons(refs, entries) {
+     var out = refs.map(function (ref) {
        return entry(ref);
      });
+     var last = {};
+     entries.forEach(function (item, index) {
+       if (!item.from || refs.indexOf(item.ref) < 0) return;
+       var spot = function spot(ref, from) {
+         return out.map(function (other) {
+           return other.ref === ref && (from === undefined || other.from === from);
+         }).lastIndexOf(true);
+       };
+       if (!last[item.ref]) {
+         last[item.ref] = item.from;
+         var first = out[spot(item.ref)];
+         first.from = item.from;
+         first.to = item.to;
+         return;
+       }
+
+       // Следующий кусок ставим после того, что стоит перед ним в базе, но не раньше предыдущего куска
+       var before = index - 1;
+       while (before >= 0 && (entries[before].ref === item.ref || spot(entries[before].ref) < 0)) before--;
+       var place = Math.max(spot(item.ref, last[item.ref]), before < 0 ? -1 : spot(entries[before].ref));
+       out.splice(place + 1, 0, entry(item.ref, item.from, item.to));
+       last[item.ref] = item.from;
+     });
+     return out;
    }
 
-   /** @returns {{list:Array, exact:boolean, unplaced:Array}} */
+   /** Порядок большинства зрителей. Возвращает null, если подходящих списков нет. */
+   function byPeople(universe, refs, entries, chrono) {
+     var dateOf = function dateOf(ref) {
+       return universe.works[ref].date;
+     };
+     var base = uniq(entries.map(function (item) {
+       return item.ref;
+     })).filter(function (ref) {
+       return refs.indexOf(ref) >= 0;
+     });
+     var lists = suitable(universe.lists, refs, dateOf, chrono, base);
+     if (!lists.length) return null;
+
+     // Место в хронологии есть лишь у того, что туда поставил человек или база
+     var known = chrono ? refs.filter(function (ref) {
+       return base.indexOf(ref) >= 0 || lists.some(function (list) {
+         return list.order.indexOf(ref) >= 0;
+       });
+     }) : refs;
+     // Хронология пары фильмов из большой серии ничего не говорит о серии
+     if (known.length < refs.length / 2) return null;
+     return {
+       list: withSeasons(consensus(known, lists, base, dateOf), entries),
+       exact: true,
+       people: lists.length,
+       unplaced: refs.filter(function (ref) {
+         return known.indexOf(ref) < 0;
+       })
+     };
+   }
+   var entriesOf = function entriesOf(universe, name) {
+     return universe.curated ? universe.curated[name].map(parseEntry) : [];
+   };
+
+   /** @returns {{list:Array, exact:boolean, unplaced:Array, people:number}} */
+   function recommendedOrder(universe, refs) {
+     var entries = entriesOf(universe, 'order');
+     var people = byPeople(universe, refs, entries, false);
+     if (people) return people;
+     var known = entries.filter(function (item) {
+       return refs.indexOf(item.ref) >= 0;
+     });
+     var names = known.map(function (item) {
+       return item.ref;
+     });
+     // Порядок выхода не раскрывает будущих событий: приквелы сняты для тех, кто видел оригинал
+     var list = known.length ? insertByRelease(universe, known, refs.filter(function (ref) {
+       return names.indexOf(ref) < 0;
+     })) : byRelease(universe, refs).map(function (ref) {
+       return entry(ref);
+     });
+     return {
+       list: list,
+       exact: true,
+       people: 0,
+       unplaced: []
+     };
+   }
+
+   /** @returns {{list:Array, exact:boolean, unplaced:Array, people:number}} */
    function chronologicalOrder(universe, refs) {
-     var curated = universe.curated && universe.curated.chrono;
-     if (curated) {
-       var known = curated.map(parseEntry).filter(function (item) {
+     var entries = entriesOf(universe, 'chrono');
+     var people = byPeople(universe, refs, entries, true);
+     if (people) return people;
+     if (universe.curated) {
+       var known = entries.filter(function (item) {
          return refs.indexOf(item.ref) >= 0;
        });
        var names = known.map(function (item) {
          return item.ref;
-       });
-       var unplaced = refs.filter(function (ref) {
-         return names.indexOf(ref) < 0;
        });
        return {
          list: known,
          exact: true,
-         unplaced: unplaced
+         people: 0,
+         unplaced: refs.filter(function (ref) {
+           return names.indexOf(ref) < 0;
+         })
        };
      }
 
-     // Точной внутренней хронологии в открытых базах нет. Известно лишь, что приквелы идут раньше своей линии.
-     var base = recommendedOrder(universe, refs);
+     // Никто не составил хронологию. Известно лишь, что приквелы идут раньше своей линии.
      var out = [];
      var moved = false;
-     base.forEach(function (item) {
+     recommendedOrder(universe, refs).list.forEach(function (item) {
        if (!universe.prequel(item.ref)) return out.push(item);
        var place = -1;
        out.forEach(function (other, index) {
@@ -4501,6 +5571,7 @@
        list: out,
        exact: false,
        moved: moved,
+       people: 0,
        unplaced: []
      };
    }
@@ -4508,14 +5579,11 @@
      if (mode === 'release') return {
        list: releaseOrder(universe, refs),
        exact: true,
+       people: 0,
        unplaced: []
      };
      if (mode === 'chrono') return chronologicalOrder(universe, refs);
-     return {
-       list: recommendedOrder(universe, refs),
-       exact: true,
-       unplaced: []
-     };
+     return recommendedOrder(universe, refs);
    }
    function allowed(universe, ref, level, filters) {
      var form = universe.form(ref);
@@ -4542,7 +5610,8 @@
    /**
     * Собрать готовый список.
     * @param {Universe} universe
-    * @param {{target:string, before:boolean, mode:string, filters:object, onlyRequired:boolean}} options
+    * @param {{target:string, before:boolean, mode:string, filters:object, onlyRequired:boolean, own:string[]}} options
+    *   own — порядок одного зрителя: показываем его как есть, без своих правок
     */
    function compose(universe, options) {
      var target = options.target;
@@ -4553,6 +5622,7 @@
      var alternate = [];
      var now = today();
      var filtered = 0;
+     if (options.own) return single(universe, options, before);
      universe.refs().forEach(function (ref) {
        if (before && ref === target) return;
        var info = before ? universe.need(ref, target) : universe.standing(ref);
@@ -4569,20 +5639,7 @@
      });
      var ordered = orderBy(universe, main, options.mode);
      var dress = function dress(item) {
-       var work = universe.works[item.ref];
-       var info = verdict[item.ref];
-       return {
-         ref: item.ref,
-         from: item.from,
-         to: item.to,
-         work: work,
-         level: info.level,
-         relation: info.relation,
-         reasons: info.reasons,
-         quality: info.quality,
-         sources: info.sources,
-         released: Boolean(work.date) && work.date <= now
-       };
+       return dressed(universe, item, verdict[item.ref], now);
      };
      var sequence = ordered.list.map(dress);
      return {
@@ -4595,6 +5652,53 @@
        }),
        chronoExact: ordered.exact,
        chronoMoved: Boolean(ordered.moved),
+       people: ordered.people,
+       filtered: filtered,
+       counts: count(sequence)
+     };
+   }
+   function dressed(universe, item, info, now) {
+     var work = universe.works[item.ref];
+     return {
+       ref: item.ref,
+       from: item.from,
+       to: item.to,
+       work: work,
+       level: info.level,
+       relation: info.relation,
+       reasons: info.reasons,
+       quality: info.quality,
+       sources: info.sources,
+       votes: universe.votes[item.ref] || 0,
+       released: Boolean(work.date) && work.date <= now
+     };
+   }
+
+   /** Список одного зрителя. Перед фильмом — всё, что автор поставил раньше него. */
+   function single(universe, options, before) {
+     var now = today();
+     var stop = before ? options.own.indexOf(options.target) : -1;
+     var refs = (stop < 0 ? options.own : options.own.slice(0, stop)).filter(function (ref) {
+       return universe.works[ref] && !(before && ref === options.target);
+     });
+     var filtered = 0;
+     var sequence = refs.map(function (ref) {
+       var info = before ? universe.need(ref, options.target) : universe.standing(ref);
+       // Автор списка счёл это нужным, даже если база думает иначе
+       if (info.level === LEVEL.NONE || info.level === LEVEL.ALTERNATE) info.level = LEVEL.OPTIONAL;
+       return dressed(universe, entry(ref), info, now);
+     }).filter(function (item) {
+       if (allowed(universe, item.ref, item.level, options.filters) && !(options.onlyRequired && item.level !== LEVEL.REQUIRED)) return true;
+       filtered++;
+       return false;
+     });
+     return {
+       sequence: sequence,
+       alternate: [],
+       unplaced: [],
+       chronoExact: true,
+       chronoMoved: false,
+       people: 1,
        filtered: filtered,
        counts: count(sequence)
      };
@@ -4635,6 +5739,8 @@
        this.mode = '';
        this.onlyRequired = false;
        this.view = 'list';
+       // Порядок одного зрителя, если его выбрали вместо общего
+       this.own = null;
        this.load();
      };
      _proto.load = function load() {
@@ -4717,7 +5823,8 @@
          before: this.before,
          mode: this.order(),
          filters: filters(),
-         onlyRequired: this.onlyRequired
+         onlyRequired: this.onlyRequired,
+         own: this.own && this.own.order
        });
        this.rows = [];
        this.count();
@@ -4728,7 +5835,8 @@
        put(this.body, this.hero);
        this.drawHero();
        var listed = this.list.sequence.length > 0;
-       if (listed || this.onlyRequired) put(this.body, this.drawModes());
+       if (listed || this.onlyRequired || this.own) put(this.body, this.drawModes());
+       if (listed) put(this.body, el('div', 'wo-origin', this.origin()));
        this.warnings().forEach(function (text) {
          return put(_this4.body, el('div', 'wo-warning', text));
        });
@@ -4856,6 +5964,9 @@
            view: 'timeline'
          });
        }));
+       if (data.universe.lists.length) buttons.push(make('people', t('act_people'), 'people', function () {
+         return _this5.choosePeople();
+       }));
        buttons.push(make('more', t('act_more'), 'more', function () {
          return _this5.more();
        }));
@@ -4871,13 +5982,14 @@
        var row = el('div', 'wo-modes');
        var group = el('div', 'wo-segment');
        MODES.forEach(function (mode) {
-         return put(group, _this6.selectable(el('div', 'wo-segment__item' + (mode === _this6.order() ? ' is-active' : ''), t('mode_' + mode)), {
+         return put(group, _this6.selectable(el('div', 'wo-segment__item' + (mode === _this6.order() && !_this6.own ? ' is-active' : ''), t('mode_' + mode)), {
            key: 'mode:' + mode,
            anchor: _this6.hero,
            top: true,
            enter: function enter() {
-             if (mode !== _this6.order()) _this6.turn({
-               mode: mode
+             if (mode !== _this6.order() || _this6.own) _this6.turn({
+               mode: mode,
+               own: null
              });
            }
          }));
@@ -4898,22 +6010,75 @@
      _proto.warnings = function warnings() {
        var names = this.data.warnings;
        var out = [];
-       if (names.indexOf('wikidata') >= 0 || names.indexOf('edges') >= 0) out.push(t('warn_wikidata'));
-       if (names.indexOf('partial') >= 0 || names.indexOf('tmdb') >= 0) out.push(t('warn_partial'));
-       if (this.order() === 'chrono' && !this.list.chronoExact && this.list.sequence.length > 1) out.push(t(this.list.chronoMoved ? 'warn_chrono' : 'warn_chrono_none'));
+       if (names.indexOf('people') >= 0) out.push(t('warn_people'));
+       if (names.indexOf('partial') >= 0) out.push(t('warn_partial'));
+       if (!this.own && this.order() === 'chrono' && !this.list.chronoExact && this.list.sequence.length > 1) out.push(t(this.list.chronoMoved ? 'warn_chrono' : 'warn_chrono_none'));
        return out;
+     }
+
+     /** Одна строка о том, кто составил этот порядок. */;
+     _proto.origin = function origin() {
+       if (this.own) return t('by_one', {
+         title: this.own.title
+       });
+       if (this.order() === 'release') return '';
+       if (this.list.people) return plural('by_people', this.list.people);
+       if (this.data.universe.curated) return t('by_base');
+       return this.order() === 'chrono' ? '' : t('by_release');
+     }
+
+     /** Показать порядок конкретного человека или вернуться к общему. */;
+     _proto.choosePeople = function choosePeople() {
+       var _this7 = this;
+       var lists = this.data.universe.lists;
+       pool(lists, 6, function (list) {
+         return listName(list.id);
+       }).then(function (found) {
+         if (_this7.gone) return;
+         var items = [{
+           title: t('people_common'),
+           selected: !_this7.own,
+           run: function run() {
+             return _this7.turn({
+               own: null
+             });
+           }
+         }];
+         lists.forEach(function (list, index) {
+           var known = found[index];
+           if (!known || !known.name) return;
+           items.push({
+             title: known.name,
+             subtitle: [plural('n_works', known.size), list.chrono && t('people_chrono')].filter(Boolean).join(' · '),
+             selected: Boolean(_this7.own && _this7.own.id === list.id),
+             run: function run() {
+               return _this7.turn({
+                 own: {
+                   id: list.id,
+                   title: known.name,
+                   order: list.order
+                 }
+               });
+             }
+           });
+         });
+         if (items.length < 2) return notify(t('warn_people'));
+         choose(t('act_people'), items, function (item) {
+           return item.run();
+         });
+       });
      };
      _proto.drawList = function drawList() {
-       var _this7 = this;
+       var _this8 = this;
        var box = el('div', 'wo-list');
        this.list.sequence.forEach(function (item, index) {
-         return put(box, _this7.row(item, index + 1));
+         return put(box, _this8.row(item, index + 1));
        });
        if (this.before) put(box, this.finale());
        return box;
      };
      _proto.row = function row(item, number) {
-       var _this8 = this;
+       var _this9 = this;
        var work = item.work;
        var key = item.ref + ':' + item.from;
        var here = !this.before && this.data.target && this.data.target.ref === item.ref;
@@ -4928,17 +6093,17 @@
            return openCard(work);
          },
          long: function long() {
-           return _this8.menu(item);
+           return _this9.menu(item);
          }
        });
        this.selectable(status, {
          key: 'status:' + key,
          anchor: row,
          enter: function enter() {
-           return _this8.askStatus(work);
+           return _this9.askStatus(work);
          },
          long: function long() {
-           return _this8.menu(item);
+           return _this9.menu(item);
          }
        });
        put(row, [el('div', 'wo-row__number', number), el('div', 'wo-row__thread', el('div', 'wo-row__node')), main, status]);
@@ -4948,9 +6113,9 @@
 
      /** Связать элемент с отметкой, чтобы менять её на месте, не перерисовывая экран. */;
      _proto.watchMark = function watchMark(element, box, item, full) {
-       var _this9 = this;
+       var _this0 = this;
        var update = function update() {
-         var state = _this9.states[item.ref];
+         var state = _this0.states[item.ref];
          STATUS_CLASSES.forEach(function (name) {
            return element.classList.remove(name);
          });
@@ -4976,10 +6141,10 @@
        return row;
      };
      _proto.drawExtra = function drawExtra(title, items) {
-       var _this0 = this;
+       var _this1 = this;
        if (!items.length) return;
        put(this.body, this.rail(t(title), items, function (item, rail, block) {
-         var card = _this0.posterCard(item.work, {
+         var card = _this1.posterCard(item.work, {
            key: title + ':' + item.ref,
            rail: rail,
            anchor: block,
@@ -4988,12 +6153,12 @@
              return openCard(item.work);
            },
            long: function long() {
-             return _this0.menu(item);
+             return _this1.menu(item);
            }
          });
          var mark = el('div', 'wo-poster__mark');
          card.firstChild.appendChild(mark);
-         _this0.watchMark(card, mark, item);
+         _this1.watchMark(card, mark, item);
          return card;
        }));
      }
@@ -5017,31 +6182,31 @@
        this.refocus();
      };
      _proto.statusItems = function statusItems(ref) {
-       var _this1 = this;
+       var _this10 = this;
        return STATUSES.map(function (status) {
          return {
            title: t('status_' + status),
-           subtitle: _this1.states[ref].status === status && _this1.states[ref].auto ? t('status_auto') : '',
+           subtitle: _this10.states[ref].status === status && _this10.states[ref].auto ? t('status_auto') : '',
            status: status,
-           selected: _this1.states[ref].status === status,
-           picked: _this1.states[ref].status === status
+           selected: _this10.states[ref].status === status,
+           picked: _this10.states[ref].status === status
          };
        });
      };
      _proto.askStatus = function askStatus(work) {
-       var _this10 = this;
+       var _this11 = this;
        choose(work.title, this.statusItems(work.ref), function (item) {
-         return _this10.mark([work.ref], item.status);
+         return _this11.mark([work.ref], item.status);
        });
      };
      _proto.menu = function menu(item) {
-       var _this11 = this;
+       var _this12 = this;
        var work = item.work;
        var index = this.list.sequence.indexOf(item);
        var earlier = this.list.sequence.slice(0, Math.max(index, 0)).map(function (other) {
          return other.ref;
        }).filter(function (ref) {
-         return ref !== item.ref && _this11.states[ref].status !== 'watched';
+         return ref !== item.ref && _this12.states[ref].status !== 'watched';
        });
        var items = [{
          title: t('act_open'),
@@ -5053,7 +6218,7 @@
          run: function run() {
            return openGuide({
              ref: item.ref,
-             scope: _this11.data.scope && _this11.data.scope.id.charAt(0) !== 'r' ? _this11.data.scope.id : '',
+             scope: _this12.data.scope && _this12.data.scope.id.charAt(0) !== 'r' ? _this12.data.scope.id : '',
              before: true
            });
          }
@@ -5064,7 +6229,7 @@
            var refs = earlier.filter(function (ref, i) {
              return earlier.indexOf(ref) === i;
            });
-           _this11.mark(refs, 'watched');
+           _this12.mark(refs, 'watched');
            notify(t('updated', {
              n: refs.length
            }));
@@ -5075,7 +6240,7 @@
          separator: true
        });
        choose(work.title, items.concat(this.statusItems(item.ref)), function (picked) {
-         return picked.status ? _this11.mark([item.ref], picked.status) : picked.run();
+         return picked.status ? _this12.mark([item.ref], picked.status) : picked.run();
        });
      }
 
@@ -5097,20 +6262,20 @@
        visit(this.entry());
      };
      _proto.more = function more() {
-       var _this12 = this;
+       var _this13 = this;
        var data = this.data;
        var items = [];
        if (data.scope) items.push({
          title: t(isFavorite(data.scope.id) ? 'act_unfavorite' : 'act_favorite'),
          checkbox: false,
          run: function run() {
-           notify(t(toggleFavorite(_this12.entry()) ? 'fav_added' : 'fav_removed'));
+           notify(t(toggleFavorite(_this13.entry()) ? 'fav_added' : 'fav_removed'));
          }
        });
        if (data.scopes.length > 1) items.push({
          title: t('act_scope'),
          run: function run() {
-           return _this12.changeScope();
+           return _this13.changeScope();
          }
        });
        if (data.target) items.push({
@@ -5123,7 +6288,7 @@
        items.push({
          title: t('act_sources'),
          run: function run() {
-           return showSources(_this12);
+           return showSources(_this13);
          }
        });
        choose(this.title(), items, function (item) {
@@ -5131,18 +6296,18 @@
        });
      };
      _proto.changeScope = function changeScope() {
-       var _this13 = this;
+       var _this14 = this;
        choose(t('choose_scope'), this.data.scopes.map(function (scope) {
          return {
            title: scope.title,
            subtitle: scope.size ? plural('n_works', scope.size) : '',
            id: scope.id,
-           selected: _this13.data.scope && scope.id === _this13.data.scope.id
+           selected: _this14.data.scope && scope.id === _this14.data.scope.id
          };
        }), function (item) {
-         if (_this13.data.scope && item.id === _this13.data.scope.id) return;
-         _this13.object.scope = item.id;
-         _this13.load();
+         if (_this14.data.scope && item.id === _this14.data.scope.id) return;
+         _this14.object.scope = item.id;
+         _this14.load();
        });
      };
      return Guide;
@@ -5179,10 +6344,6 @@
      if (match = /^tvdb\s*[:#\/ ]\s*(\d+)$/i.exec(query)) return {
        kind: 'tvdb',
        id: match[1]
-     };
-     if (match = /^(Q\d+)$/i.exec(query)) return {
-       kind: 'wikidata',
-       id: match[1].toUpperCase()
      };
      if (match = /^((?:19|20)\d{2})$/.exec(query)) return {
        kind: 'year',
@@ -5235,7 +6396,99 @@
        popularity: 0
      };
    };
-   function search(text, lang) {
+
+   /** Играл ли человек героя с таким именем. Сравниваем целиком: «Batman» — не «Batman Fan». */
+   var plays = function plays(roles, name) {
+     return (roles || []).some(function (role) {
+       return role.toLowerCase() === name.toLowerCase();
+     });
+   };
+
+   /**
+    * Поиска по персонажам у TMDB нет, зато есть роли. Смотрим, кто играет героя в найденных фильмах,
+    * а список персонажа собираем из фильмографий этих актёров.
+    */
+   function heroes(text, works, collections) {
+     var query = text.toLowerCase();
+     // Роли в TMDB записаны латиницей: «Бэтмен» узнаём по оригинальному названию
+     var names = /[a-z]/i.test(text) ? [text] : works.filter(function (work) {
+       return stem(work.title) === query;
+     }).map(function (work) {
+       return stem(work.original);
+     }).concat(collections.filter(function (item) {
+       return stem(item.title) === query;
+     }).map(function (item) {
+       return stem(item.original);
+     }));
+     var wanted = uniq(names).filter(function (name) {
+       return /[a-z]/i.test(name);
+     }).slice(0, 3);
+     if (!wanted.length || !works.length) return Promise.resolve([]);
+
+     // В серии о герое его играли разные люди: берём фильмы равномерно по всей её длине
+     var saga = collections.filter(function (item) {
+       return stem(item.title) === query || stem(item.original) === query;
+     })[0];
+     var parts = saga ? collection(saga.id).then(function (collection) {
+       var refs = collection.parts.filter(function (part) {
+         return part.date;
+       }).map(function (part) {
+         return part.ref;
+       });
+       var step = Math.max(1, refs.length / 8);
+       return refs.filter(function (ref, index) {
+         return Math.floor(index / step) !== Math.floor((index - 1) / step);
+       });
+     }).catch(function () {
+       return [];
+     }) : Promise.resolve([]);
+     return parts.then(function (refs) {
+       return pool(uniq(refs.concat(works.slice(0, 8).map(function (work) {
+         return work.ref;
+       }))), 6, function (ref) {
+         var id = parseRef(ref);
+         return work(id.type, id.id);
+       });
+     }).then(function (full) {
+       return wanted.map(function (name) {
+         var actors = [];
+         full.filter(Boolean).forEach(function (work) {
+           return work.cast.forEach(function (person) {
+             if (person.o < 12 && plays(person.c, name) && actors.indexOf(person.p) < 0) actors.push(person.p);
+           });
+         });
+         var role = name.replace(/(^|[\s-])[a-z]/g, function (letter) {
+           return letter.toUpperCase();
+         });
+         return {
+           id: actors.slice(0, 8).join(','),
+           actors: Math.min(actors.length, 8),
+           role: role,
+           title: text
+         };
+       }).filter(function (item) {
+         return item.actors;
+       }).slice(0, 1);
+     });
+   }
+
+   /** Все произведения, где эти актёры играют героя. */
+   function worksOfHero(ids, role) {
+     return pool(ids.split(','), 4, function (id) {
+       return person(id);
+     }).then(function (lists) {
+       var seen = {};
+       var known = lists.filter(Boolean);
+       if (!known.length) throw new Error('credits');
+       return known.reduce(function (all, list) {
+         return all.concat(list);
+       }, []).filter(function (work) {
+         if (seen[work.ref] || !plays(work.roles, role)) return false;
+         return seen[work.ref] = true;
+       });
+     });
+   }
+   function search(text) {
      var query = parseQuery(text);
      var out = empty();
      if (query.kind === 'imdb' || query.kind === 'tvdb') return findExternal(query.id, query.kind + '_id').then(function (works) {
@@ -5249,24 +6502,11 @@
          return split(works.filter(Boolean).map(asBrief), out);
        });
      }
-     if (query.kind === 'wikidata') return groupInfo(query.id, lang).then(function (info) {
-       out.groups.push({
-         scope: 'q:' + query.id,
-         title: info.title
-       });
-       return out;
-     });
      if (query.kind === 'text' && query.text.length < 2) return Promise.resolve(out);
      var jobs = [quiet(search$1(query.full || query.text), {
        works: [],
        people: []
-     }), query.kind === 'year' ? Promise.resolve({
-       groups: [],
-       characters: []
-     }) : quiet(searchEntities(query.text, lang), {
-       groups: [],
-       characters: []
-     }), query.kind === 'year' ? quiet(byYear('movie', query.year), []) : query.year ? quiet(searchTyped('movie', query.text, query.year), []) : Promise.resolve([]), query.kind === 'year' ? quiet(byYear('tv', query.year), []) : query.year ? quiet(searchTyped('tv', query.text, query.year), []) : Promise.resolve([])];
+     }), query.kind === 'year' ? Promise.resolve([]) : quiet(searchCollections(query.text), []), query.kind === 'year' ? quiet(byYear('movie', query.year), []) : query.year ? quiet(searchTyped('movie', query.text, query.year), []) : Promise.resolve([]), query.kind === 'year' ? quiet(byYear('tv', query.year), []) : query.year ? quiet(searchTyped('tv', query.text, query.year), []) : Promise.resolve([])];
      return ready().then(function () {
        return Promise.all(jobs);
      }).then(function (found) {
@@ -5284,31 +6524,30 @@
            size: Object.keys(universe.items).length
          };
        });
-       var covered = all().reduce(function (list, universe) {
-         return list.concat(universe.wd);
-       }, []);
        var names = local.reduce(function (list, universe) {
          return list.concat([universe.title.ru, universe.title.en], universe.alias || []);
        }, []).map(function (name) {
          return name.toLowerCase();
        });
-       found[1].groups.forEach(function (group) {
-         // «Вселенная Гарри Поттера» рядом с проверенным порядком по Гарри Поттеру только запутает
+       found[1].slice(0, 12).forEach(function (item) {
+         // Коллекция «Гарри Поттер» рядом с готовым порядком по Гарри Поттеру только запутает
          var twin = names.some(function (name) {
-           return group.title.toLowerCase().indexOf(name) >= 0;
+           return item.title.toLowerCase().indexOf(name) >= 0;
          });
-         if (covered.indexOf(group.q) < 0 && !twin) out.groups.push({
-           scope: 'q:' + group.q,
-           title: group.title,
-           descr: group.descr,
-           size: group.size
+         if (!twin) out.groups.push({
+           scope: 'k:' + item.id,
+           title: item.title,
+           backdrop: item.backdrop
          });
        });
-       out.characters = found[1].characters.slice(0, 12);
        out.people = found[0].people.filter(function (person) {
          return person.popularity > 0.5;
        }).slice(0, 12);
-       return out;
+       if (query.kind !== 'text') return out;
+       return quiet(heroes(query.text, works, found[1]), []).then(function (list) {
+         out.characters = list;
+         return out;
+       });
      });
    }
 
@@ -5340,7 +6579,7 @@
        var _this2 = this;
        this.loading();
        var query = this.query;
-       search(query, Lampa.Storage.get('language', 'ru')).then(function (found) {
+       search(query).then(function (found) {
          if (!_this2.gone && query === _this2.query) _this2.draw(found);
        }).catch(function (error) {
          return _this2.failed(error, function () {
@@ -5388,7 +6627,8 @@
          var universe = group.scope.charAt(0) === 'c' ? byId(group.scope.slice(2)) : null;
          return wideCard(_this3, {
            title: group.title,
-           note: [group.size && plural('n_works', group.size), group.descr].filter(Boolean).join(' · '),
+           note: [group.size && plural('n_works', group.size)].filter(Boolean).join(' · '),
+           backdrop: group.backdrop,
            cover: universe ? function () {
              return coverOf(universe);
            } : null
@@ -5406,12 +6646,12 @@
        add('search_movies', found.movies, work);
        add('search_tv', found.tv, work);
        add('search_characters', found.characters, function (item, rail, block) {
-         return _this3.selectable(el('div', 'wo-tile', [el('div', 'wo-tile__title', item.title), el('div', 'wo-tile__note', item.descr)]), {
-           key: 'char:' + item.q,
+         return _this3.selectable(el('div', 'wo-tile', [el('div', 'wo-tile__title', item.title), el('div', 'wo-tile__note', plural('n_actors', item.actors))]), {
+           key: 'char:' + item.id,
            rail: rail,
            anchor: block,
            enter: function enter() {
-             return openList('character', item.q, item.title);
+             return openList('character', item.id, item.title, item.role);
            }
          });
        });
@@ -5440,8 +6680,8 @@
      };
      _proto2.load = function load() {
        var _this4 = this;
-       var step = this.loading();
-       this.request(step).then(function (works) {
+       this.loading();
+       this.request().then(function (works) {
          if (_this4.gone) return;
          if (!works.length) return _this4.message(t('search_empty'), '', null);
          empty$1(_this4.body);
@@ -5467,7 +6707,7 @@
          });
        });
      };
-     _proto2.request = function request(step) {
+     _proto2.request = function request() {
        var sort = function sort(works) {
          return works.filter(function (work) {
            return work && work.date;
@@ -5476,16 +6716,7 @@
          });
        };
        if (this.object.kind === 'person') return person(this.object.id).then(sort);
-       return characterWorks(this.object.id).then(function (refs) {
-         return pool(refs, 6, function (ref) {
-           var id = parseRef(ref);
-           return work(id.type, id.id);
-         }, step);
-       }).then(function (works) {
-         return sort(works.filter(function (work) {
-           return work && !isJunkWork(work);
-         }));
-       });
+       return worksOfHero(this.object.id, this.object.role).then(sort);
      };
      return List;
    }(Screen);

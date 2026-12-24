@@ -16,7 +16,6 @@ test('поисковый запрос распознаёт идентифика�
     assert.deepEqual(parseQuery('https://www.imdb.com/title/tt0903747/?ref_=x'), { kind: 'imdb', id: 'tt0903747' })
     assert.deepEqual(parseQuery('https://www.themoviedb.org/movie/603-the-matrix'), { kind: 'tmdb', type: 'movie', id: '603' })
     assert.deepEqual(parseQuery('tvdb:81189'), { kind: 'tvdb', id: '81189' })
-    assert.equal(parseQuery('q642878').id, 'Q642878')
     assert.equal(parseQuery('1999').year, 1999)
     assert.deepEqual(parseQuery('Dune 2021'), { kind: 'text', text: 'Dune', year: 2021, full: 'Dune 2021' })
     assert.deepEqual(parseQuery('  Чужой  '), { kind: 'text', text: 'Чужой' })

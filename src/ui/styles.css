@@ -52,6 +52,8 @@
 .wo-toggle.is-active .wo-toggle__box:after { content: ''; position: absolute; top: 0.14em; left: 0.14em; right: 0.14em; bottom: 0.14em; border-radius: 0.12em; background: currentColor; }
 .wo-segment__item.focus, .wo-toggle.focus { background: #fff; color: #16181a; }
 
+.wo-origin { margin: -0.4em 0 1.2em; font-size: 1.15em; line-height: 1.4; color: rgba(255, 255, 255, 0.65); }
+.wo-origin:empty { display: none; }
 .wo-warning { max-width: 50em; margin-bottom: 1em; font-size: 1.15em; line-height: 1.4; color: #f3b95f; }
 
 /* ---------- список ---------- */

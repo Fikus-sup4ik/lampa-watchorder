@@ -34,7 +34,6 @@ export function universe(data){
         title: data.title,
         about: data.about || null,
         alias: data.alias || [],
-        wd: data.wd || [],
         collections: data.collections || [],
         exclude: words(data.exclude),
         items: items,

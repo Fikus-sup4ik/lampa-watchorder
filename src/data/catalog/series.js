@@ -5,7 +5,6 @@ export const walkingdead = universe({
     title: { ru: 'Ходячие мертвецы', en: 'The Walking Dead' },
     about: { ru: 'Основной сериал и спин-оффы. Три последних продолжают судьбы его героев, поэтому без него теряют смысл.', en: 'The main series and its spin-offs. The last three continue its characters’ stories and make little sense without it.' },
     alias: ['Бойтесь ходячих мертвецов', 'Fear the Walking Dead', 'Дэрил Диксон', 'Мёртвый город'],
-    wd: ['Q3177580'],
     exclude: 't42021',
     items: `
         t1402 core | The Walking Dead 2010
@@ -35,7 +34,6 @@ export const westeros = universe({
     title: { ru: 'Игра престолов', en: 'Game of Thrones' },
     about: { ru: 'Главный сериал и два приквела. Приквелы понятны сами по себе, но написаны для тех, кто знает, чем всё закончится.', en: 'The main series and two prequels. The prequels stand alone but are written for viewers who know how it ends.' },
     alias: ['Дом дракона', 'House of the Dragon', 'Вестерос', 'Рыцарь Семи королевств', 'Песнь льда и огня'],
-    wd: ['Q17164884', 'Q2461698'],
     exclude: 't66346 m591278',
     items: `
         t1399 core | Game of Thrones 2011
@@ -55,7 +53,6 @@ export const breakingbad = universe({
     title: { ru: 'Во все тяжкие', en: 'Breaking Bad' },
     about: { ru: '«Лучше звоните Солу» — приквел, но в нём есть сцены после финала «Во все тяжкие». Поэтому смотреть его лучше вторым.', en: 'Better Call Saul is a prequel, yet it contains scenes set after the Breaking Bad finale, so it is best watched second.' },
     alias: ['Лучше звоните Солу', 'Better Call Saul', 'El Camino', 'Эль Камино', 'Уолтер Уайт'],
-    wd: ['Q113461786', 'Q113650881'],
     exclude: 't64902 t65664',
     items: `
         t1396 core | Breaking Bad 2008
@@ -77,7 +74,6 @@ export const strangerthings = universe({
     title: { ru: 'Очень странные дела', en: 'Stranger Things' },
     about: { ru: 'Основной сериал и анимационная история, которая происходит между вторым и третьим сезонами.', en: 'The main series and an animated story set between its second and third seasons.' },
     alias: ['Хоукинс', 'Hawkins', 'Изнанка'],
-    wd: ['Q123728481', 'Q101208105'],
     exclude: 't74851 t341243',
     items: `
         t66732 core | Stranger Things 2016

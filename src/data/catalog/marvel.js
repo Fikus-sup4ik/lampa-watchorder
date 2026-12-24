@@ -5,7 +5,6 @@ export const mcu = universe({
     title: { ru: 'Кинематографическая вселенная Marvel', en: 'Marvel Cinematic Universe' },
     about: { ru: 'Фильмы и сериалы Marvel Studios с общим сюжетом. Начать можно с «Железного человека»: порядок выхода лучше всего бережёт сюрпризы.', en: 'Films and series by Marvel Studios sharing one continuity. Start with Iron Man: release order keeps the surprises intact.' },
     alias: ['MCU', 'КВМ', 'Марвел', 'Мстители', 'Avengers'],
-    wd: ['Q642878'],
     items: `
         m1726 core | Iron Man 2008
         m1724 core | The Incredible Hulk 2008
@@ -155,7 +154,6 @@ export const xmen = universe({
     title: { ru: 'Люди Икс', en: 'X-Men' },
     about: { ru: 'Серия студии Fox о мутантах. Хронология в ней местами противоречит сама себе, поэтому смотреть лучше в порядке выхода.', en: 'The Fox series about mutants. Its timeline contradicts itself in places, so release order works best.' },
     alias: ['Дэдпул', 'Deadpool', 'Росомаха', 'Wolverine', 'Мутанты'],
-    wd: ['Q2006869'],
     items: `
         m36657 core | X-Men 2000
         m36658 core | X2 2003

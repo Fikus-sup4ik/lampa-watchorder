@@ -61,7 +61,7 @@
         var api = window.LampaWatchOrder
 
         return Promise.all([
-            api.search(test.ask, 'ru'),
+            api.search(test.ask),
             api.resolve({ ref: test.target }),
             api.resolve({ scope: test.scope })
         ]).then(function(found){
@@ -106,6 +106,7 @@
             // 4. Порядки всей вселенной
             var modes = {}
             ;['recommended', 'release', 'chrono'].forEach(function(mode){ modes[mode] = api.compose(all.universe, { mode: mode, filters: ALL }) })
+            out.people = modes.recommended.people + '/' + modes.chrono.people
             var bad = ordered(test.rec, refs(modes.recommended.sequence))
             if(bad) fail('рекомендуемый', bad)
             bad = ordered(test.chrono, refs(modes.chrono.sequence))

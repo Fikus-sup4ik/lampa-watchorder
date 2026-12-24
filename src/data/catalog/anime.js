@@ -5,7 +5,6 @@ export const onepiece = universe({
     title: { ru: 'One Piece', en: 'One Piece' },
     about: { ru: 'Главная история — сериал 1999 года. Полнометражные фильмы рассказывают отдельные приключения и сюжет сериала не двигают.', en: 'The 1999 series is the main story. The films are side adventures and do not move its plot.' },
     alias: ['Ван-Пис', 'Ван Пис', 'Луффи', 'Luffy', 'Большой куш'],
-    wd: ['Q673'],
     items: `
         t37854 core | One Piece 1999
         t111110 alt b=live r=REMAKE | One Piece 2023
@@ -24,7 +23,6 @@ export const naruto = universe({
     title: { ru: 'Наруто', en: 'Naruto' },
     about: { ru: 'Три сериала подряд: «Наруто», «Ураганные хроники», «Боруто». Из фильмов для сюжета важен только «Последний фильм».', en: 'Three series in a row: Naruto, Shippuden, Boruto. Of the films only The Last matters to the plot.' },
     alias: ['Боруто', 'Boruto', 'Ураганные хроники', 'Shippuden', 'Naruto'],
-    wd: ['Q642'],
     exclude: 'm698940',
     items: `
         t46260 core | Naruto 2002
@@ -48,7 +46,6 @@ export const dragonball = universe({
     title: { ru: 'Драконий жемчуг', en: 'Dragon Ball' },
     about: { ru: 'Основная линия: Dragon Ball, Z и Super. GT — отдельное продолжение, Kai — сокращённая версия Z.', en: 'The main line is Dragon Ball, Z and Super. GT is a separate continuation, Kai is a shorter cut of Z.' },
     alias: ['Dragon Ball', 'Жемчуг дракона', 'Драгонболл', 'Гоку', 'Goku'],
-    wd: ['Q2020'],
     items: `
         t12609 core | Dragon Ball 1986
         t12971 core | Dragon Ball Z 1989

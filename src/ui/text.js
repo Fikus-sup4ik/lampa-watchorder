@@ -1,5 +1,5 @@
 /** Подписи к произведению: сезоны, факты, причина, источник и уверенность. */
-import { t, duration, local } from '../core/lang.js'
+import { t, plural, duration, local } from '../core/lang.js'
 import { yearOf } from '../core/util.js'
 
 export function seasons(item){
@@ -32,7 +32,7 @@ export function reason(item){
 }
 
 export function evidence(item){
-    const list = item.sources.map((name) => t('source_' + name)).join(', ')
+    const list = item.sources.map((name) => name === 'people' ? plural('source_people', item.votes) : t('source_' + name)).join(', ')
     const quality = t('quality_' + item.quality)
     const text = quality.charAt(0).toUpperCase() + quality.slice(1)
     return list ? t('evidence', { quality: text, sources: list }) : text

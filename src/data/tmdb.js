@@ -10,14 +10,14 @@ function language(){
     return Lampa.Storage.field('tmdb_lang') || Lampa.Storage.get('language', 'ru') || 'ru'
 }
 
-function request(path, params, ttl, map){
-    const query = ['language=' + language()]
+function request(path, params, ttl, map, anyLanguage){
+    const query = anyLanguage ? [] : ['language=' + language()]
     for(const name in params) query.push(name + '=' + encodeURIComponent(params[name]))
     const tail = query.join('&')
 
     return getJSON(Lampa.TMDB.api(path + '?api_key=' + (setting('tmdb_key') || Lampa.TMDB.key()) + '&' + tail), {
         source: 'tmdb',
-        key: 'tmdb2:' + path + '?' + tail,
+        key: 'tmdb3:' + path + '?' + tail,
         ttl: ttl,
         map: map
     })
@@ -84,8 +84,7 @@ export function normalizeWork(json, type){
         votes: json.vote_count || 0,
         rating: json.vote_average || 0,
         imdb: json.imdb_id || ids.imdb_id || '',
-        tvdb: ids.tvdb_id || 0,
-        wikidata: ids.wikidata_id || ''
+        tvdb: ids.tvdb_id || 0
     }
 }
 
@@ -161,7 +160,11 @@ export function person(id){
             const noise = (item.genre_ids || []).some((g) => g === 10767 || g === 10763 || g === 99)
             if(seen[ref] || noise || (item.vote_count || 0) < 20) return false
             return seen[ref] = true
-        }).map((item) => brief(item))
+        }).map((item) => {
+            const work = brief(item)
+            work.roles = splitCharacters(item.character)
+            return work
+        })
     })
 }
 
@@ -171,4 +174,42 @@ export function popular(type){
 
 export function popularFranchiseSeeds(page){
     return request('discover/movie', { sort_by: 'popularity.desc', 'vote_count.gte': 3000, page: page }, DAY, (json) => (json.results || []).map((item) => brief(item, 'movie')))
+}
+
+/** Списки пользователей, в которые входит произведение. Язык не указываем: с ним TMDB отдаёт лишь малую часть. */
+export function listsWith(ref, page){
+    const path = (ref.charAt(0) === 't' ? 'tv/' : 'movie/') + ref.slice(1) + '/lists'
+    return request(path, { page: page }, DAY * 14, (json) => ({
+        total: json.total_results || 0,
+        pages: json.total_pages || 0,
+        lists: (json.results || []).map((list) => ({ id: list.id, name: list.name || '', about: (list.description || '').slice(0, 200), size: list.item_count || 0 }))
+    }), true)
+}
+
+const listPage = (id, page) => request('list/' + id, { page: page }, DAY * 14, (json) => ({
+    id: Number(json.id),
+    name: json.name || '',
+    about: (json.description || '').slice(0, 200),
+    by: json.created_by || '',
+    size: json.item_count || 0,
+    pages: json.total_pages || Math.ceil((json.item_count || 0) / 20),
+    order: (json.items || []).map((item) => makeRef(item.media_type, item.id))
+}), true)
+
+/** Список целиком, в том порядке, в каком его составил автор. */
+export function list(id){
+    return listPage(id, 1).then((first) => {
+        const rest = []
+        for(let i = 2; i <= Math.min(first.pages, 6); i++) rest.push(listPage(id, i))
+        return Promise.all(rest).then((pages) => ({
+            id: first.id, name: first.name, about: first.about, by: first.by, size: first.size,
+            order: uniq(pages.reduce((all, page) => all.concat(page.order), first.order))
+        }))
+    })
+}
+
+export const listName = (id) => listPage(id, 1).then((list) => ({ id: id, name: list.name, size: list.size }))
+
+export function searchCollections(query){
+    return request('search/collection', { query: query }, 60, (json) => (json.results || []).map((item) => ({ id: item.id, title: item.name || '', original: item.original_name || '', backdrop: item.backdrop_path || '' })))
 }

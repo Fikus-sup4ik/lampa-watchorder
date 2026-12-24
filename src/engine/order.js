@@ -1,6 +1,7 @@
 /** Watch Order Generator: три порядка просмотра и подбор «что посмотреть до». */
 import { LEVEL as L, QUALITY as Q, RELATION as R } from './types.js'
-import { byDate, parseEntry, today } from '../core/util.js'
+import { consensus, suitable } from './consensus.js'
+import { byDate, parseEntry, today, uniq } from '../core/util.js'
 
 const byRelease = (universe, refs) => refs.slice().sort((a, b) => byDate(universe.works[a].date, universe.works[b].date) || (a < b ? -1 : 1))
 const entry = (ref, from, to) => ({ ref: ref, from: from || 0, to: to || 0 })
@@ -51,36 +52,87 @@ function insertByRelease(universe, ordered, rest){
     return out
 }
 
-export function recommendedOrder(universe, refs){
-    const curated = universe.curated && universe.curated.order
+/** Вернуть сериалам деление на сезоны, если оно записано в базе: зрители ставят сериал в список целиком. */
+function withSeasons(refs, entries){
+    const out = refs.map((ref) => entry(ref))
+    const last = {}
 
-    if(curated){
-        const known = curated.map(parseEntry).filter((item) => refs.indexOf(item.ref) >= 0)
-        const names = known.map((item) => item.ref)
-        return insertByRelease(universe, known, refs.filter((ref) => names.indexOf(ref) < 0))
-    }
+    entries.forEach((item, index) => {
+        if(!item.from || refs.indexOf(item.ref) < 0) return
+        const spot = (ref, from) => out.map((other) => other.ref === ref && (from === undefined || other.from === from)).lastIndexOf(true)
 
-    // Порядок выхода не раскрывает будущих событий: приквелы сняты для тех, кто видел оригинал
-    return byRelease(universe, refs).map((ref) => entry(ref))
+        if(!last[item.ref]){
+            last[item.ref] = item.from
+            const first = out[spot(item.ref)]
+            first.from = item.from
+            first.to = item.to
+            return
+        }
+
+        // Следующий кусок ставим после того, что стоит перед ним в базе, но не раньше предыдущего куска
+        let before = index - 1
+        while(before >= 0 && (entries[before].ref === item.ref || spot(entries[before].ref) < 0)) before--
+        const place = Math.max(spot(item.ref, last[item.ref]), before < 0 ? -1 : spot(entries[before].ref))
+        out.splice(place + 1, 0, entry(item.ref, item.from, item.to))
+        last[item.ref] = item.from
+    })
+
+    return out
 }
 
-/** @returns {{list:Array, exact:boolean, unplaced:Array}} */
-export function chronologicalOrder(universe, refs){
-    const curated = universe.curated && universe.curated.chrono
+/** Порядок большинства зрителей. Возвращает null, если подходящих списков нет. */
+function byPeople(universe, refs, entries, chrono){
+    const dateOf = (ref) => universe.works[ref].date
+    const base = uniq(entries.map((item) => item.ref)).filter((ref) => refs.indexOf(ref) >= 0)
+    const lists = suitable(universe.lists, refs, dateOf, chrono, base)
+    if(!lists.length) return null
 
-    if(curated){
-        const known = curated.map(parseEntry).filter((item) => refs.indexOf(item.ref) >= 0)
+    // Место в хронологии есть лишь у того, что туда поставил человек или база
+    const known = chrono ? refs.filter((ref) => base.indexOf(ref) >= 0 || lists.some((list) => list.order.indexOf(ref) >= 0)) : refs
+    // Хронология пары фильмов из большой серии ничего не говорит о серии
+    if(known.length < refs.length / 2) return null
+
+    return {
+        list: withSeasons(consensus(known, lists, base, dateOf), entries),
+        exact: true,
+        people: lists.length,
+        unplaced: refs.filter((ref) => known.indexOf(ref) < 0)
+    }
+}
+
+const entriesOf = (universe, name) => universe.curated ? universe.curated[name].map(parseEntry) : []
+
+/** @returns {{list:Array, exact:boolean, unplaced:Array, people:number}} */
+export function recommendedOrder(universe, refs){
+    const entries = entriesOf(universe, 'order')
+    const people = byPeople(universe, refs, entries, false)
+    if(people) return people
+
+    const known = entries.filter((item) => refs.indexOf(item.ref) >= 0)
+    const names = known.map((item) => item.ref)
+    // Порядок выхода не раскрывает будущих событий: приквелы сняты для тех, кто видел оригинал
+    const list = known.length ? insertByRelease(universe, known, refs.filter((ref) => names.indexOf(ref) < 0)) : byRelease(universe, refs).map((ref) => entry(ref))
+
+    return { list: list, exact: true, people: 0, unplaced: [] }
+}
+
+/** @returns {{list:Array, exact:boolean, unplaced:Array, people:number}} */
+export function chronologicalOrder(universe, refs){
+    const entries = entriesOf(universe, 'chrono')
+    const people = byPeople(universe, refs, entries, true)
+    if(people) return people
+
+    if(universe.curated){
+        const known = entries.filter((item) => refs.indexOf(item.ref) >= 0)
         const names = known.map((item) => item.ref)
-        const unplaced = refs.filter((ref) => names.indexOf(ref) < 0)
-        return { list: known, exact: true, unplaced: unplaced }
+        return { list: known, exact: true, people: 0, unplaced: refs.filter((ref) => names.indexOf(ref) < 0) }
     }
 
-    // Точной внутренней хронологии в открытых базах нет. Известно лишь, что приквелы идут раньше своей линии.
-    const base = recommendedOrder(universe, refs)
+    // Никто не составил хронологию. Известно лишь, что приквелы идут раньше своей линии.
     const out = []
     let moved = false
 
-    base.forEach((item) => {
+    recommendedOrder(universe, refs).list.forEach((item) => {
         if(!universe.prequel(item.ref)) return out.push(item)
         let place = -1
         out.forEach((other, index) => {
@@ -91,13 +143,13 @@ export function chronologicalOrder(universe, refs){
         out.splice(place, 0, item)
     })
 
-    return { list: out, exact: false, moved: moved, unplaced: [] }
+    return { list: out, exact: false, moved: moved, people: 0, unplaced: [] }
 }
 
 export function orderBy(universe, refs, mode){
-    if(mode === 'release') return { list: releaseOrder(universe, refs), exact: true, unplaced: [] }
+    if(mode === 'release') return { list: releaseOrder(universe, refs), exact: true, people: 0, unplaced: [] }
     if(mode === 'chrono') return chronologicalOrder(universe, refs)
-    return { list: recommendedOrder(universe, refs), exact: true, unplaced: [] }
+    return recommendedOrder(universe, refs)
 }
 
 function allowed(universe, ref, level, filters){
@@ -124,7 +176,8 @@ function earlier(universe, ref, target){
 /**
  * Собрать готовый список.
  * @param {Universe} universe
- * @param {{target:string, before:boolean, mode:string, filters:object, onlyRequired:boolean}} options
+ * @param {{target:string, before:boolean, mode:string, filters:object, onlyRequired:boolean, own:string[]}} options
+ *   own — порядок одного зрителя: показываем его как есть, без своих правок
  */
 export function compose(universe, options){
     const target = options.target
@@ -135,6 +188,8 @@ export function compose(universe, options){
     const alternate = []
     const now = today()
     let filtered = 0
+
+    if(options.own) return single(universe, options, before)
 
     universe.refs().forEach((ref) => {
         if(before && ref === target) return
@@ -154,16 +209,7 @@ export function compose(universe, options){
     })
 
     const ordered = orderBy(universe, main, options.mode)
-    const dress = (item) => {
-        const work = universe.works[item.ref]
-        const info = verdict[item.ref]
-        return {
-            ref: item.ref, from: item.from, to: item.to, work: work,
-            level: info.level, relation: info.relation, reasons: info.reasons,
-            quality: info.quality, sources: info.sources,
-            released: Boolean(work.date) && work.date <= now
-        }
-    }
+    const dress = (item) => dressed(universe, item, verdict[item.ref], now)
 
     const sequence = ordered.list.map(dress)
 
@@ -173,9 +219,41 @@ export function compose(universe, options){
         unplaced: byRelease(universe, ordered.unplaced).map((ref) => dress(entry(ref))),
         chronoExact: ordered.exact,
         chronoMoved: Boolean(ordered.moved),
+        people: ordered.people,
         filtered: filtered,
         counts: count(sequence)
     }
+}
+
+function dressed(universe, item, info, now){
+    const work = universe.works[item.ref]
+    return {
+        ref: item.ref, from: item.from, to: item.to, work: work,
+        level: info.level, relation: info.relation, reasons: info.reasons,
+        quality: info.quality, sources: info.sources, votes: universe.votes[item.ref] || 0,
+        released: Boolean(work.date) && work.date <= now
+    }
+}
+
+/** Список одного зрителя. Перед фильмом — всё, что автор поставил раньше него. */
+function single(universe, options, before){
+    const now = today()
+    const stop = before ? options.own.indexOf(options.target) : -1
+    const refs = (stop < 0 ? options.own : options.own.slice(0, stop)).filter((ref) => universe.works[ref] && !(before && ref === options.target))
+    let filtered = 0
+
+    const sequence = refs.map((ref) => {
+        const info = before ? universe.need(ref, options.target) : universe.standing(ref)
+        // Автор списка счёл это нужным, даже если база думает иначе
+        if(info.level === L.NONE || info.level === L.ALTERNATE) info.level = L.OPTIONAL
+        return dressed(universe, entry(ref), info, now)
+    }).filter((item) => {
+        if(allowed(universe, item.ref, item.level, options.filters) && !(options.onlyRequired && item.level !== L.REQUIRED)) return true
+        filtered++
+        return false
+    })
+
+    return { sequence: sequence, alternate: [], unplaced: [], chronoExact: true, chronoMoved: false, people: 1, filtered: filtered, counts: count(sequence) }
 }
 
 function count(sequence){

@@ -1,6 +1,6 @@
 {
   "name": "lampa-watchorder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Плагин для Lampa: что посмотреть до фильма или сериала и в каком порядке",
   "private": true,
   "type": "module",

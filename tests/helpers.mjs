@@ -26,7 +26,7 @@ export function work(ref, date, extra = {}){
     const made = {
         ref, type: tv ? 'tv' : 'movie', id: Number(ref.slice(1)), title: extra.title || ref, original: extra.title || ref, date, end: '',
         overview: '', poster: '', backdrop: '', runtime: 100, episodes: 0, seasons: [], collection: null, cast: [], directors: [], keywords: [],
-        genres: [], animation: false, votes: 1000 - next++, rating: 7, imdb: '', tvdb: 0, wikidata: '', ...extra
+        genres: [], animation: false, votes: 1000 - next++, rating: 7, imdb: '', tvdb: 0, ...extra
     }
     made.cast = made.cast.map((item, index) => ({ ...item, o: index }))
     return made

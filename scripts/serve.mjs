@@ -1,6 +1,6 @@
 /**
  * Локальная раздача плагина: node scripts/serve.mjs [порт] [папка со сборкой Lampa]
- * По /plugin/ отдаёт dist/, по /tests/ — проверки из tests/live/.
+ * По /plugin/ отдаёт dist/, по /tests/ и /tools/ — проверки и инструменты для консоли Lampa.
  * Второй параметр добавляет саму Lampa с уже включённым плагином, чтобы попробовать в браузере.
  */
 import { createServer } from 'node:http'
@@ -10,7 +10,7 @@ import { networkInterfaces } from 'node:os'
 
 const port = parseInt(process.argv[2] || '8099', 10)
 const lampa = process.argv[3] ? resolve(process.argv[3]) : ''
-const folders = { '/plugin/': resolve('dist'), '/tests/': resolve('tests/live') }
+const folders = { '/plugin/': resolve('dist'), '/tests/': resolve('tests/live'), '/tools/': resolve('tools') }
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' }
 
 // Для пробы плагин заранее вписан в список расширений Lampa — туда же, куда его добавляет «Настройки → Расширения»

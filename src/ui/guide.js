@@ -11,7 +11,8 @@ import * as progress from '../core/progress.js'
 import * as settings from '../core/settings.js'
 import { seasons, facts, reason, evidence } from './text.js'
 import { t, plural, duration } from '../core/lang.js'
-import { yearOf } from '../core/util.js'
+import { listName } from '../data/tmdb.js'
+import { pool, yearOf } from '../core/util.js'
 
 const MODES = ['recommended', 'release', 'chrono']
 
@@ -21,6 +22,8 @@ export class Guide extends Screen {
         this.mode = ''
         this.onlyRequired = false
         this.view = 'list'
+        // Порядок одного зрителя, если его выбрали вместо общего
+        this.own = null
         this.load()
     }
 
@@ -84,7 +87,8 @@ export class Guide extends Screen {
             before: this.before,
             mode: this.order(),
             filters: settings.filters(),
-            onlyRequired: this.onlyRequired
+            onlyRequired: this.onlyRequired,
+            own: this.own && this.own.order
         })
         this.rows = []
         this.count()
@@ -97,7 +101,8 @@ export class Guide extends Screen {
         this.drawHero()
 
         const listed = this.list.sequence.length > 0
-        if(listed || this.onlyRequired) put(this.body, this.drawModes())
+        if(listed || this.onlyRequired || this.own) put(this.body, this.drawModes())
+        if(listed) put(this.body, el('div', 'wo-origin', this.origin()))
 
         this.warnings().forEach((text) => put(this.body, el('div', 'wo-warning', text)))
 
@@ -206,6 +211,8 @@ export class Guide extends Screen {
             ? make('list', t('act_list'), 'view', () => this.turn({ view: 'list' }))
             : make('timeline', t('act_timeline'), 'view', () => this.turn({ view: 'timeline' })))
 
+        if(data.universe.lists.length) buttons.push(make('people', t('act_people'), 'people', () => this.choosePeople()))
+
         buttons.push(make('more', t('act_more'), 'more', () => this.more()))
 
         return buttons
@@ -221,9 +228,9 @@ export class Guide extends Screen {
         const row = el('div', 'wo-modes')
         const group = el('div', 'wo-segment')
 
-        MODES.forEach((mode) => put(group, this.selectable(el('div', 'wo-segment__item' + (mode === this.order() ? ' is-active' : ''), t('mode_' + mode)), {
+        MODES.forEach((mode) => put(group, this.selectable(el('div', 'wo-segment__item' + (mode === this.order() && !this.own ? ' is-active' : ''), t('mode_' + mode)), {
             key: 'mode:' + mode, anchor: this.hero, top: true,
-            enter: () => { if(mode !== this.order()) this.turn({ mode: mode }) }
+            enter: () => { if(mode !== this.order() || this.own) this.turn({ mode: mode, own: null }) }
         })))
 
         put(row, group)
@@ -237,10 +244,43 @@ export class Guide extends Screen {
     warnings(){
         const names = this.data.warnings
         const out = []
-        if(names.indexOf('wikidata') >= 0 || names.indexOf('edges') >= 0) out.push(t('warn_wikidata'))
-        if(names.indexOf('partial') >= 0 || names.indexOf('tmdb') >= 0) out.push(t('warn_partial'))
-        if(this.order() === 'chrono' && !this.list.chronoExact && this.list.sequence.length > 1) out.push(t(this.list.chronoMoved ? 'warn_chrono' : 'warn_chrono_none'))
+        if(names.indexOf('people') >= 0) out.push(t('warn_people'))
+        if(names.indexOf('partial') >= 0) out.push(t('warn_partial'))
+        if(!this.own && this.order() === 'chrono' && !this.list.chronoExact && this.list.sequence.length > 1) out.push(t(this.list.chronoMoved ? 'warn_chrono' : 'warn_chrono_none'))
         return out
+    }
+
+    /** Одна строка о том, кто составил этот порядок. */
+    origin(){
+        if(this.own) return t('by_one', { title: this.own.title })
+        if(this.order() === 'release') return ''
+        if(this.list.people) return plural('by_people', this.list.people)
+        if(this.data.universe.curated) return t('by_base')
+        return this.order() === 'chrono' ? '' : t('by_release')
+    }
+
+    /** Показать порядок конкретного человека или вернуться к общему. */
+    choosePeople(){
+        const lists = this.data.universe.lists
+
+        pool(lists, 6, (list) => listName(list.id)).then((found) => {
+            if(this.gone) return
+            const items = [{ title: t('people_common'), selected: !this.own, run: () => this.turn({ own: null }) }]
+
+            lists.forEach((list, index) => {
+                const known = found[index]
+                if(!known || !known.name) return
+                items.push({
+                    title: known.name,
+                    subtitle: [plural('n_works', known.size), list.chrono && t('people_chrono')].filter(Boolean).join(' · '),
+                    selected: Boolean(this.own && this.own.id === list.id),
+                    run: () => this.turn({ own: { id: list.id, title: known.name, order: list.order } })
+                })
+            })
+
+            if(items.length < 2) return notify(t('warn_people'))
+            choose(t('act_people'), items, (item) => item.run())
+        })
     }
 
     drawList(){

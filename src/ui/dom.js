@@ -38,6 +38,7 @@ const ICONS = {
     before: svg('<path d="M4 6h10M4 12h7M4 18h10"/><path d="M21 7l-5 5 5 5"/>'),
     timeline: svg('<path d="M2 12h20"/><circle cx="6" cy="12" r="2.4" fill="currentColor"/><circle cx="13" cy="12" r="2.4" fill="currentColor"/><circle cx="19.5" cy="12" r="1.6" fill="currentColor"/>'),
     list: svg('<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>'),
+    people: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.2 1 3.5 3.2 3.5 6"/>'),
     more: svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>'),
     retry: svg('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>'),
     search: svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>'),

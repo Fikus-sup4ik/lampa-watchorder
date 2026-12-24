@@ -5,7 +5,6 @@ export const starwars = universe({
     title: { ru: 'Звёздные войны', en: 'Star Wars' },
     about: { ru: 'Начинать лучше с эпизода IV: в хронологическом порядке приквелы заранее раскрывают главный поворот оригинальной трилогии.', en: 'Start with Episode IV: watched chronologically, the prequels give away the biggest twist of the original trilogy.' },
     alias: ['Мандалорец', 'The Mandalorian', 'Джедаи', 'Скайуокер'],
-    wd: ['Q462'],
     exclude: 'm72803 m394387 t85536 m1126842 t6472',
     items: `
         m11 core | Star Wars 1977
@@ -85,7 +84,6 @@ export const alien = universe({
     title: { ru: 'Чужой', en: 'Alien' },
     about: { ru: 'Четыре фильма о Рипли, приквелы «Прометей» и «Завет», отдельные истории «Ромул» и «Чужой: Земля».', en: 'Four films about Ripley, the prequels Prometheus and Covenant, and the standalone stories Romulus and Alien: Earth.' },
     alias: ['Прометей', 'Prometheus', 'Ксеноморф'],
-    wd: ['Q1990792'],
     exclude: 'm1725821 m1783155',
     items: `
         m348 core | Alien 1979
@@ -116,7 +114,6 @@ export const predator = universe({
     title: { ru: 'Хищник', en: 'Predator' },
     about: { ru: 'Почти каждая часть — отдельная охота с новыми героями. Обязательных зависимостей мало.', en: 'Almost every entry is a separate hunt with new characters, so few of them depend on each other.' },
     alias: ['Добыча', 'Prey', 'Яутжа'],
-    wd: ['Q2138108'],
     items: `
         m106 core | Predator 1987
         m169 core | Predator 2 1990
@@ -148,7 +145,6 @@ export const terminator = universe({
     title: { ru: 'Терминатор', en: 'Terminator' },
     about: { ru: 'После второго фильма история расходится: каждое следующее продолжение предлагает свою версию будущего.', en: 'After the second film the story splits: each later sequel offers its own version of the future.' },
     alias: ['Скайнет', 'Skynet', 'Сара Коннор'],
-    wd: ['Q620588'],
     items: `
         m218 core | The Terminator 1984
         m280 core | Terminator 2: Judgment Day 1991
@@ -174,7 +170,6 @@ export const transformers = universe({
     title: { ru: 'Трансформеры', en: 'Transformers' },
     about: { ru: 'Пять фильмов Майкла Бэя и мягкий перезапуск с «Бамблби». Мультсериалы и «Трансформеры: Начало» рассказывают отдельные истории.', en: 'Five Michael Bay films and a soft restart with Bumblebee. The cartoons and Transformers One tell separate stories.' },
     alias: ['Бамблби', 'Bumblebee', 'Автоботы', 'Оптимус Прайм'],
-    wd: ['Q2073466', 'Q1323565'],
     items: `
         m1858 core | Transformers 2007
         m8373 core | Transformers: Revenge of the Fallen 2009

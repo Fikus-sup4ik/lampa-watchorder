@@ -5,7 +5,6 @@ export const wizarding = universe({
     title: { ru: 'Волшебный мир Гарри Поттера', en: 'Wizarding World' },
     about: { ru: 'Восемь фильмов о Гарри и приквелы о Ньюте Саламандере. Приквелы рассчитаны на тех, кто уже знает мир.', en: 'Eight films about Harry and the prequels about Newt Scamander, which assume you already know the world.' },
     alias: ['Гарри Поттер', 'Harry Potter', 'Фантастические твари', 'Fantastic Beasts', 'Хогвартс'],
-    wd: ['Q30739117', 'Q216930'],
     exclude: 'm1722217 m1267671 m1498602 t33279 m899082',
     items: `
         m671 core | Harry Potter and the Philosopher's Stone 2001
@@ -41,7 +40,6 @@ export const middleearth = universe({
     title: { ru: 'Средиземье', en: 'Middle-earth' },
     about: { ru: '«Властелин колец» и «Хоббит» Питера Джексона. Сериал «Кольца власти» снят отдельно и с фильмами сюжетно не согласован.', en: 'Peter Jackson’s The Lord of the Rings and The Hobbit. The Rings of Power was made separately and does not follow the films.' },
     alias: ['Властелин колец', 'The Lord of the Rings', 'Хоббит', 'The Hobbit', 'Кольца власти'],
-    wd: ['Q26214973', 'Q190214', 'Q142330074'],
     items: `
         m120 core | The Lord of the Rings: The Fellowship of the Ring 2001
         m121 core | The Lord of the Rings: The Two Towers 2002
@@ -73,7 +71,6 @@ export const avatar = universe({
     title: { ru: 'Аватар', en: 'Avatar' },
     about: { ru: 'Единая история семьи Салли на Пандоре. Каждый фильм продолжает предыдущий.', en: 'One continuous story of the Sully family on Pandora. Each film continues the last.' },
     alias: ['Пандора', 'Pandora', 'Джеймс Кэмерон'],
-    wd: ['Q29387886'],
     items: `
         m19995 core | Avatar 2009
         m76600 core | Avatar: The Way of Water 2022

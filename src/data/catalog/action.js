@@ -5,7 +5,6 @@ export const fast = universe({
     title: { ru: 'Форсаж', en: 'Fast & Furious' },
     about: { ru: '«Тройной форсаж» вышел третьим, но по сюжету идёт после шестой части. В рекомендуемом порядке он стоит там.', en: 'Tokyo Drift came out third but takes place after the sixth film, which is where the recommended order puts it.' },
     alias: ['Токийский дрифт', 'Tokyo Drift', 'Доминик Торетто'],
-    wd: ['Q1576873'],
     items: `
         m9799 core | The Fast and the Furious 2001
         m584 core | 2 Fast 2 Furious 2003
@@ -39,7 +38,6 @@ export const mission = universe({
     title: { ru: 'Миссия невыполнима', en: 'Mission: Impossible' },
     about: { ru: 'Первые четыре фильма почти самостоятельны, с пятого сюжет идёт непрерывно.', en: 'The first four films are nearly standalone; from the fifth on the story is continuous.' },
     alias: ['Итан Хант', 'Ethan Hunt'],
-    wd: ['Q1356213'],
     items: `
         m954 core | Mission: Impossible 1996
         m955 rec | Mission: Impossible II 2000
@@ -67,7 +65,6 @@ export const wick = universe({
     title: { ru: 'Джон Уик', en: 'John Wick' },
     about: { ru: 'Каждая глава начинается почти сразу после предыдущей. «Балерина» происходит между третьей и четвёртой.', en: 'Each chapter picks up almost right after the last. Ballerina is set between the third and the fourth.' },
     alias: ['Балерина', 'Ballerina', 'Континенталь'],
-    wd: ['Q106544377', 'Q29554576'],
     items: `
         m245891 core | John Wick 2014
         m324552 core | John Wick: Chapter 2 2017
@@ -91,7 +88,6 @@ export const jurassic = universe({
     title: { ru: 'Парк юрского периода', en: 'Jurassic Park' },
     about: { ru: 'Две трилогии, новый фильм 2025 года и мультсериалы, которые идут параллельно «Миру юрского периода».', en: 'Two trilogies, the 2025 film and the animated series that run alongside Jurassic World.' },
     alias: ['Мир юрского периода', 'Jurassic World', 'Динозавры'],
-    wd: ['Q2336369'],
     items: `
         m329 core | Jurassic Park 1993
         m330 core | The Lost World: Jurassic Park 1997
@@ -123,7 +119,6 @@ export const conjuring = universe({
     title: { ru: 'Заклятие', en: 'The Conjuring Universe' },
     about: { ru: 'Дела супругов Уоррен и истории отдельных проклятий: Аннабель, монахини, Ла Йороны.', en: 'The Warrens’ cases and the stories of separate curses: Annabelle, the Nun, La Llorona.' },
     alias: ['Аннабель', 'Annabelle', 'Монахиня', 'The Nun', 'Уоррены'],
-    wd: ['Q25339704'],
     collections: [313086],
     exclude: 'm471501',
     items: `
@@ -155,7 +150,6 @@ export const saw = universe({
     title: { ru: 'Пила', en: 'Saw' },
     about: { ru: 'Развязка почти каждой части держится на предыдущей. «Пила X» по сюжету стоит между первой и второй.', en: 'Almost every ending depends on the previous film. Saw X is set between the first and the second.' },
     alias: ['Джон Крамер', 'Jigsaw', 'Спираль'],
-    wd: ['Q1145690'],
     items: `
         m176 core | Saw 2004
         m215 core | Saw II 2005

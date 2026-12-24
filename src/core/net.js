@@ -5,8 +5,8 @@
 import * as cache from './cache.js'
 import { SourceError, isTemporary, report } from './errors.js'
 
-const LIMITS = { tmdb: 6, wikidata: 2, other: 2 }
-const TIMEOUTS = { tmdb: 12000, wikidata: 15000, other: 15000 }
+const LIMITS = { tmdb: 6, other: 2 }
+const TIMEOUTS = { tmdb: 12000, other: 15000 }
 const RETRIES = 2
 
 const queues = {}

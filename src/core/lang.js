@@ -36,7 +36,7 @@ const TEXT = {
     quality_MEDIUM: { ru: 'связь подтверждена косвенно', en: 'link confirmed indirectly' },
     quality_LOW: { ru: 'связь не проверена', en: 'link not verified' },
     source_watchorder: { ru: 'база WatchOrder', en: 'WatchOrder database' },
-    source_wikidata: { ru: 'Wikidata', en: 'Wikidata' },
+    source_people: { ru: '{n} списков зрителей', en: '{n} viewer lists', ru1: '{n} список зрителей', ru2: '{n} списка зрителей', en1: '{n} viewer list' },
     source_tmdb: { ru: 'TMDB', en: 'TMDB' },
 
     why_characters: { ru: 'Общие герои: {names}', en: 'Shared characters: {names}' },
@@ -44,16 +44,16 @@ const TEXT = {
     why_context: { ru: 'Даёт полезный контекст', en: 'Adds useful context' },
     why_extra: { ru: 'Необязательное дополнение', en: 'Optional extra' },
     why_origin: { ru: 'С этого началась серия', en: 'Where the series began' },
+    why_gap: { ru: 'Часть серии, остальные фильмы которой связаны с этим', en: 'Part of a series whose other films tie into this one' },
     why_previous: { ru: 'Предыдущая часть серии', en: 'The previous entry' },
     why_same_series: { ru: 'Часть той же серии', en: 'Part of the same series' },
     why_prequel_of: { ru: 'По сюжету идёт позже, но вышло раньше и знакомит с героями', en: 'Set later but released earlier; introduces the characters' },
-    why_spinoff_of: { ru: 'Отсюда вырос этот спин-офф', en: 'The spin-off grew out of this' },
     why_short: { ru: 'Короткая история в той же вселенной', en: 'A short story in the same universe' },
     why_special: { ru: 'Специальный выпуск', en: 'A special' },
     why_branch: { ru: 'Отдельная версия событий, в основной порядок не входит', en: 'A separate version of events, outside the main order' },
     why_recast: { ru: 'Те же герои, другие актёры: отдельная версия истории', en: 'Same characters, different cast: a separate version' },
     why_core: { ru: 'Основная линия', en: 'Main storyline' },
-    why_found: { ru: 'Найдено в Wikidata, в проверенный порядок пока не входит', en: 'Found in Wikidata, not yet part of the verified order' },
+    why_found: { ru: 'Зрители ставят это рядом, в базу WatchOrder пока не внесено', en: 'Viewers list it alongside; not in the WatchOrder database yet' },
     why_animated: { ru: 'Анимация в той же вселенной', en: 'Animation in the same universe' },
     why_universe: { ru: 'Та же вселенная', en: 'Same universe' },
 
@@ -118,9 +118,17 @@ const TEXT = {
     section_unplaced: { ru: 'Место в хронологии неизвестно', en: 'Place in the chronology unknown' },
     hint_status: { ru: 'Удерживайте OK, чтобы поставить отметку', en: 'Hold OK to set a status' },
 
-    warn_wikidata: { ru: 'Wikidata не отвечает: список может быть неполным.', en: 'Wikidata is not responding: the list may be incomplete.' },
+    warn_people: { ru: 'Списки зрителей не загрузились: показано только то, что знает TMDB.', en: 'Viewer lists did not load: only what TMDB knows is shown.' },
+    by_people: { ru: 'Порядок по {n} спискам зрителей TMDB', en: 'Order based on {n} TMDB viewer lists', ru1: 'Порядок по {n} списку зрителя TMDB', en1: 'Order based on {n} TMDB viewer list' },
+    by_base: { ru: 'Зрители такой порядок не составляли, показан порядок из базы WatchOrder', en: 'No viewer has made this order; the WatchOrder database order is shown' },
+    by_release: { ru: 'Списков зрителей не нашлось, показан порядок выхода', en: 'No viewer lists found; release order is shown' },
+    by_one: { ru: 'Список зрителя «{title}», как он его составил', en: 'A viewer’s list “{title}”, exactly as they made it' },
+    act_people: { ru: 'Списки зрителей', en: 'Viewer lists' },
+    people_common: { ru: 'Общий порядок большинства', en: 'What most viewers agree on' },
+    people_chrono: { ru: 'по хронологии событий', en: 'in story order' },
+    people_link: { ru: 'Список целиком: themoviedb.org/list/{id}', en: 'Full list: themoviedb.org/list/{id}' },
     warn_partial: { ru: 'Часть карточек не загрузилась.', en: 'Some titles failed to load.' },
-    warn_chrono: { ru: 'Точной хронологии в открытых базах нет. Раньше остальных поставлены только известные приквелы.', en: 'Open databases have no exact chronology. Only known prequels were moved forward.' },
+    warn_chrono: { ru: 'Хронологию зрители не составляли. Раньше остальных поставлены только известные приквелы.', en: 'No viewer has made a chronology. Only known prequels were moved forward.' },
     warn_chrono_none: { ru: 'Хронология событий неизвестна, показан порядок выхода.', en: 'The in-story chronology is unknown; release order is shown.' },
 
     loading: { ru: 'Ищу связи', en: 'Looking for links' },
@@ -132,7 +140,7 @@ const TEXT = {
     home_continue: { ru: 'Продолжить', en: 'Continue' },
     home_recent: { ru: 'Недавние вселенные', en: 'Recent universes' },
     home_favorite: { ru: 'Избранные вселенные', en: 'Favourite universes' },
-    home_catalog: { ru: 'Проверенные порядки просмотра', en: 'Verified watch orders' },
+    home_catalog: { ru: 'Порядки от зрителей', en: 'Orders from viewers' },
     home_popular: { ru: 'Популярные франшизы', en: 'Popular franchises' },
     home_tv: { ru: 'Популярные сериалы', en: 'Popular series' },
 
@@ -143,6 +151,7 @@ const TEXT = {
     search_movies: { ru: 'Фильмы', en: 'Films' },
     search_tv: { ru: 'Сериалы', en: 'Series' },
     search_characters: { ru: 'Персонажи', en: 'Characters' },
+    n_actors: { ru: '{n} актёров в этой роли', en: '{n} actors in this role', ru1: '{n} актёр в этой роли', ru2: '{n} актёра в этой роли', en1: '{n} actor in this role' },
     search_people: { ru: 'Актёры и создатели', en: 'People' },
 
     set_mode: { ru: 'Порядок по умолчанию', en: 'Default order' },
@@ -188,9 +197,10 @@ const TEXT = {
 
     src_title: { ru: 'Откуда эти данные', en: 'Where this comes from' },
     src_tmdb: { ru: 'TMDB: названия, постеры, даты, актёры и роли, коллекции. Продукт использует TMDB API, но не одобрен и не сертифицирован TMDB.', en: 'TMDB: titles, posters, dates, cast and roles, collections. This product uses the TMDB API but is not endorsed or certified by TMDB.' },
-    src_wikidata: { ru: 'Wikidata: франшизы, серии, вселенные, спин-оффы. Лицензия CC0.', en: 'Wikidata: franchises, series, universes, spin-offs. CC0 licence.' },
-    src_catalog: { ru: 'База WatchOrder: хронология, ветки и необходимость, составлены вручную. Версия {v}.', en: 'WatchOrder database: chronology, branches and importance, curated by hand. Version {v}.' },
-    src_auto: { ru: 'Для этой вселенной ручной базы нет: порядок рассчитан автоматически.', en: 'No curated data for this universe: the order was computed automatically.' },
+    src_people: { ru: 'Порядок: списки, которые составляют пользователи TMDB. В каждой паре раньше стоит то, что раньше ставит большинство. У каждого автора один голос.', en: 'Order: lists made by TMDB users. In every pair, the title most viewers put first comes first. One vote per author.' },
+    src_people_date: { ru: 'Списки собраны {date}.', en: 'Lists collected on {date}.' },
+    src_catalog: { ru: 'База WatchOrder: состав вселенной, ветки и важность. Порядок в ней решает только спорные места. Версия {v}.', en: 'WatchOrder database: members, branches and importance. Its order only settles ties. Version {v}.' },
+    src_auto: { ru: 'Этой вселенной нет в базе WatchOrder: состав и важность определены автоматически по коллекциям TMDB, общим героям и спискам зрителей.', en: 'This universe is not in the WatchOrder database: members and importance come from TMDB collections, shared characters and viewer lists.' },
     src_note: { ru: 'Единственно верного порядка не существует: это рекомендация, а не правило.', en: 'There is no single correct order: this is a suggestion, not a rule.' }
 }
 

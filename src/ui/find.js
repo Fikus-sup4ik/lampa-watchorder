@@ -3,13 +3,11 @@ import { Screen } from './screen.js'
 import { el, empty, icon, picture, put } from './dom.js'
 import { ask, openCard, openGuide, openList } from './open.js'
 import { coverOf, wideCard } from './home.js'
-import { search } from '../search/search.js'
+import { search, worksOfHero } from '../search/search.js'
 import * as tmdb from '../data/tmdb.js'
-import * as wikidata from '../data/wikidata.js'
 import * as catalog from '../data/catalog.js'
 import { t, plural } from '../core/lang.js'
-import { byDate, parseRef, pool } from '../core/util.js'
-import { isJunkWork } from '../engine/relations.js'
+import { byDate } from '../core/util.js'
 
 export class Search extends Screen {
     build(){
@@ -32,7 +30,7 @@ export class Search extends Screen {
         this.loading()
         const query = this.query
 
-        search(query, Lampa.Storage.get('language', 'ru')).then((found) => {
+        search(query).then((found) => {
             if(!this.gone && query === this.query) this.draw(found)
         }).catch((error) => this.failed(error, () => this.load()))
     }
@@ -56,14 +54,14 @@ export class Search extends Screen {
 
         add('search_groups', found.groups, (group, rail, block) => {
             const universe = group.scope.charAt(0) === 'c' ? catalog.byId(group.scope.slice(2)) : null
-            return wideCard(this, { title: group.title, note: [group.size && plural('n_works', group.size), group.descr].filter(Boolean).join(' · '), cover: universe ? () => coverOf(universe) : null }, {
+            return wideCard(this, { title: group.title, note: [group.size && plural('n_works', group.size)].filter(Boolean).join(' · '), backdrop: group.backdrop, cover: universe ? () => coverOf(universe) : null }, {
                 key: group.scope, rail: rail, anchor: block, enter: () => openGuide({ scope: group.scope })
             })
         })
         add('search_movies', found.movies, work)
         add('search_tv', found.tv, work)
-        add('search_characters', found.characters, (item, rail, block) => this.selectable(el('div', 'wo-tile', [el('div', 'wo-tile__title', item.title), el('div', 'wo-tile__note', item.descr)]), {
-            key: 'char:' + item.q, rail: rail, anchor: block, enter: () => openList('character', item.q, item.title)
+        add('search_characters', found.characters, (item, rail, block) => this.selectable(el('div', 'wo-tile', [el('div', 'wo-tile__title', item.title), el('div', 'wo-tile__note', plural('n_actors', item.actors))]), {
+            key: 'char:' + item.id, rail: rail, anchor: block, enter: () => openList('character', item.id, item.title, item.role)
         }))
         add('search_people', found.people, (item, rail, block) => this.selectable(el('div', 'wo-poster', [picture(item.photo, 'w300', 'wo-poster__image', item.name), el('div', 'wo-poster__title', item.name)]), {
             key: 'person:' + item.id, rail: rail, anchor: block, enter: () => openList('person', item.id, item.name)
@@ -79,9 +77,9 @@ export class List extends Screen {
     }
 
     load(){
-        const step = this.loading()
+        this.loading()
 
-        this.request(step).then((works) => {
+        this.request().then((works) => {
             if(this.gone) return
             if(!works.length) return this.message(t('search_empty'), '', null)
 
@@ -92,14 +90,11 @@ export class List extends Screen {
         }).catch((error) => this.failed(error, () => this.load()))
     }
 
-    request(step){
+    request(){
         const sort = (works) => works.filter((work) => work && work.date).sort((a, b) => byDate(a.date, b.date))
 
         if(this.object.kind === 'person') return tmdb.person(this.object.id).then(sort)
 
-        return wikidata.characterWorks(this.object.id).then((refs) => pool(refs, 6, (ref) => {
-            const id = parseRef(ref)
-            return tmdb.work(id.type, id.id)
-        }, step)).then((works) => sort(works.filter((work) => work && !isJunkWork(work))))
+        return worksOfHero(this.object.id, this.object.role).then(sort)
     }
 }
